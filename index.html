@@ -2043,7 +2043,7 @@ function openEdit(k){
   if(k==='plan')dialog(`<h3>Plan</h3><p>How many days per week will you train?</p><label>Training days per week</label><input name="daysPerWeek" type="number" min="1" max="7" step="1" value="${esc(st.daysPerWeek)}">`,
     f=>{const n=Math.min(7,Math.max(1,parseInt(f.daysPerWeek.value,10)||0));if(n)saveSettings({daysPerWeek:String(n)});});
 }
-load().then(()=>playIntro());
+load(); /* geen intro meer bij openen (wens Jelle 29-11); afspeelknop blijft */
 // ---------- intro: a short motivational run-through, once a day ----------
 let introRun=0;
 function playIntro(force){
