@@ -946,6 +946,25 @@ header h1{font-size:30px!important;letter-spacing:-.7px}
 .ov-rows:not(.compact) .ov-n{font-size:14px;font-weight:700}
 .ov-rows:not(.compact) .ov-bar{height:3px}
 @media (max-width:420px){.ring.hscore{width:124px;height:124px}}
+
+/* ===== Nutrition & sleep 29-11: tweede invoerkaart zoals #todayCard + keuze plan/geschiedenis ===== */
+body.ov #actionCard,body.ov #pairCard,body.ov .stack,body.ov #progCard{display:none!important}
+#pairCard>.label{align-items:center}
+/* module top: header (title + score ring) and today's input as two separate cards */
+#pairCard{background:none!important;box-shadow:none!important;border:none!important;padding:0!important}
+#pairCard>.label{background:var(--surface);border-radius:22px;padding:18px 22px;margin:0 0 12px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06)}
+#pairCard>#pairIn{background:var(--surface);border-radius:22px;padding:18px 22px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06)}
+:root[data-theme="dark"] #pairCard>.label,:root[data-theme="dark"] #pairCard>#pairIn{box-shadow:none;border:1px solid var(--border)}
+#pairCard>#pairIn:empty{display:none}
+#pairCard .dsc .dring{width:26px;height:26px}
+#pairCard .dsc b{font-size:22px!important}
+#pairCard>.label{padding:20px 22px}
+#pairCard>.label .ttl{font-size:20px;font-weight:900;letter-spacing:-.4px}
+#pairCard>.label .calicon{width:22px;height:22px;vertical-align:-4px}
+#pairCard .dsc{gap:9px}
+#pairCard .dsc .dring{width:27px;height:27px;stroke-width:3.2}
+#pairCard .dsc b{font-size:25px!important;font-weight:900;letter-spacing:-.7px!important}
+.pair-seg{display:flex;justify-content:center;margin:4px 0 14px}.pair-seg .seg button{padding-left:14px;padding-right:14px}
 </style>
 </head>
 <body>
@@ -999,6 +1018,12 @@ header h1{font-size:30px!important;letter-spacing:-.7px}
     <div class="label"><span class="ttl"><svg class="calicon" id="actIcon" viewBox="0 0 24 24" aria-hidden="true"></svg><span id="actTtl">Training</span></span><span class="dsc-c" id="dayCnt" hidden></span><span class="dsc" id="dayScore"></span></div>
     <div id="todayIn"></div>
   </div>
+  <!-- Recovery = Nutrition & sleep in één tab (29-11): invoerkaart van het andere onderdeel + keuze welk plan/geschiedenis eronder staat -->
+  <div class="card" id="pairCard" hidden>
+    <div class="label"><span class="ttl"><svg class="calicon" id="pairIcon" viewBox="0 0 24 24" aria-hidden="true"></svg><span id="pairTtl"></span></span><span class="dsc" id="pairScore"></span></div>
+    <div id="pairIn"></div>
+  </div>
+  <div class="pair-seg" id="pairSeg" hidden><div class="seg" aria-label="Show plan and history for"></div></div>
 
   <!-- This week -->
   <div class="card" id="actionCard">
@@ -1467,17 +1492,28 @@ function render(){
   fillPeriod();renderProcess();renderWeek();renderWeight();renderActions();renderMonth();renderSum();renderMods();
 }
 // module switch: glassy tab bar (only when a person has more than one module)
+const pairOn=()=>{const U=userMods();return U.includes('food')&&U.includes('sleep');};
+function renderPair(){const pc=$('pairCard'),ps=$('pairSeg'),on=pairOn()&&!ov&&(mod==='food'||mod==='sleep');pc.hidden=!on;ps.hidden=!on;if(!on)return;
+  const keep=mod,other=keep==='food'?'sleep':'food';mod=other;
+  try{const base=Math.min(100,Math.round(frac(mod,todayIso)*100+bonusPts(mod,todayIso)));
+    $('pairTtl').textContent=MODS[mod].title;$('pairIcon').innerHTML=MODS[mod].icon;
+    $('pairScore').innerHTML=base?`<svg class="dring" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" class="bg"/><circle cx="12" cy="12" r="9.5" pathLength="100" stroke-dasharray="${base} 100" transform="rotate(-90 12 12)"/></svg><b>${base}</b>`:'<b class="dsc-0">–</b>';
+    $('pairIn').innerHTML=`<div class="checks">${checksHTML(todayIso)}</div>`;}
+  finally{mod=keep;}
+  const tc=$('todayCard');if(keep==='food')tc.after(pc);else tc.before(pc); // Nutrition altijd boven, Sleep eronder
+  (keep==='food'?pc:tc).after(ps);
+  ps.firstElementChild.innerHTML=['food','sleep'].map(m=>`<button type="button" data-pm="${m}" class="${m===keep?'on':''}">${MODS[m].label}</button>`).join('');}
 function renderMods(){const U=userMods();if(!U.includes(mod))mod=U[0];
   const SC=hasScore(),tabs=U.length+(SC?1:0)>1; // Score is a module of its own (Friends live inside it)
   const tb=$('tabbar');tb.hidden=!tabs;document.body.classList.toggle('has-tabbar',tabs);if(!SC)ov=false;
   tb.innerHTML=(SC?`<button data-mod="overview" class="${ov?'on':''}" aria-label="Overview"><svg viewBox="0 0 24 24" aria-hidden="true">${HOME_ICON}</svg><span>Home</span></button>`:'')
-    +U.map(k=>`<button data-mod="${k}" class="${!ov&&k===mod?'on':''}" aria-label="${MODS[k].label}"><svg viewBox="0 0 24 24" aria-hidden="true">${MODS[k].icon}</svg><span>${MODS[k].label}</span></button>`).join('');
+    +U.filter(k=>!(pairOn()&&k==='sleep')).map(k=>{const pr=pairOn()&&k==='food',lb=pr?'Recovery':MODS[k].label,on=!ov&&(k===mod||(pr&&mod==='sleep'));return `<button data-mod="${k}" class="${on?'on':''}" aria-label="${lb}"><svg viewBox="0 0 24 24" aria-hidden="true">${MODS[k].icon}</svg><span>${lb}</span></button>`;}).join('');
   document.body.classList.toggle('ov',ov);$('overCard').hidden=!ov;renderOverview();renderQuotes();renderFriends();
   // Consistency (Training only): weeks in a row on plan
   $('consCard').hidden=mod!=='training';
   if(mod==='training'){const w=trainWeeks();$('consView').textContent=w.total?w.streak+(w.streak===1?' week':' weeks'):'–';
     $('consSub').innerHTML=w.total?`In a row on plan · best ${w.best} · ${w.on} of ${w.total} weeks`:'<span class="empty">Counts from your first week on plan</span>';}
-  $('actTtl').textContent=MODS[mod].title;$('actIcon').innerHTML=MODS[mod].icon;document.body.dataset.mod=mod;
+  $('actTtl').textContent=MODS[mod].title;$('actIcon').innerHTML=MODS[mod].icon;document.body.dataset.mod=mod;renderPair();
   $('progCard').hidden=mod!=='training';
   if(mod==='training'){$('dlTtl').textContent='Deadline';$('dlEdit').hidden=false;}
   if(mod!=='training'){const M=MODS[mod],st=S.settings,g=st[mod+'Goal']||M.goal,dl=st[mod+'Deadline']||st.deadline,pw=perWeek();
@@ -1835,6 +1871,7 @@ function renderSum(){
 
 // ---------- events ----------
 document.addEventListener('click',e=>{
+  const pmb=e.target.closest('[data-pm]');if(pmb){const m=pmb.dataset.pm;if(m!==mod){mod=m;try{localStorage.setItem('training.mod',m)}catch(x){}render();}return;}
   const it=e.target.closest('[data-item]');
   if(it){const d=it.dataset.day;toggleItem(d,it.dataset.item);const dc=$('dayChecks');if(dc)dc.innerHTML=checksHTML(d);return;}
   const tg=e.target.closest('[data-tog]');
