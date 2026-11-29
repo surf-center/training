@@ -957,6 +957,7 @@ header h1{font-size:30px!important;letter-spacing:-.7px}
 .dd-r{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--border)}
 .dd-r svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--text);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .dd-r span{flex:1;font-size:14px;font-weight:700}.dd-r b{font-size:14px;font-weight:800}
+.ov-dsel{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:var(--text)}.ov-dx{all:unset;cursor:pointer;width:24px;height:24px;border-radius:50%;background:var(--surface2);color:var(--muted);display:grid;place-items:center;font-size:16px;line-height:1}
 /* rustiger getallen/balkjes teruggedraaid op verzoek Jelle (stoerder, zoals eerder) */
 @media (max-width:420px){.ring.hscore{width:112px;height:112px}.ov-num b{font-size:42px}}
 
@@ -1441,28 +1442,24 @@ function renderOvWeek(){const W=$('ovWeek'),dd=$('ovDD'),now=new Date();
   if(ovP==='week'){const mon=iso(mondayOf(now));W.innerHTML=`<div class="dgrid wk">${[...Array(7)].map((_,i)=>ovCell(addD(mon,i))).join('')}</div>`;}
   else{const y=now.getFullYear(),mo=now.getMonth(),n=new Date(y,mo+1,0).getDate(),lead=(new Date(y,mo,1).getDay()+6)%7;
     W.innerHTML=`<div class="month">${'<div class="dc"></div>'.repeat(lead)}${[...Array(n)].map((_,i)=>ovCell(iso(new Date(y,mo,i+1)))).join('')}</div>`;}
-  if(!ovDay||ovDay>todayIso||!W.querySelector(`[data-ovday="${ovDay}"]`)){dd.hidden=true;return;}dd.hidden=false;
-  const sc=scoresAt('day',ovDay),tot=totalScore(sc);
-  dd.innerHTML=`<div class="dd-h"><b>${parse(ovDay).toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'short'})}</b><span>${tot==null?'–':tot}<i>/ 100</i></span></div>`+userMods().map(m=>{let v;
-    if(m==='training')v=has(ovDay,'Training')?'Trained':'Rest day';
-    else if(m==='sleep'){const r=rateOf(ovDay);v=r?`${RATE[r-1].l} · ${sc[m]==null?'–':sc[m]}`:'Not rated';}
-    else v=sc[m]==null?'–':`${sc[m]} / 100`;
-    return `<div class="dd-r"><svg viewBox="0 0 24 24" aria-hidden="true">${MODS[m].icon}</svg><span>${MODS[m].label}</span><b>${v}</b></div>`;}).join('');}
+  dd.hidden=true;}
 function renderOverview(){if(!ov)return;
-  const sc=scoresAt(ovP,todayIso),tot=totalScore(sc),prev=totalScore(scoresAt(ovP,prevKey(ovP,todayIso)));
-  const lbl={day:'yesterday',week:'last week',month:'last month',year:'last year'}[ovP];
+  /* gekozen dag in de kalender neemt de plek van de periode over (hartje, score en balken); geen apart detailkaartje meer */
+  if(ovDay&&(ovP==='day'||ovDay>todayIso))ovDay=null;const P=ovDay?'day':ovP,K=ovDay||todayIso;
+  const sc=scoresAt(P,K),tot=totalScore(sc),prev=totalScore(scoresAt(P,prevKey(P,K)));
+  const lbl={day:'yesterday',week:'last week',month:'last month',year:'last year'}[P];
   document.querySelectorAll('#ovSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p===ovP));
   $('ovRing').innerHTML=ring(tot);$('ovNum').innerHTML=`<b>${tot==null?'–':tot}</b><span>score</span>`;renderOvWeek();
   const dlt=tot!=null&&prev!=null?tot-prev:null;
-  $('ovDelta').innerHTML=dlt==null?'<span class="muted">Your first score</span>':`<b class="${dlt>=0?'up':'dn'}">${dlt>=0?'+':''}${dlt}</b> vs ${lbl}`;
+  $('ovDelta').innerHTML=ovDay?`<span class="ov-dsel">${parse(ovDay).toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'short'})}<button type="button" class="ov-dx" data-ovclear aria-label="Back">×</button></span>`:dlt==null?'<span class="muted">Your first score</span>':`<b class="${dlt>=0?'up':'dn'}">${dlt>=0?'+':''}${dlt}</b> vs ${lbl}`;
   $('ovNote').textContent=tot==null?'Tick your first actions to get a score.':tot>=90?'Excellent. Keep the chain going.':tot>=70?'Solid. 1% better every day.':tot>=40?'Building. One more action today.':'Start small: one action today.';
-  const psc=scoresAt(ovP,prevKey(ovP,todayIso));
+  const psc=scoresAt(P,prevKey(P,K));
   const dTxt=(v,pv)=>v==null||pv==null?'':`<span class="dl ${v-pv>=0?'up':'dn'}">${v-pv>=0?'+':''}${v-pv}</span>`;
   $('ovRows').classList.remove('compact');$('ovNote').hidden=true;
-  $('ovRows').innerHTML=userMods().map(m=>{const v=sc[m],[a,b]=period(ovP,todayIso,m);
+  $('ovRows').innerHTML=userMods().map(m=>{const v=sc[m],[a,b]=period(P,K,m);
     return `<button class="ov-row" data-mod="${m}"><span class="ov-ic"><svg viewBox="0 0 24 24">${MODS[m].icon}</svg></span>
-      <span class="ov-mid"><span class="ov-n">${MODS[m].label}</span><span class="ov-bar"><i style="width:${planPct(m,v)||0}%"></i></span><span class="ov-w">${ovP==='day'&&m==='training'?(has(todayIso,'Training')?'Trained today':'Rest day'):weakest(m,a,b)}</span></span>
-      <b class="ov-v">${m==='training'&&ovP==='day'?(has(todayIso,'Training')?`<span class="ov-x">${crossSVG(todayIso,true)}</span>`:'<span class="ov-box" aria-label="Not yet"></span>'):v==null?'–':v}${!(m==='training'&&ovP==='day')&&v!=null?'<i>/ 100</i>':''}</b></button>`;}).join('');
+      <span class="ov-mid"><span class="ov-n">${MODS[m].label}</span><span class="ov-bar"><i style="width:${planPct(m,v)||0}%"></i></span><span class="ov-w">${P==='day'&&m==='training'?(has(K,'Training')?(ovDay?'Trained':'Trained today'):'Rest day'):weakest(m,a,b)}</span></span>
+      <b class="ov-v">${m==='training'&&P==='day'?(has(K,'Training')?`<span class="ov-x">${crossSVG(K,!ovDay)}</span>`:'<span class="ov-box" aria-label="Not yet"></span>'):v==null?'–':v}${!(m==='training'&&P==='day')&&v!=null?'<i>/ 100</i>':''}</b></button>`;}).join('');
   // trend: total per week, last 12 weeks
   const wk=[];for(let i=11;i>=0;i--){const k=addD(iso(mondayOf(new Date())),-7*i);wk.push(totalScore(scoresAt('week',k)));}
   const pts=wk.map((v,i)=>v==null?null:[8+i*(284/11),70-v*0.6]);
@@ -1474,7 +1471,7 @@ function renderOverview(){if(!ov)return;
   const cur=wk[11],base=wk.slice(7,11).filter(v=>v!=null);
   if(cur!=null&&base.length){const avg=Math.round(base.reduce((a,b)=>a+b,0)/base.length),d=cur-avg;$('ovTrendTxt').textContent=`${d>=0?'+':''}${d} vs 4-week average`;}
   else $('ovTrendTxt').textContent='Builds up week by week';}
-$('ovSeg').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;ovP=b.dataset.p;try{localStorage.setItem('training.ovp',ovP)}catch(_){};renderOverview();};
+$('ovSeg').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;ovP=b.dataset.p;ovDay=null;try{localStorage.setItem('training.ovp',ovP)}catch(_){};renderOverview();};
 // water: tap bottle n to fill up to n; tap the last filled one again to remove it
 function setWater(d,n){const cur=waterN(d),t=n===cur?n-1:n,set={};lastToggled=d;setTimeout(()=>{lastToggled=null;},600);
   for(let k=1;k<=MODS.food.water.max;k++){const on=k<=t,was=has(d,'Water:'+k);if(on!==was)set['Water:'+k]=on;}
@@ -1906,7 +1903,8 @@ function renderSum(){
 
 // ---------- events ----------
 document.addEventListener('click',e=>{
-  const odb=e.target.closest('[data-ovday]');if(odb){if(odb.disabled)return;ovDay=ovDay===odb.dataset.ovday?null:odb.dataset.ovday;renderOvWeek();return;}
+  const odb=e.target.closest('[data-ovday]');if(odb){if(odb.disabled)return;ovDay=ovDay===odb.dataset.ovday?null:odb.dataset.ovday;renderOverview();return;}
+  if(e.target.closest('[data-ovclear]')){ovDay=null;renderOverview();return;}
   const pmb=e.target.closest('[data-pm]');if(pmb){const m=pmb.dataset.pm;if(m!==mod){mod=m;try{localStorage.setItem('training.mod',m)}catch(x){}render();}return;}
   const it=e.target.closest('[data-item]');
   if(it){const d=it.dataset.day;toggleItem(d,it.dataset.item);const dc=$('dayChecks');if(dc)dc.innerHTML=checksHTML(d);return;}
