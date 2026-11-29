@@ -933,6 +933,19 @@ header h1{font-size:30px!important;letter-spacing:-.7px}
 .ov-rows:not(.compact) .ov-bar{height:5px}
 .ov-delta b{font-size:27px!important}
 .calsum b{font-size:30px!important;font-weight:900}
+
+/* ===== Home 29-11: rustiger, score als rood hartje ===== */
+.ring.hscore{width:150px;height:150px}
+.hscore .hs-line{fill:none;stroke:#E5322D;stroke-width:3.2;stroke-linejoin:round}
+.hscore .hs-fill{fill:#E5322D;opacity:.14;transition:y .8s cubic-bezier(.2,.8,.2,1)}
+.hscore .rnum{font:800 34px Poppins,sans-serif;fill:var(--text);letter-spacing:-1px}
+.hscore .rlab{font:600 10px Poppins,sans-serif;fill:var(--muted);letter-spacing:.12em}
+.ov-delta b{font-size:20px!important;font-weight:800}
+.ov-note{font-weight:600}
+.ov-rows:not(.compact) .ov-v{font-size:20px;font-weight:800}
+.ov-rows:not(.compact) .ov-n{font-size:14px;font-weight:700}
+.ov-rows:not(.compact) .ov-bar{height:3px}
+@media (max-width:420px){.ring.hscore{width:124px;height:124px}}
 </style>
 </head>
 <body>
@@ -1357,9 +1370,13 @@ function weakest(m,a,b){const M=MODS[m],st=startOf(m);if(!st)return 'Not started
   return n>=days.length?'Everything done 💪':`Weakest: ${it} · ${n}/${days.length} ${days.length===1?'day':'days'}`;}
 let ovP=(()=>{try{return localStorage.getItem('training.ovp')||'week'}catch(e){return 'week'}})();
 let ov=(()=>{try{return localStorage.getItem('training.ov')==='1'}catch(e){return false}})();
-function ring(v){const r=54,c=2*Math.PI*r,p=v==null?0:v/100;
-  return `<svg viewBox="0 0 140 140" class="ring"><circle cx="70" cy="70" r="${r}" class="rbg"/><circle cx="70" cy="70" r="${r}" class="rfg" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p)}" transform="rotate(-90 70 70)"/>
-    <text x="70" y="78" text-anchor="middle" class="rnum">${v==null?'–':v}</text><text x="70" y="100" text-anchor="middle" class="rlab">score</text></svg>`;}
+function ring(v){const p=v==null?0:Math.max(0,Math.min(100,v))/100,top=27.5,bot=75.6,y=bot-p*(bot-top);
+  const H='M50 75 C 37 66, 24 55, 24 41.5 C 24 33, 30 27.5, 37 27.5 C 42.5 27.5, 47 31, 50 35.5 C 53 31, 57.5 27.5, 63 27.5 C 70 27.5, 76 33, 76 41.5 C 76 55, 63 66, 50 75 Z';
+  /* Home 29-11: score als rood hartje (zelfde vorm als het app-icoon) dat zich van onder vult, i.p.v. de dikke blauwe ring */
+  return `<svg viewBox="0 0 140 140" class="ring hscore" role="img" aria-label="Score ${v==null?'–':v}"><defs><clipPath id="hsClip"><path d="${H}" transform="translate(-50 -53) scale(2.4)"/></clipPath></defs>
+    <g clip-path="url(#hsClip)"><rect x="0" y="${(y*2.4-53).toFixed(1)}" width="140" height="140" class="hs-fill"/></g>
+    <path d="${H}" transform="translate(-50 -53) scale(2.4)" class="hs-line" vector-effect="non-scaling-stroke"/>
+    <text x="70" y="74" text-anchor="middle" class="rnum">${v==null?'–':v}</text><text x="70" y="91" text-anchor="middle" class="rlab">score</text></svg>`;}
 // personal slides: native horizontal swipe with snap; the dots follow and can be tapped
 function renderQuotes(){const Q=(S.quotes||[]).filter(Boolean),c=$('quoteCard');$('quoteBtn').hidden=!Q.length;if(!Q.length){$('qOverlay').hidden=true;return;}
   const key=Q.join('\n');if(c.dataset.k===key)return;c.dataset.k=key;
@@ -1453,7 +1470,7 @@ function render(){
 function renderMods(){const U=userMods();if(!U.includes(mod))mod=U[0];
   const SC=hasScore(),tabs=U.length+(SC?1:0)>1; // Score is a module of its own (Friends live inside it)
   const tb=$('tabbar');tb.hidden=!tabs;document.body.classList.toggle('has-tabbar',tabs);if(!SC)ov=false;
-  tb.innerHTML=(SC?`<button data-mod="overview" class="${ov?'on':''}" aria-label="Overview"><svg viewBox="0 0 24 24" aria-hidden="true">${OV_ICON}</svg><span>Score</span></button>`:'')
+  tb.innerHTML=(SC?`<button data-mod="overview" class="${ov?'on':''}" aria-label="Overview"><svg viewBox="0 0 24 24" aria-hidden="true">${HOME_ICON}</svg><span>Home</span></button>`:'')
     +U.map(k=>`<button data-mod="${k}" class="${!ov&&k===mod?'on':''}" aria-label="${MODS[k].label}"><svg viewBox="0 0 24 24" aria-hidden="true">${MODS[k].icon}</svg><span>${MODS[k].label}</span></button>`).join('');
   document.body.classList.toggle('ov',ov);$('overCard').hidden=!ov;renderOverview();renderQuotes();renderFriends();
   // Consistency (Training only): weeks in a row on plan
@@ -1564,6 +1581,7 @@ $('friendCard').addEventListener('click',e=>{if(e.target.closest('[data-frinfo]'
   S.boosts=S.boosts||{received:[],sent:[]};if(!S.boosts.sent.includes(n))S.boosts.sent.push(n);save({type:'boost',to:n});
   // short 'Boosted' flash, then the button goes away
   justBoosted[n]=Date.now()+1500;renderFriends();setTimeout(renderFriends,1600);});
+const HOME_ICON='<path d="M4 11.2 12 4.5l8 6.7V19a1 1 0 0 1-1 1h-4.6v-5.4H9.6V20H5a1 1 0 0 1-1-1z"/>';
 const OV_ICON='<path d="M12 20.2s-7.6-4.6-7.6-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.6 2.7c0 5.6-7.6 10.2-7.6 10.2z"/>';
 function setMod(m){if(m==='overview'){if(ov||!hasScore())return;ov=true;}else{if(!ov&&m===mod)return;ov=false;mod=m;try{localStorage.setItem('training.mod',m)}catch(e){}}
   try{localStorage.setItem('training.ov',ov?'1':'0')}catch(e){}
