@@ -1129,6 +1129,20 @@ select{-webkit-tap-highlight-color:transparent}
 #dlgForm .set-ck input:checked+span{background:var(--surface)!important;color:var(--text)!important;box-shadow:0 1px 3px rgba(15,23,42,.12)}
 #dlgForm .set-ck input:disabled+span{opacity:1!important}
 #dlgForm .set-ck span svg{width:15px;height:15px}
+#dlgForm .set-ck{min-width:0}
+#dlgForm .set-ck span{min-width:0;padding:0 6px!important;gap:6px!important;white-space:nowrap;overflow:hidden}
+@media (max-width:430px){#dlgForm .set-ck span svg{display:none}}
+dialog.full{overflow-x:hidden}
+dialog.full #dlgForm{padding-bottom:84px}
+dialog.full .row{position:fixed!important;left:0;right:0;bottom:0;margin:0!important;padding:12px max(20px,calc(50vw - 300px)) calc(14px + env(safe-area-inset-bottom))!important;background:linear-gradient(to top,var(--bg) 75%,transparent);z-index:5}
+/* calendar head on phones: picker left, periods centred, share right */
+body.hin #actionCard .calhead{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center}
+html body.hin #actionCard .calhead{grid-template-columns:auto 1fr auto!important;column-gap:10px!important}
+html body.hin #actionCard .calhead .period select,html .tot-sel{background-color:var(--surface)!important;box-shadow:inset 0 0 0 1.5px var(--border)!important}
+body.hin #actionCard .calhead .period{justify-self:start}
+body.hin #actionCard .calhead .seg{justify-self:center}
+body.hin #actionCard .calhead .cal-share{justify-self:end}
+@media (max-width:400px){body.hin #actionCard .calhead .seg button{padding:7px 9px!important;font-size:12px!important}}
 /* no grey scrollbars in the full screens */
 dialog.full,.fsheet{scrollbar-width:none}dialog.full::-webkit-scrollbar,.fsheet::-webkit-scrollbar{display:none}
 .bst-o{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:22px 20px;border-radius:18px;background:var(--surface2);-webkit-tap-highlight-color:transparent}
@@ -1178,10 +1192,15 @@ body.itot #ovSeg [data-p="day"],body.itot #ovSeg [data-p="year"]{display:none!im
 .tt-b b{font-size:10px;font-weight:800;color:var(--muted);min-height:12px}.tt-b.now b{color:var(--text)}
 .tt-b span{font-size:10.5px;font-weight:800;color:var(--muted2)}.tt-b.now span{color:var(--text)}
 body.ov #overCard{position:relative;overflow:visible}
-body.ov #overCard::before,body.ov #overCard::after{content:"";position:absolute;left:14px;right:14px;bottom:-8px;height:20px;border-radius:0 0 22px 22px;background:var(--surface);opacity:.75;z-index:-1;box-shadow:0 4px 12px rgba(15,23,42,.05)}
-body.ov #overCard::after{left:28px;right:28px;bottom:-15px;opacity:.45}
-:root[data-theme="dark"] body.ov #overCard::before,:root[data-theme="dark"] body.ov #overCard::after{border:1px solid var(--border);border-top:none}
+body.ov #overCard::before,body.ov #overCard::after{content:"";position:absolute;top:16px;bottom:16px;left:14px;right:-10px;border-radius:22px;background:var(--surface);opacity:.75;z-index:-1;box-shadow:0 4px 12px rgba(15,23,42,.06)}
+body.ov #overCard::after{top:32px;bottom:32px;left:28px;right:-19px;opacity:.45}
+body.ov.pastend #overCard::before,body.ov.pastend #overCard::after{display:none}
+body.ov .wrap{overflow-x:clip}
+:root[data-theme="dark"] body.ov #overCard::before,:root[data-theme="dark"] body.ov #overCard::after{border:1px solid var(--border)}
 .day-dots{display:flex;justify-content:center;gap:6px;margin-top:22px}.day-dots i{width:6px;height:6px;border-radius:50%;background:var(--cell);cursor:pointer}.day-dots i.on{background:var(--text);width:16px;border-radius:3px}
+.dp.all svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.perfect{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#2563eb;align-self:center;animation:numPop .5s cubic-bezier(.3,1.6,.5,1)}
+.perfect svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 @keyframes fsInR{from{transform:translateX(40px);opacity:0}}@keyframes fsInL{from{transform:translateX(-40px);opacity:0}}
 .fs-dots{display:flex;justify-content:center;gap:6px;margin-top:16px}.fs-dots i{width:6px;height:6px;border-radius:50%;background:var(--cell)}.fs-dots i.on{background:var(--text)}
 /* only Training: no day score on Today */
@@ -1268,7 +1287,7 @@ body.hin.ov .ov-delta .dp{font-size:12px;font-weight:600;color:var(--muted);whit
 body.hin.ov .ov-delta .dp b{font-size:13px!important;font-weight:800!important;color:var(--text)}
 body.hin.ov .ov-delta .dp.up b{color:#16a34a!important}
 :root[data-theme="dark"] body.hin.ov .ov-delta .dp.up b{color:#4ade80!important}
-body.hin.ov .ov-delta .dp.all{background:var(--text);color:var(--surface);font-weight:800;border-radius:999px;padding:5px 11px;margin-bottom:2px;animation:numPop .5s cubic-bezier(.3,1.6,.5,1)}
+body.hin.ov .ov-delta .dp.all{display:inline-flex;align-items:center;gap:5px;background:#2563eb;color:#fff;font-weight:800;border-radius:999px;padding:5px 11px;margin-bottom:2px;animation:numPop .5s cubic-bezier(.3,1.6,.5,1)}
 #ovRows .ov-v{min-width:92px;text-align:right}
 #ovRows .ov-n{font-size:16px!important;font-weight:900!important;letter-spacing:-.2px}
 #ovRows .ov-bar{height:6px!important}
@@ -1903,7 +1922,7 @@ function renderOverview(){$('homeIn').hidden=true;if(!ov&&!itot())return;
   const pop=$('ovNum').dataset.v!==undefined&&$('ovNum').dataset.v!==String(tot)&&$('ovNum').dataset.k===P+K;if(itot()){const W=P==='week',keys=W?[...Array(7)].map((_,i)=>addD(iso(mondayOf(parse(K))),i)):(()=>{const k=[iso(new Date(parse(K).getFullYear(),parse(K).getMonth(),1))];for(let i=1;i<12;i++)k.unshift(prevKey('month',k[0]));return k;})();
     const vals=keys.map(k=>k>todayIso?null:totalScore(scoresAt(W?'day':'month',k))),cur=W?keys.indexOf(todayIso):11,L=k=>W?parse(k).toLocaleDateString(LOC,{weekday:'narrow'}):parse(k).toLocaleDateString(LOC,{month:'narrow'});
     $('ovRing').innerHTML=`<div class="tt" style="--n:${keys.length}">${keys.map((k,i)=>`<div class="tt-b${i===cur?' now':''}${k>todayIso?' fut':''}"><b>${vals[i]==null?'':vals[i]}</b><i style="height:${vals[i]==null?0:Math.max(3,vals[i])}%"></i><span>${L(k)}</span></div>`).join('')}</div>`;}
-  else{const d=scoreLine(P,K,null,'lineBig',true),lb=x=>x===todayIso?'Today':P==='month'?'W'+isoWeek(parse(x)):P==='year'?parse(x).toLocaleDateString(LOC,{month:'short'}):fmtDs(x);$('ovRing').innerHTML=barsHTML(d.keys,d.vals,d.cap,lb,'lineBig');}document.querySelector('.ov-top').classList.toggle('big',!!UI.lineBig);$('ovNum').innerHTML=`<b class="${pop?'pop':''}">${tot==null?'–':tot}</b><span>${homeIn()&&ov&&!ovDay?(homeDay===todayIso?'today':homeDay===addD(todayIso,-1)?'yesterday':parse(homeDay).toLocaleDateString(LOC,{weekday:'long'})):itot()&&!ovDay?(totK?(P==='week'?'W'+isoWeek(parse(K)):parse(K).toLocaleDateString(LOC,{month:'long'})):'this '+P):'score'}</span>`;$('ovNum').dataset.v=String(tot);$('ovNum').dataset.k=P+K;renderOvWeek();
+  else{const d=scoreLine(P,K,null,'lineBig',true),lb=x=>x===todayIso?'Today':P==='month'?'W'+isoWeek(parse(x)):P==='year'?parse(x).toLocaleDateString(LOC,{month:'short'}):fmtDs(x);$('ovRing').innerHTML=barsHTML(d.keys,d.vals,d.cap,lb,'lineBig');}document.querySelector('.ov-top').classList.toggle('big',!!UI.lineBig);$('ovNum').innerHTML=`<b class="${pop?'pop':''}">${tot==null?'–':tot}</b>${homeIn()&&ov&&tot===100?'<em class="perfect" aria-label="Perfect day"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></em>':''}<span>${homeIn()&&ov&&!ovDay?(homeDay===todayIso?'today':homeDay===addD(todayIso,-1)?'yesterday':parse(homeDay).toLocaleDateString(LOC,{weekday:'long'})):itot()&&!ovDay?(totK?(P==='week'?'W'+isoWeek(parse(K)):parse(K).toLocaleDateString(LOC,{month:'long'})):'this '+P):'score'}</span>`;$('ovNum').dataset.v=String(tot);$('ovNum').dataset.k=P+K;renderOvWeek();
   const dlt=tot!=null&&prev!=null?tot-prev:null;
   $('ovDelta').innerHTML=ovDay?`<span class="ov-dsel">${parse(ovDay).toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'short'})}<button type="button" class="ov-dx" data-ovclear aria-label="Back">×</button></span>`:dlt==null?'<span class="muted">Your first score</span>':`<b class="${dlt>=0?'up':'dn'}">${dlt>=0?'+':''}${dlt}</b> vs ${lbl}`;
   if(itot()){const sel=$('totSel'),opts=[];if(P==='week'){let m=iso(mondayOf(new Date()));for(let i=0;i<12;i++){opts.push([m,'W'+isoWeek(parse(m))]);m=addD(m,-7);}}else{const t=new Date();for(let i=0;i<12;i++){const d=new Date(t.getFullYear(),t.getMonth()-i,1);opts.push([iso(d),d.toLocaleDateString(LOC,{month:'short'})]);}}
@@ -1914,14 +1933,13 @@ function renderOverview(){$('homeIn').hidden=true;if(!ov&&!itot())return;
   // Today: two quick comparisons, day vs yesterday and week vs last week
   if(homeIn()&&ov&&!ovDay){const td=totalScore(scoresAt('day',homeDay)),yd=totalScore(scoresAt('day',addD(homeDay,-1))),pill=(a,b,l)=>{if(a==null||b==null)return '';const d=a-b;return `<span class="dp ${d>=0?'up':'dn'}"><b>${d>=0?'+':''}${d}</b> ${l}</span>`;};
     const rng=(a,b)=>{const o={};userMods().forEach(m=>{o[m]=modScore(m,a,b);});return totalScore(o);},mon=iso(mondayOf(new Date())),dow=Math.round((parse(todayIso)-parse(mon))/864e5),lw=addD(mon,-7);
-    const all=hMods().filter(x=>x!=='training').every(hDone),isT=homeDay===todayIso;$('ovDelta').innerHTML=((all?'<span class="dp all">Day complete</span>':pill(td,yd,isT?'vs yesterday':'vs day before'))+(isT?pill(rng(mon,todayIso),rng(lw,addD(lw,dow)),'vs last week'):''))||'<span class="dp">Your first score</span>';}
+    const all=hMods().filter(x=>x!=='training').every(hDone),isT=homeDay===todayIso;$('ovDelta').innerHTML=((all?'<span class="dp all"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>Day complete</span>':pill(td,yd,isT?'vs yesterday':'vs day before'))+(isT?pill(rng(mon,todayIso),rng(lw,addD(lw,dow)),'vs last week'):''))||'<span class="dp">Your first score</span>';}
   $('ovNote').textContent=tot==null?'Tick your first actions to get a score.':tot>=90?'Excellent. Keep the chain going.':tot>=70?'Solid. 1% better every day.':tot>=40?'Building. One more action today.':'Start small: one action today.';
   const psc=scoresAt(P,prevKey(P,K));
   const dTxt=(v,pv)=>v==null||pv==null?'':`<span class="dl ${v-pv>=0?'up':'dn'}">${v-pv>=0?'+':''}${v-pv}</span>`;
   $('ovRows').classList.remove('compact');$('ovNote').hidden=true;
   hLast={sc,P,K};renderHome();
-  {let dd=$('dayDots');if(!dd){dd=document.createElement('div');dd.id='dayDots';dd.className='day-dots';$('overCard').appendChild(dd);}dd.hidden=!(homeIn()&&ov);
-    if(!dd.hidden)dd.innerHTML=[...Array(7)].map((_,i)=>{const d=addD(todayIso,i-6);return `<i class="${d===homeDay?'on':''}" data-hday="${d}" title="${fmtDs(d)}"></i>`;}).join('');}
+  document.body.classList.toggle('pastend',homeDay<=addD(todayIso,-6));
   // trend: total per week, last 12 weeks
   const wk=[];for(let i=11;i>=0;i--){const k=addD(iso(mondayOf(new Date())),-7*i);wk.push(totalScore(scoresAt('week',k)));}
   const pts=wk.map((v,i)=>v==null?null:[8+i*(284/11),70-v*0.6]);
@@ -1978,10 +1996,10 @@ function renderSheet(){if(!sheetMod)return;
     else{$('fsSc').innerHTML=`<b>${v}</b><i>/ 100 today</i>`;$('fsB').innerHTML=`<div class="checks">${checksHTML(homeDay)}</div>`;}}finally{mod=keep;}}
 // Today is a stack of days: swipe right for yesterday (up to 6 days back), left to come back
 function setHomeDay(d,dir){if(d>todayIso||d<addD(todayIso,-6)||d===homeDay)return;homeDay=d;hSel={day:null,m:null};renderOverview();
-  const c=$('overCard');c.style.animation='none';void c.offsetWidth;c.style.animation=(dir>0?'fsInL':'fsInR')+' .3s cubic-bezier(.2,.8,.2,1)';}
+  const c=$('overCard');c.style.animation='none';void c.offsetWidth;c.style.animation=(dir>0?'fsInR':'fsInL')+' .3s cubic-bezier(.2,.8,.2,1)';}
 {let sx=0,sy=0;const oc=document.getElementById('overCard');oc.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
   oc.addEventListener('touchend',e=>{if(!ov)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)<60||Math.abs(dy)>50)return;
-    setHomeDay(addD(homeDay,dx>0?-1:1),dx>0?1:-1);},{passive:true});}
+    setHomeDay(addD(homeDay,dx<0?-1:1),dx<0?1:-1);},{passive:true});}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(sheetMod)closeSheet();else if(insView)closeIns();}});
 function renderHome(){$('homeIn').hidden=true;if((!ov&&!itot())||!hLast)return;const {sc,P,K}=hLast,o=null,el=$('ovRows');renderSheet();
   el.innerHTML=userMods().map(m=>hRow(m,sc[m],P,K,m===o)).join('');
@@ -2466,7 +2484,6 @@ document.addEventListener('click',e=>{
     else{monthStart=parse(k);const t=new Date(monthStart);t.setDate(4);weekStart=mondayOf(t);year=monthStart.getFullYear();}
     fillPeriod();renderWeek();renderMonth();renderSum();renderTrend();return;}
   if(e.target.closest('[data-totchart]')){UI.totChart=!UI.totChart;saveUI();document.body.classList.toggle('totchart',!!UI.totChart);return;}
-  const hd=e.target.closest('[data-hday]');if(hd){setHomeDay(hd.dataset.hday,hd.dataset.hday<homeDay?1:-1);return;}
   if(e.target.closest('[data-trtoggle]')){toggleItem(homeDay,'Training');if(sheetMod==='training'&&has(homeDay,'Training'))setTimeout(()=>{if(sheetMod==='training')closeSheet();},1100);return;}
   const bmo=e.target.closest('#fsB [data-bm]');if(bmo){const k=bmo.dataset.bm;closeSheet();if(k==='quotes')openQuotes(true);else playIntro(true);return;}
   const ip=e.target.closest('[data-insp]');if(ip){insP=ip.dataset.insp;try{localStorage.setItem('training.insp',insP)}catch(x){}renderInsList();return;}
