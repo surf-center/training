@@ -354,8 +354,39 @@ button.ghost{font-weight:700;border-radius:11px}
 #intro .in-skip{top:calc(28px + env(safe-area-inset-top));bottom:auto;right:20px;color:rgba(255,255,255,.6)}
 @media (max-width:420px){#intro .in-term{font-size:23px}#intro .in-final .word{font-size:54px}#intro .in-final .eq{font-size:38px}}
 
-/* ===== 01-12: intro in light mode: the dark intro, inverted (blues stay blue via hue-rotate) ===== */
-:root:not([data-theme="dark"]) #intro{filter:invert(1) hue-rotate(180deg)}
+/* ===== 01-12: intro in light mode: same blues as dark, ink instead of white ===== */
+:root:not([data-theme="dark"]) #intro{background:radial-gradient(120% 80% at 20% 0%,#dbeafe 0%,#f4f5f8 55%,#ffffff 100%);color:#0f172a}
+:root:not([data-theme="dark"]) #intro .in-row{border-bottom-color:rgba(15,23,42,0.08)}
+:root:not([data-theme="dark"]) #intro .in-term{color:#0f172a}
+:root:not([data-theme="dark"]) #intro .in-term i{color:rgba(15,23,42,0.35)}
+:root:not([data-theme="dark"]) #intro .in-final .word{background:none;color:#0f172a}
+:root:not([data-theme="dark"]) #intro .in-final .eq{color:rgba(15,23,42,0.35)}
+:root:not([data-theme="dark"]) #intro .in-tagline{color:rgba(15,23,42,0.7)}
+:root:not([data-theme="dark"]) #intro .in-bar{background:rgba(15,23,42,0.08)}
+:root:not([data-theme="dark"]) #intro .in-bar i{background:rgba(15,23,42,0.5)}
+:root:not([data-theme="dark"]) #intro .in-skip{color:rgba(15,23,42,0.45)}
+:root:not([data-theme="dark"]) #intro .k6-top{color:#0f172a}
+:root:not([data-theme="dark"]) #intro .k6-t{color:#0f172a}
+:root:not([data-theme="dark"]) #intro .k6-t i{color:#0f172a}
+:root:not([data-theme="dark"]) #intro .k6-o{color:rgba(15,23,42,0.78)}
+:root:not([data-theme="dark"]) #intro .k6-row.neg .k6-o{color:#0f172a}
+:root:not([data-theme="dark"]) #intro .k6-row.neg .k6-o i{color:rgba(15,23,42,0.25)}
+:root:not([data-theme="dark"]) #intro .k5-list span{color:rgba(15,23,42,0.4)}
+:root:not([data-theme="dark"]) #intro .k5-list i{color:rgba(15,23,42,0.3)}
+:root:not([data-theme="dark"]) #intro .k5-word b{color:#0f172a}
+:root:not([data-theme="dark"]) #intro .k5-word .xl{color:rgba(15,23,42,0.75)}
+:root:not([data-theme="dark"]) #intro .k5-word em.neg{color:rgba(15,23,42,0.35)}
+:root:not([data-theme="dark"]) #intro .k5-word em.neg i{color:rgba(15,23,42,0.25)}
+:root:not([data-theme="dark"]) #intro .k5-word .pl{color:rgba(15,23,42,0.28)}
+:root:not([data-theme="dark"]) #intro .k5-word small{color:rgba(15,23,42,0.45)}
+:root:not([data-theme="dark"]) #intro .k5-cta{color:#0f172a}
+:root:not([data-theme="dark"]) #intro .in-check .ring{border-color:rgba(15,23,42,0.18)}
+:root:not([data-theme="dark"]) #intro .in-check path{stroke:#0f172a}
+:root:not([data-theme="dark"]) #intro .in-pp{background:rgba(15,23,42,0.06);color:rgba(15,23,42,0.7)}
+:root:not([data-theme="dark"]) #intro .in-pp:hover{background:rgba(15,23,42,0.1)}
+:root:not([data-theme="dark"]) #intro .in-tag.res{color:#0f172a}
+:root:not([data-theme="dark"]) #intro .in-tag{color:rgba(15,23,42,0.4)}
+:root:not([data-theme="dark"]) #intro .in-x path{stroke:#0f172a}
 
 /* ===== 01-12: dialogs (settings, login, edits) in the card style: calm, roomy, no clutter ===== */
 dialog{border:none;border-radius:24px;padding:24px 22px 20px;box-shadow:0 2px 6px rgba(15,23,42,.06),0 24px 60px rgba(15,23,42,.18);max-height:calc(100dvh - 32px);overflow:auto}
@@ -428,7 +459,7 @@ header h1{line-height:1.05}header .sync{margin-top:7px}
   border:1px solid rgba(255,255,255,.75);box-shadow:0 12px 32px rgba(15,23,42,.16),inset 0 1px 0 rgba(255,255,255,.9)}
 .tabbar button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:62px;padding:8px 10px 6px;border-radius:999px;font-size:11px;font-weight:700;color:var(--muted);-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
 .tabbar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-.tabbar button.on{color:var(--accent);background:rgba(37,99,235,.11)}
+.tabbar button.on{color:var(--text);background:var(--cell)}
 :root[data-theme="dark"] .tabbar{background:rgba(19,26,38,.6);border-color:rgba(255,255,255,.09);box-shadow:0 12px 32px rgba(0,0,0,.4)}
 body.has-tabbar .wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 /* small phones: a more compact pill */
@@ -1056,7 +1087,6 @@ body.hin header .period{display:none!important}
 body.hin #actionCard .hist-h{pointer-events:none;flex:none!important;justify-content:center}
 body.hin #actionCard>.label{justify-content:center!important;margin-bottom:10px!important}
 body.hin #actionCard .calhead{margin-top:0!important}
-body.hin #actionCard .dgrid.wk .xm{left:-2%;top:-2%;width:104%;height:104%}body.hin #actionCard .dgrid.wk .xm path{stroke-width:17}
 body.hin #actionCard .hist-h{width:auto!important}body.hin #actionCard .hist-h span.hist-m{flex:none!important;text-align:center}
 body.hin #actionCard .hist-h .hist-s{display:none!important}
 body.hin #actionCard>.label{justify-content:flex-start}
@@ -1071,6 +1101,16 @@ body.hin #actionCard>.label .cal-share{margin-left:auto}
 .stk-sum{display:none}
 .trend-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.trend-h b{font-size:12px;font-weight:700;color:var(--muted)}
 .trend-card .sline-w{max-width:none;margin:0}
+.tbars{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;height:120px;align-items:end;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tbars.big{height:170px}
+.tb{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.tb i{display:block;width:100%;max-width:18px;border-radius:6px;background:var(--text);transition:height .5s cubic-bezier(.2,.8,.2,1)}
+.tb.now i{background:var(--cell);box-shadow:inset 0 0 0 2px var(--text)}
+.tb b{font-size:10px;font-weight:800;color:var(--muted);margin-bottom:4px;opacity:0}
+.tbars.big .tb b,.tb.now b{opacity:1}.tb.now b{color:var(--text)}
+.tb span{position:absolute;bottom:-18px;font-size:9.5px;font-weight:700;color:var(--muted2);white-space:nowrap}
+.tbars{margin-bottom:20px}
+.trend-card .sl-cap{text-align:center;margin-top:2px}
 .stk-sum{display:none}
 body.hin .stack[aria-expanded="false"] #planCard>*:not(.stk-sum){display:none!important}
 body.hin .stack[aria-expanded="false"] .stk-sum{display:flex;justify-content:space-around;gap:10px;text-align:center}
@@ -1082,12 +1122,10 @@ body.hin #actionCard .calhead{justify-content:flex-start;margin-top:2px}
 body.hin #actionCard .calhead .cal-share{margin-left:auto!important}
 
 /* Today: training days evenly spread, cross stays inside the row */
-#ovRows .hb-wkd{padding:0 4px;margin:10px 0 4px!important}
+#ovRows .hb-wkd{padding:0 8px;margin:12px 0 6px!important}
 #ovRows .hb-wkd .dc{width:38px}
 #ovRows .hb-wkd .cday{max-width:38px}
 /* mobile polish (01-12): cross stays inside its day, score + delta on one line */
-#ovRows .hb-wkd .xm{left:-2%;top:-2%;width:104%;height:104%}
-#ovRows .hb-wkd .xm path{stroke-width:17}
 body.hin.ov .ov-top .ov-side{flex:1!important;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 body.hin.ov .ov-side .ov-delta{margin-top:0!important}
 /* a bit bolder (01-12): big score, delta as a pill, bars line up */
@@ -1716,7 +1754,7 @@ function renderOverview(){$('homeIn').hidden=true;if(!ov&&!itot())return;
   const sc=scoresAt(P,K),tot=totalScore(sc),prev=totalScore(scoresAt(P,prevKey(P,K)));
   const lbl={day:'yesterday',week:'last week',month:'last month',year:'last year'}[P];
   document.querySelectorAll('#ovSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p===ovP));
-  const pop=$('ovNum').dataset.v!==undefined&&$('ovNum').dataset.v!==String(tot)&&$('ovNum').dataset.k===P+K;$('ovRing').innerHTML=scoreLine(P,K);document.querySelector('.ov-top').classList.toggle('big',!!UI.lineBig);$('ovNum').innerHTML=`<b class="${pop?'pop':''}">${tot==null?'–':tot}</b><span>score</span>`;$('ovNum').dataset.v=String(tot);$('ovNum').dataset.k=P+K;renderOvWeek();
+  const pop=$('ovNum').dataset.v!==undefined&&$('ovNum').dataset.v!==String(tot)&&$('ovNum').dataset.k===P+K;$('ovRing').innerHTML=scoreLine(P,K);document.querySelector('.ov-top').classList.toggle('big',!!UI.lineBig);$('ovNum').innerHTML=`<b class="${pop?'pop':''}">${tot==null?'–':tot}</b><span>${homeIn()&&ov&&!ovDay?'this week':'score'}</span>`;$('ovNum').dataset.v=String(tot);$('ovNum').dataset.k=P+K;renderOvWeek();
   const dlt=tot!=null&&prev!=null?tot-prev:null;
   $('ovDelta').innerHTML=ovDay?`<span class="ov-dsel">${parse(ovDay).toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'short'})}<button type="button" class="ov-dx" data-ovclear aria-label="Back">×</button></span>`:dlt==null?'<span class="muted">Your first score</span>':`<b class="${dlt>=0?'up':'dn'}">${dlt>=0?'+':''}${dlt}</b> vs ${lbl}`;
   // Today: two quick comparisons, day vs yesterday and week vs last week
@@ -1823,7 +1861,11 @@ function render(){
 function renderTrend(){const c=$('trendCard');const on=homeIn()&&!ov&&!insTot;c.hidden=!on;if(!on)return;
   if(c.previousElementSibling!==$('actionCard'))$('actionCard').after(c);
   const P=actView==='week'?'month':'year',k=P==='month'?todayIso:iso(new Date(new Date().getFullYear(),new Date().getMonth(),1));
-  $('trendLine').innerHTML=scoreLine(P,k,mod,'trendBig');$('trendNow').textContent=MODS[mod].label;}
+  $('trendLine').innerHTML=trendBars(P,k,mod);$('trendNow').textContent=MODS[mod].label;}
+function trendBars(P,k,m){const keys=[k];for(let i=1;i<12;i++)keys.unshift(prevKey(P==='month'?'week':'month',keys[0]));
+  const vals=keys.map(x=>{const v=scoresAt(P==='month'?'week':'month',x)[m];return v==null?null:planPct(m,v);}),big=!!UI.trendBig,cur=keys.length-1;
+  const lbl=x=>P==='month'?'W'+isoWeek(parse(x)):parse(x).toLocaleDateString(LOC,{month:'short'});
+  return `<div class="tbars${big?' big':''}" data-linebig="trendBig" role="button" tabindex="0" aria-label="${P==='month'?'Last 12 weeks':'Last 12 months'}: ${vals.map(v=>v??'–').join(', ')}">${vals.map((v,i)=>`<div class="tb${i===cur?' now':''}"><b>${v==null?'':v}</b><i style="height:${v==null?0:Math.max(3,v)}%"></i><span>${i===0||i===cur||big&&i%3===0?lbl(keys[i]):''}</span></div>`).join('')}</div><div class="sl-cap">${P==='month'?'Last 12 weeks':'Last 12 months'}${big?'':' ▸'}</div>`;}
 // folded stack (Insights): just the key numbers of the cards inside
 function renderStkSum(){const el=$('stkSum');if(!el)return;const t=id=>($(id)?.textContent||'–').trim()||'–',W=weights(),cells=[];
   if(mod==='training'){cells.push(['Plan',t('planView').replace(' / week','/wk')],['Streak',t('consView')],['Weight',W.length?fmtKg(W[W.length-1].kg)+' kg':'–']);}
