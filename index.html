@@ -1123,6 +1123,14 @@ select{-webkit-tap-highlight-color:transparent}
 .fs-b{background:var(--surface);border-radius:24px;padding:22px 20px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06)}
 :root[data-theme="dark"] .fs-b{box-shadow:none;border:1px solid var(--border)}
 .bst{display:grid;gap:12px}
+/* settings: module toggles look like the Appearance switch (one selection style) */
+#dlgForm .set-mods{background:var(--surface2);border-radius:14px;padding:4px;gap:4px!important}
+#dlgForm .set-ck span{background:none!important;color:var(--muted)!important;height:40px!important;border-radius:11px!important;font-size:13px!important}
+#dlgForm .set-ck input:checked+span{background:var(--surface)!important;color:var(--text)!important;box-shadow:0 1px 3px rgba(15,23,42,.12)}
+#dlgForm .set-ck input:disabled+span{opacity:1!important}
+#dlgForm .set-ck span svg{width:15px;height:15px}
+/* no grey scrollbars in the full screens */
+dialog.full,.fsheet{scrollbar-width:none}dialog.full::-webkit-scrollbar,.fsheet::-webkit-scrollbar{display:none}
 .bst-o{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:22px 20px;border-radius:18px;background:var(--surface2);-webkit-tap-highlight-color:transparent}
 .bst-o b{font-size:22px;font-weight:900;letter-spacing:-.4px;color:var(--text)}.bst-o span{font-size:13px;font-weight:600;color:var(--muted)}
 .bst-o:active{transform:scale(.98)}
