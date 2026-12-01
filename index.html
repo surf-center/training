@@ -1141,10 +1141,10 @@ body.ov #ovRows .ov-v{min-width:92px!important}
 body.ov #ovRows .hb-tr .ov-v{display:none}
 body.ov #ovRows .hb-tr .ctl{width:92px;justify-content:flex-end}
 /* Insights list (like Today) and full-screen detail */
-body.insl #pairSeg,body.insl #recSeg,body.insl #overCard,body.insl #actionCard,body.insl #trendCard{display:none!important}
-body.insd[data-mod="training"]:not(.itot) .stack{display:none!important}
+body.insl #pairSeg,body.insl #recSeg,body.insl #overCard,body.insl #actionCard,body.insl #trendCard,body.insl .stack{display:none!important}
+body.itot #ovWeek,body.itot #ovDD{display:none!important}
 body.insd #actionCard>.label{display:none!important}
-body.hin #viewSeg [data-view="year"]{display:none!important}
+body.hin:not([data-mod="training"]) #viewSeg [data-view="year"]{display:none!important}
 .ins-seg{display:flex;justify-content:center;width:max-content;margin:0 auto 6px}
 #insSeg button{padding:7px 16px}
 body.insd #pairSeg,body.insd #recSeg,body.insd header,body.insd .tabbar{display:none!important}
