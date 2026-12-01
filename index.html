@@ -1285,8 +1285,8 @@ body.hin.ov .ov-side{align-items:center!important}
 body.hin.ov .ov-delta{display:flex!important;flex-direction:column;align-items:flex-end;gap:3px}
 body.hin.ov .ov-delta .dp{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
 body.hin.ov .ov-delta .dp b{font-size:13px!important;font-weight:800!important;color:var(--text)}
-body.hin.ov .ov-delta .dp.up b{color:#16a34a!important}
-:root[data-theme="dark"] body.hin.ov .ov-delta .dp.up b{color:#4ade80!important}
+body.hin.ov .ov-delta .dp.up b{color:var(--text)!important}
+:root[data-theme="dark"] body.hin.ov .ov-delta .dp.up b{color:var(--text)!important}
 body.hin.ov .ov-delta .dp.all{display:inline-flex;align-items:center;gap:5px;background:#2563eb;color:#fff;font-weight:800;border-radius:999px;padding:5px 11px;margin-bottom:2px;animation:numPop .5s cubic-bezier(.3,1.6,.5,1)}
 #ovRows .ov-v{min-width:92px;text-align:right}
 #ovRows .ov-n{font-size:16px!important;font-weight:900!important;letter-spacing:-.2px}
@@ -1933,7 +1933,7 @@ function renderOverview(){$('homeIn').hidden=true;if(!ov&&!itot())return;
   // Today: two quick comparisons, day vs yesterday and week vs last week
   if(homeIn()&&ov&&!ovDay){const td=totalScore(scoresAt('day',homeDay)),yd=totalScore(scoresAt('day',addD(homeDay,-1))),pill=(a,b,l)=>{if(a==null||b==null)return '';const d=a-b;return `<span class="dp ${d>=0?'up':'dn'}"><b>${d>=0?'+':''}${d}</b> ${l}</span>`;};
     const rng=(a,b)=>{const o={};userMods().forEach(m=>{o[m]=modScore(m,a,b);});return totalScore(o);},mon=iso(mondayOf(new Date())),dow=Math.round((parse(todayIso)-parse(mon))/864e5),lw=addD(mon,-7);
-    const all=hMods().filter(x=>x!=='training').every(hDone),isT=homeDay===todayIso;$('ovDelta').innerHTML=(pill(td,yd,isT?'vs yesterday':'vs day before')+(isT?pill(rng(mon,todayIso),rng(lw,addD(lw,dow)),'vs last week'):''))||'<span class="dp">Your first score</span>';}
+    const all=hMods().filter(x=>x!=='training').every(hDone),isT=homeDay===todayIso;$('ovDelta').innerHTML=isT?((pill(td,yd,'vs yesterday')+pill(rng(mon,todayIso),rng(lw,addD(lw,dow)),'vs last week'))||'<span class="dp">Your first score</span>'):'';}
   $('ovNote').textContent=tot==null?'Tick your first actions to get a score.':tot>=90?'Excellent. Keep the chain going.':tot>=70?'Solid. 1% better every day.':tot>=40?'Building. One more action today.':'Start small: one action today.';
   const psc=scoresAt(P,prevKey(P,K));
   const dTxt=(v,pv)=>v==null||pv==null?'':`<span class="dl ${v-pv>=0?'up':'dn'}">${v-pv>=0?'+':''}${v-pv}</span>`;
