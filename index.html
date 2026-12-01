@@ -978,7 +978,7 @@ body.ov #actionCard,body.ov #pairCard,body.ov .stack,body.ov #progCard{display:n
 #pairCard .dsc{gap:9px}
 #pairCard .dsc .dring{width:27px;height:27px;stroke-width:3.2}
 #pairCard .dsc b{font-size:25px!important;font-weight:900;letter-spacing:-.7px!important}
-.pair-seg{display:flex;justify-content:center;margin:4px 0 14px}
+.pair-seg{display:flex;justify-content:center;margin:4px 0 14px;scroll-margin-top:calc(12px + env(safe-area-inset-top))}
 /* Nutrition/Sleep: one track, two equal segments, sliding white indicator */
 .pair-seg .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(280px,100%);padding:4px;gap:0;border-radius:999px;background:var(--cell)}
 .pair-seg .seg::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--surface);box-shadow:0 1px 2px rgba(15,23,42,.06),0 2px 8px rgba(15,23,42,.08);transition:transform .25s cubic-bezier(.3,.7,.3,1)}
@@ -1945,7 +1945,11 @@ function renderSum(){
 document.addEventListener('click',e=>{
   const odb=e.target.closest('[data-ovday]');if(odb){if(odb.disabled)return;ovDay=ovDay===odb.dataset.ovday?null:odb.dataset.ovday;renderOverview();return;}
   if(e.target.closest('[data-ovclear]')){ovDay=null;renderOverview();return;}
-  const pmb=e.target.closest('[data-pm]');if(pmb){const m=pmb.dataset.pm;if(m!==mod){mod=m;try{localStorage.setItem('training.mod',m)}catch(x){}render();}return;}
+  const pmb=e.target.closest('[data-pm]');if(pmb){const m=pmb.dataset.pm;if(m!==mod){mod=m;try{localStorage.setItem('training.mod',m)}catch(x){}render();}
+    // the switch picks which plan/history shows below: open it and (on phones) bring it into view, else the tap seems to do nothing
+    if($('stack').getAttribute('aria-expanded')!=='true')setStack(true);
+    if(innerWidth<=600)setTimeout(()=>$('pairSeg').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}),0);
+    return;}
   const it=e.target.closest('[data-item]');
   if(it){const d=it.dataset.day;toggleItem(d,it.dataset.item);const dc=$('dayChecks');if(dc)dc.innerHTML=checksHTML(d);return;}
   const tg=e.target.closest('[data-tog]');
