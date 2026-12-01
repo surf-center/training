@@ -482,8 +482,8 @@ body.ov #actionCard,body.ov #todayCard,body.ov .stack,body.ov #progCard{display:
 .ov-top{display:flex;align-items:center;gap:18px;margin-top:10px}
 /* score line (replaces the heart): numbers left, line right */
 #ovRing{order:2;flex:1;min-width:0}.ov-top .ov-side{flex:none}
-.sline-w{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
-.sline-s{width:100%;height:auto;max-height:120px;overflow:visible}
+.sline-w{display:flex;flex-direction:column;align-items:center;gap:2px;max-width:300px;margin-left:auto}
+.sline-s{width:100%;height:auto;overflow:visible}
 .sl-base{stroke:var(--cell);stroke-width:1.5}
 .sl-line{fill:none;stroke:var(--text);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .sl-g0{stop-color:var(--text);stop-opacity:.12}.sl-g1{stop-color:var(--text);stop-opacity:0}
@@ -1536,13 +1536,21 @@ function ring(v){const p=v==null?0:Math.max(0,Math.min(100,v));
   </svg>`;}
 // Today 01-12: score as a line over recent periods (motivating: you see it climb), last point = now
 let lineKey='',lineVal=null;
-function scoreLine(P,K){const N={day:14,week:12,month:12,year:5}[P],keys=[K];/* bigger canvas */for(let i=1;i<N;i++)keys.unshift(prevKey(P,keys[0]));
-  const vals=keys.map(k=>k>todayIso?null:totalScore(scoresAt(P,k))),W=220,H=110,x=i=>6+i*(W-12)/(N-1),y=v=>H-8-Math.max(0,Math.min(100,v))*(H-20)/100;
+function scoreLine(P,K){
+  // Day/Week look at now (short term, "1% better"), Month/Year at the long run
+  const dayTot=k=>k>todayIso?null:totalScore(scoresAt('day',k));let keys=[],vals=[],cap='';
+  if(P==='day'){for(let i=6;i>=0;i--)keys.push(addD(K,-i));vals=keys.map(dayTot);cap='Last 7 days';}
+  else if(P==='week'){const end=K>todayIso?todayIso:(K<iso(mondayOf(new Date()))?addD(iso(mondayOf(parse(K))),6):K);
+    const raw={};for(let i=-19;i<=0;i++){const k=addD(end,i);raw[k]=dayTot(k);}
+    for(let i=13;i>=0;i--)keys.push(addD(end,-i));
+    vals=keys.map(k=>{const w=[...Array(7)].map((_,j)=>raw[addD(k,-j)]).filter(v=>v!=null);return k>todayIso||!w.length?null:Math.round(w.reduce((a,b)=>a+b,0)/w.length);});cap='7-day average';}
+  else if(P==='month'){let k=iso(mondayOf(new Date()));if(K<k)k=iso(mondayOf(parse(K)));keys=[k];for(let i=1;i<12;i++)keys.unshift(prevKey('week',keys[0]));vals=keys.map(k=>totalScore(scoresAt('week',k)));cap='Last 12 weeks';}
+  else{keys=[K];for(let i=1;i<12;i++)keys.unshift(prevKey('month',keys[0]));vals=keys.map(k=>k>todayIso?null:totalScore(scoresAt('month',k)));cap='Last 12 months';}
+  const N=keys.length,W=220,H=110,x=i=>6+i*(W-12)/(N-1),y=v=>H-8-Math.max(0,Math.min(100,v))*(H-20)/100;
   const pts=vals.map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean);
-  const cap={day:'Last 14 days',week:'Last 12 weeks',month:'Last 12 months',year:'Last 5 years'}[P];
   if(pts.length<2)return `<div class="sline-w"><svg viewBox="0 0 ${W} ${H}" class="sline-s" aria-hidden="true"><line x1="6" x2="${W-6}" y1="${H-8}" y2="${H-8}" class="sl-base"/></svg><span class="sl-cap">Your line starts here</span></div>`;
   // the current period is still running: its stretch of line is dashed, so a fresh week never looks like a drop
-  const live=keys[N-1]>=period(P,todayIso,'food')[0]&&vals[N-1]!=null,solid=live&&pts.length>2?pts.slice(0,-1):pts;
+  const live=keys[N-1]>=period(P==='month'?'week':P==='year'?'month':'day',todayIso,'food')[0]&&vals[N-1]!=null,solid=live&&pts.length>2?pts.slice(0,-1):pts;
   // one smooth curve through all points (Catmull-Rom as cubic Béziers); the running period's stretch is drawn dotted
   const f=n=>n.toFixed(1),seg=pts.slice(0,-1).map((p1,i)=>{const p0=pts[i-1]||p1,p2=pts[i+1],p3=pts[i+2]||p2;
     const c1=[p1[0]+(p2[0]-p0[0])/6,Math.min(H-8,p1[1]+(p2[1]-p0[1])/6)],c2=[p2[0]-(p3[0]-p1[0])/6,Math.min(H-8,p2[1]-(p3[1]-p1[1])/6)];
