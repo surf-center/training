@@ -1003,6 +1003,15 @@ header h1{font-size:30px!important;letter-spacing:-.7px}
 body.ov #actionCard,body.ov #pairCard,body.ov .stack,body.ov #progCard{display:none!important}
 /* Home = invoer: in de tabs alleen kalender/plan/geschiedenis */
 body.hin #todayCard,body.hin #pairCard,body.hin #ovWeek,body.hin #ovDD{display:none!important}
+/* less = more (01-12): one period choice (Insights), one header button, calm calendar head, dot only when it matters */
+body.hin #overCard>.label{display:none!important}
+#quoteBtn,#playBtn{display:none!important}
+body.hin #actionCard .hist-h,body.hin #actionCard .period,body.hin .period{display:none!important}
+body.hin #actionCard>.label{justify-content:flex-start}
+body.hin #actionCard>.label .cal-share{margin-left:auto}
+.live:not(.busy):not(.err){display:none}
+.set-play{all:unset;cursor:pointer;font-size:12px;font-weight:800;color:var(--accent)}
+.set-intro{width:100%}
 /* Today/Insights: icons only */
 body.hin .tabbar button span{display:none}
 body.hin .tabbar button{min-width:0!important;padding:11px 20px!important}
@@ -1600,7 +1609,7 @@ function renderOvWeek(){const W=$('ovWeek'),dd=$('ovDD'),now=new Date();
   dd.hidden=true;}
 function renderOverview(){$('homeIn').hidden=true;if(!ov)return;
   /* gekozen dag in de kalender neemt de plek van de periode over (hartje, score en balken); geen apart detailkaartje meer */
-  if(ovDay&&(ovP==='day'||ovDay>todayIso))ovDay=null;const P=ovDay?'day':ovP,K=ovDay||todayIso;
+  if(ovDay&&(ovP==='day'||ovDay>todayIso))ovDay=null;const P=ovDay?'day':homeIn()?'week':ovP,K=ovDay||todayIso;
   const sc=scoresAt(P,K),tot=totalScore(sc),prev=totalScore(scoresAt(P,prevKey(P,K)));
   const lbl={day:'yesterday',week:'last week',month:'last month',year:'last year'}[P];
   document.querySelectorAll('#ovSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p===ovP));
@@ -2196,7 +2205,8 @@ function openSettings(){if(!auth)return askLogin();
     ${sec('Water goal',`<input type="range" class="set-range" name="waterL" min="1" max="2.5" step="0.5" value="${wGoal()/2}"><div class="set-scale"><span>1 L</span><span>2.5 L</span></div>`,'',`<b class="set-wv" id="setWv">${L(wGoal()*500)} L</b>`)}
     ${sec('Nutrition extras',`<div class="set-x">${EXTRAS.map(a=>`<input name="x_${a}" maxlength="${X_MAX}" placeholder="Off" value="${esc(xLbl(a))}">`).join('')}</div>`,'Name them yourself. Leave empty to switch off.')}
     ${sec('Friends',setList('f',FL.map(f=>({v:f.name,st:f.mutual?'Friends':'Waiting',ok:f.mutual})),'Add a friend',30),'You see each other once you both add each other.')}
-    ${sec('Quotes',setList('q',(S.quotes||[]).map(q=>({v:q})),'Add a quote',200),'Shown with the quote button.')}`,
+    ${sec('Quotes',setList('q',(S.quotes||[]).map(q=>({v:q})),'Add a quote',200),'',`${(S.quotes||[]).length?'<button type="button" class="set-play" onclick="this.closest(\'dialog\').close();openQuotes(true)">Show</button>':''}`)}
+    ${sec('Intro',`<button type="button" class="ghost set-intro" onclick="this.closest('dialog').close();playIntro(true)">Play intro</button>`)}`,
   f=>{try{localStorage.setItem('training.themeMode',f.theme.value);localStorage.removeItem('training.themeOverride')}catch(e){}setTheme(wantedTheme());
     const mods=['training'].concat(f.m_recovery.checked?['food','sleep']:[]).concat(f.m_score.checked?['score']:[]); /* Recovery = Nutrition + Sleep samen (29-11) */
     const fr=listVals(f,'f');
