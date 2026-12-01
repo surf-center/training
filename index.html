@@ -416,7 +416,7 @@ dialog button.ghost{height:46px;padding:0 18px;border:none;border-radius:14px;ba
 #dlgForm .set-ck span{height:46px;border-radius:14px;justify-content:center;font-size:14px;font-weight:800}
 #dlgForm .set-seg{display:grid;grid-template-columns:repeat(3,1fr);border-radius:14px}
 #dlgForm .set-seg button{height:38px;border-radius:11px;font-size:13px}
-.set-mods{grid-template-columns:repeat(3,1fr)!important}
+.set-mods{grid-template-columns:1fr 1fr!important}
 /* ===== laptop layout ===== */
 @media (min-width:1000px){
   /* laptop: Today + Calendar centre stage in one column; Goal, Deadline, Plan, Consistency and Progress fold into the stack below */
@@ -1120,6 +1120,14 @@ select{-webkit-tap-highlight-color:transparent}
 .fs-x{width:42px;height:42px;flex:none;border:none;border-radius:50%;background:var(--surface);color:var(--text);font:400 28px/1 var(--font);cursor:pointer;margin-left:auto;display:grid;place-items:center;padding:0 0 3px}
 .fs-b{background:var(--surface);border-radius:24px;padding:22px 20px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06)}
 :root[data-theme="dark"] .fs-b{box-shadow:none;border:1px solid var(--border)}
+.bst{display:grid;gap:12px}
+.bst-o{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:22px 20px;border-radius:18px;background:var(--surface2);-webkit-tap-highlight-color:transparent}
+.bst-o b{font-size:22px;font-weight:900;letter-spacing:-.4px;color:var(--text)}.bst-o span{font-size:13px;font-weight:600;color:var(--muted)}
+.bst-o:active{transform:scale(.98)}
+dialog.full{width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;margin:0!important;border-radius:0!important;border:none!important;background:var(--bg);padding:calc(18px + env(safe-area-inset-top)) max(20px,calc(50vw - 300px)) calc(20px + env(safe-area-inset-bottom))!important;animation:sheetUp .3s cubic-bezier(.2,.8,.2,1)}
+dialog.full h3{font-size:26px!important;margin:4px 0 14px!important}
+dialog.full #dlgForm .set-sec{background:var(--surface);border-radius:18px;padding:16px!important;margin-bottom:12px}
+dialog.full .row{position:sticky;bottom:0;background:var(--bg);padding-top:10px}
 .big-trw{display:flex;flex-direction:column;align-items:center;gap:18px;padding:34px 0 26px}
 .big-tr{position:relative;width:170px;height:170px;border:none;padding:0;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 4px var(--border);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
 .big-tr:active{transform:scale(.96)}
@@ -1228,7 +1236,7 @@ body.hin.ov .ov-delta .dp.all{background:var(--text);color:var(--surface);font-w
 #ovRows .ov-n{font-size:16px!important;font-weight:900!important;letter-spacing:-.2px}
 #ovRows .ov-bar{height:6px!important}
 @media (max-width:380px){body.hin.ov .ov-num b{font-size:50px!important}#ovRows .ov-v{min-width:84px;font-size:24px!important}#ovRows .ov-ic{display:none!important}}
-.set-play{all:unset;cursor:pointer;font-size:12px;font-weight:800;color:var(--accent);text-transform:none;letter-spacing:0}
+.set-play{all:unset;cursor:pointer;font-size:12px;font-weight:800;color:var(--text);text-transform:none;letter-spacing:0}
 .set-intro{width:100%}
 /* Today/Insights: icons only */
 body.hin .tabbar button span{display:none}
@@ -1912,7 +1920,10 @@ let hLastOpen=null,hLast=null;
 let sheetMod=null;
 function openSheet(m){sheetMod=m;renderSheet();const f=$('fsheet');f.hidden=false;document.body.classList.add('fs-open');}
 function closeSheet(){sheetMod=null;const f=$('fsheet');f.hidden=true;document.body.classList.remove('fs-open');}
-function renderSheet(){if(!sheetMod)return;const m=sheetMod,keep=mod;mod=m;
+function renderSheet(){if(!sheetMod)return;
+  if(sheetMod==='boost'){const Q=(S.quotes||[]).length;$('fsIc').innerHTML='<svg viewBox="0 0 24 24"><path d="M13.2 2.8 5.6 13.2h6l-1.2 8 7.6-10.4h-6z"/></svg>';$('fsT').textContent='Boost';$('fsSc').innerHTML='<i>A quick lift</i>';
+    $('fsB').innerHTML=`<div class="bst">${Q?`<button type="button" class="bst-o" data-bm="quotes"><b>Quotes</b><span>Your ${Q} ${Q===1?'line':'lines'} to keep going</span></button>`:''}<button type="button" class="bst-o" data-bm="intro"><b>Intro</b><span>Goal + deadline + plan + consistency</span></button></div>`;return;}
+  const m=sheetMod,keep=mod;mod=m;
   try{const v=dayVal(m,todayIso);$('fsIc').innerHTML=`<svg viewBox="0 0 24 24">${MODS[m].icon}</svg>`;$('fsT').textContent=MODS[m].label;
     if(m==='training'){const mon=iso(mondayOf(new Date())),n=[...Array(7)].filter((_,i)=>has(addD(mon,i),'Training')).length,pw=pwOf('training'),on=has(todayIso,'Training');
       $('fsSc').innerHTML=`<b>${n}</b><i>/ ${pw||'–'} this week</i>`;
@@ -2402,6 +2413,7 @@ document.addEventListener('click',e=>{
     fillPeriod();renderWeek();renderMonth();renderSum();renderTrend();return;}
   if(e.target.closest('[data-totchart]')){UI.totChart=!UI.totChart;saveUI();document.body.classList.toggle('totchart',!!UI.totChart);return;}
   if(e.target.closest('[data-trtoggle]')){toggleItem(todayIso,'Training');if(sheetMod==='training'&&has(todayIso,'Training'))setTimeout(()=>{if(sheetMod==='training')closeSheet();},1100);return;}
+  const bmo=e.target.closest('#fsB [data-bm]');if(bmo){const k=bmo.dataset.bm;closeSheet();if(k==='quotes')openQuotes(true);else playIntro(true);return;}
   const io=e.target.closest('[data-insopen]');if(io){openIns(io.dataset.insopen);return;}
   if(e.target.closest('#ibX')){closeIns();return;}
   if(e.target.closest('#fsX')){closeSheet();return;}
@@ -2507,9 +2519,10 @@ function setTheme(t){if(document.documentElement.dataset.theme===t&&$('themeBtn'
 setTheme(wantedTheme());
 setInterval(()=>setTheme(wantedTheme()),60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTheme(wantedTheme());});
 $('playBtn').onclick=()=>playIntro(true);
-$('setBtn').onclick=()=>openSettings();
+$('setBtn').onclick=()=>{openSettings();$('dlg').classList.add('full');};
+$('dlg').addEventListener('close',()=>$('dlg').classList.remove('full'));
 // Boost: a quick lift, either your quotes or the intro video
-$('boostBtn').onclick=e=>{e.stopPropagation();const m=$('boostMenu');m.querySelector('[data-bm="quotes"]').hidden=!(S.quotes||[]).length;m.hidden=!m.hidden;$('boostBtn').setAttribute('aria-expanded',String(!m.hidden));};
+$('boostBtn').onclick=e=>{e.stopPropagation();openSheet('boost');};
 $('boostMenu').onclick=e=>{const b=e.target.closest('[data-bm]');if(!b)return;$('boostMenu').hidden=true;$('boostBtn').setAttribute('aria-expanded','false');if(b.dataset.bm==='quotes')openQuotes(true);else playIntro(true);};
 document.addEventListener('click',e=>{if(!e.target.closest('#boostMenu,#boostBtn')&&!$('boostMenu').hidden){$('boostMenu').hidden=true;$('boostBtn').setAttribute('aria-expanded','false');}});
 // Settings: appearance, which modules you use, your Nutrition extras and your friends
@@ -2520,7 +2533,7 @@ function openSettings(){if(!auth)return askLogin();
   const sec=(t,body,hint='',extra='')=>`<section class="set-sec"><div class="set-h"><span>${t}</span>${extra}</div>${hint?`<p class="set-hint">${hint}</p>`:''}${body}</section>`;
   dialog(`<h3>Settings</h3>
     ${sec('Appearance',`<input type="hidden" name="theme" value="${tm}"><div class="seg set-seg" data-seg="theme">${[['auto','Auto'],['light','Light'],['dark','Dark']].map(([v,l])=>`<button type="button" data-v="${v}"${tm===v?' class="on"':''}>${l}</button>`).join('')}</div>`,'Auto switches to dark from 19:00 to 07:00.')}
-    ${sec('Modules',`<div class="set-mods">${tick('training','Training',true)}${tick('recovery','Recovery')}${tick('score','Home')}</div>`)}
+    ${sec('Modules',`<div class="set-mods">${tick('training','Training',true)}${tick('recovery','Nutrition & Sleep')}${tick('score','Today')}</div>`)}
     ${sec('Water goal',`<input type="range" class="set-range" name="waterL" min="1" max="2.5" step="0.5" value="${wGoal()/2}"><div class="set-scale"><span>1 L</span><span>2.5 L</span></div>`,'',`<b class="set-wv" id="setWv">${L(wGoal()*500)} L</b>`)}
     ${sec('Nutrition extras',`<div class="set-x">${EXTRAS.map(a=>`<input name="x_${a}" maxlength="${X_MAX}" placeholder="Off" value="${esc(xLbl(a))}">`).join('')}</div>`,'Name them yourself. Leave empty to switch off.')}
     ${sec('Friends',setList('f',FL.map(f=>({v:f.name,st:f.mutual?'Friends':'Waiting',ok:f.mutual})),'Add a friend',30),'You see each other once you both add each other.')}
