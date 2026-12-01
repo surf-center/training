@@ -1005,8 +1005,17 @@ body.ov #actionCard,body.ov #pairCard,body.ov .stack,body.ov #progCard{display:n
 body.hin #todayCard,body.hin #pairCard,body.hin #ovWeek,body.hin #ovDD{display:none!important}
 /* less = more (01-12): one period choice (Insights), one header button, calm calendar head, dot only when it matters */
 body.hin #overCard>.label{display:none!important}
+/* Today: no chart (01-12, Jelle) — the score + delta carry it */
+body.hin #ovRing{display:none!important}
+body.hin .ov-top{margin-top:0!important}
 #quoteBtn,#playBtn{display:none!important}
-body.hin #actionCard .hist-h,body.hin #actionCard .period,body.hin .period{display:none!important}
+body.hin #actionCard .period,body.hin .period{display:none!important}
+body.hin #actionCard .hist-h{pointer-events:none;flex:none!important;justify-content:center}
+body.hin #actionCard>.label{justify-content:center!important;margin-bottom:10px!important}
+body.hin #actionCard .calhead{margin-top:0!important}
+body.hin #actionCard .dgrid.wk .xm{left:6%;top:6%;width:88%;height:88%}body.hin #actionCard .dgrid.wk .xm path{stroke-width:13}
+body.hin #actionCard .hist-h{width:auto!important}body.hin #actionCard .hist-h span.hist-m{flex:none!important;text-align:center}
+body.hin #actionCard .hist-h .hist-s{display:none!important}
 body.hin #actionCard>.label{justify-content:flex-start}
 body.hin #actionCard>.label .cal-share{margin-left:auto}
 .live:not(.busy):not(.err){display:none}
@@ -1025,11 +1034,16 @@ body.hin .stack[aria-expanded="false"] .stk-sum{display:flex;justify-content:spa
 /* calendar head: periods centred, share on the right */
 body.hin #actionCard .calhead{justify-content:center;position:relative;margin-top:2px}
 body.hin #actionCard .calhead .cal-share{position:absolute;right:0;top:50%;transform:translateY(-50%);margin:0!important}
-body.hin #actionCard>.label:empty,body.hin #actionCard>.label:not(:has(> :not(.hist-h):not([hidden]))){display:none}
+
 /* Today: training days evenly spread, cross stays inside the row */
 #ovRows .hb-wkd{padding:0 4px;margin:10px 0 4px!important}
 #ovRows .hb-wkd .dc{width:38px}
 #ovRows .hb-wkd .cday{max-width:38px}
+/* mobile polish (01-12): cross stays inside its day, score + delta on one line */
+#ovRows .hb-wkd .xm{left:6%;top:6%;width:88%;height:88%}
+#ovRows .hb-wkd .xm path{stroke-width:13}
+body.hin .ov-top .ov-side{flex:1!important;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+body.hin .ov-side .ov-delta{margin-top:0!important}
 .set-play{all:unset;cursor:pointer;font-size:12px;font-weight:800;color:var(--accent)}
 .set-intro{width:100%}
 /* Today/Insights: icons only */
