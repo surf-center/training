@@ -1243,9 +1243,10 @@ body.hin #consCard .countdown,body.hin #planCard .countdown{font-size:26px!impor
 /* calendar head: periods centred, share on the right */
 body.hin #actionCard .calhead{justify-content:flex-start;margin-top:2px}
 body.hin #actionCard .calhead .cal-share{margin-left:auto!important}
-body.hin #actionCard .calhead{justify-content:center!important;position:relative}
-body.hin #actionCard .calhead .cal-share{position:absolute;right:0;top:50%;transform:translateY(-50%);background:none!important;margin:0!important}
-body.hin #actionCard .calhead .period{flex:none!important;width:auto!important;position:absolute;left:0;top:50%;transform:translateY(-50%)}body.hin #actionCard .calhead .period select{width:auto!important;min-width:0}
+body.hin #actionCard .calhead{justify-content:space-between!important;gap:8px!important}
+body.hin #actionCard .calhead .cal-share{background:none!important;margin:0!important;flex:none}
+body.hin #actionCard .calhead .period{flex:none!important;width:auto!important}
+body.hin #actionCard .calhead .seg{flex:none}body.hin #actionCard .calhead .period select{width:auto!important;min-width:0}
 
 /* Today: training days evenly spread, cross stays inside the row */
 #ovRows .hb-wkd{padding:0 8px;margin:12px 0 6px!important}
@@ -1593,7 +1594,7 @@ const xLbl=a=>{const v=S.settings['x_'+a];return v==null?xDef(a):String(v).slice
 const xOn=()=>EXTRAS.filter(a=>xLbl(a).trim()!=='');
 const itemLbl=a=>EXTRAS.includes(a)?xLbl(a):(ITEM_LBL[a]||a);
 const ITEM_HINT={};
-const hasScore=()=>(S.modules||[]).includes('score'); // Score tab (with Friends) is switched on per person, like Nutrition
+const hasScore=()=>true; // Today + Insights for everyone (01-12); 'score' in the sheet no longer needed // Score tab (with Friends) is switched on per person, like Nutrition
 const userMods=()=>{const m=(S.modules||['training']).filter(x=>MODS[x]);return m.length?m:['training'];};
 let mod=(()=>{try{return localStorage.getItem('training.mod')||'training'}catch(e){return 'training'}})();
 const perWeek=()=>{const M=MODS[mod],n=parseInt(S.settings[M.plan],10);return n>=1&&n<=7?n:M.def;};
@@ -2054,7 +2055,7 @@ function trendBars(P,k,m){const keys=[k];for(let i=1;i<12;i++)keys.unshift(prevK
   return barsHTML(keys,vals,P==='month'?'Last 12 weeks':'Last 12 months',lbl,'trendBig');}
 // folded stack (Insights): just the key numbers of the cards inside
 function renderStkSum(){const el=$('stkSum');if(!el)return;const t=id=>($(id)?.textContent||'–').trim()||'–',W=weights(),cells=[];
-  if(mod==='training'){cells.push(['Plan',t('planView').replace(' / week','/wk')],['Streak',t('consView')],['Weight',W.length?fmtKg(W[W.length-1].kg)+' kg':'–']);}
+  if(mod==='training'){cells.push(['Plan',t('planView').replace(' / week','/wk')],['Streak',t('consView')]);}
   else cells.push(['Target',t('planView')],[t('dlTtl'),t('dlCount')]);
   el.innerHTML=cells.map(([l,v])=>`<span><i>${esc(l)}</i><b>${esc(v)}</b></span>`).join('')+'<em class="stk-chev" aria-hidden="true"></em>';}
 // module switch: glassy tab bar (only when a person has more than one module)
