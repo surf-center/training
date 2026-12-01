@@ -1177,6 +1177,11 @@ body.itot #ovSeg [data-p="day"],body.itot #ovSeg [data-p="year"]{display:none!im
 .tt-b.fut i{background:var(--cell)}
 .tt-b b{font-size:10px;font-weight:800;color:var(--muted);min-height:12px}.tt-b.now b{color:var(--text)}
 .tt-b span{font-size:10.5px;font-weight:800;color:var(--muted2)}.tt-b.now span{color:var(--text)}
+body.ov #overCard{position:relative;overflow:visible}
+body.ov #overCard::before,body.ov #overCard::after{content:"";position:absolute;left:14px;right:14px;bottom:-8px;height:20px;border-radius:0 0 22px 22px;background:var(--surface);opacity:.75;z-index:-1;box-shadow:0 4px 12px rgba(15,23,42,.05)}
+body.ov #overCard::after{left:28px;right:28px;bottom:-15px;opacity:.45}
+:root[data-theme="dark"] body.ov #overCard::before,:root[data-theme="dark"] body.ov #overCard::after{border:1px solid var(--border);border-top:none}
+.day-dots{display:flex;justify-content:center;gap:6px;margin-top:22px}.day-dots i{width:6px;height:6px;border-radius:50%;background:var(--cell);cursor:pointer}.day-dots i.on{background:var(--text);width:16px;border-radius:3px}
 @keyframes fsInR{from{transform:translateX(40px);opacity:0}}@keyframes fsInL{from{transform:translateX(-40px);opacity:0}}
 .fs-dots{display:flex;justify-content:center;gap:6px;margin-top:16px}.fs-dots i{width:6px;height:6px;border-radius:50%;background:var(--cell)}.fs-dots i.on{background:var(--text)}
 /* only Training: no day score on Today */
@@ -1816,7 +1821,7 @@ function weakest(m,a,b){const M=MODS[m],st=startOf(m);if(!st)return 'Not started
 let ovP=(()=>{try{return localStorage.getItem('training.ovp')||'week'}catch(e){return 'week'}})();
 let ov=(()=>{try{return localStorage.getItem('training.ov')==='1'}catch(e){return false}})();
 let insTot=(()=>{try{return localStorage.getItem('training.instot')==='1'}catch(e){return false}})();
-let totK=null,insView=null,insP=(()=>{try{return localStorage.getItem('training.insp')==='month'?'month':'week'}catch(e){return 'week'}})(); // Insights: null = list of four, else the part opened full screen
+let homeDay=todayIso,totK=null,insView=null,insP=(()=>{try{return localStorage.getItem('training.insp')==='month'?'month':'week'}catch(e){return 'week'}})(); // Insights: null = list of four, else the part opened full screen
 const itot=()=>homeIn()&&!ov&&insTot&&!!insView;
 function ring(v){const p=v==null?0:Math.max(0,Math.min(100,v));
   const H='M70 32.2 C 77.2 21.4, 88 13, 101.2 13 C 118 13, 132.4 26.2, 132.4 46.6 C 132.4 79, 101.2 105.4, 70 127 C 38.8 105.4, 7.6 79, 7.6 46.6 C 7.6 26.2, 22 13, 38.8 13 C 52 13, 62.8 21.4, 70 32.2 Z'; /* start bovenin (inkeping), met de klok mee zoals de oude ring */
@@ -1891,14 +1896,14 @@ function renderOvWeek(){const W=$('ovWeek'),dd=$('ovDD'),now=new Date();
   dd.hidden=true;}
 function renderOverview(){$('homeIn').hidden=true;if(!ov&&!itot())return;
   /* gekozen dag in de kalender neemt de plek van de periode over (hartje, score en balken); geen apart detailkaartje meer */
-  if(ovDay&&(ovP==='day'||ovDay>todayIso))ovDay=null;const P=ovDay||(homeIn()&&ov)?'day':ovP,K=ovDay||(itot()&&totK)||todayIso;
+  if(ovDay&&(ovP==='day'||ovDay>todayIso))ovDay=null;const P=ovDay||(homeIn()&&ov)?'day':ovP,K=ovDay||(itot()&&totK)||(homeIn()&&ov?homeDay:todayIso);
   const sc=scoresAt(P,K),tot=totalScore(sc),prev=totalScore(scoresAt(P,prevKey(P,K)));
   const lbl={day:'yesterday',week:'last week',month:'last month',year:'last year'}[P];
   document.querySelectorAll('#ovSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p===ovP));
   const pop=$('ovNum').dataset.v!==undefined&&$('ovNum').dataset.v!==String(tot)&&$('ovNum').dataset.k===P+K;if(itot()){const W=P==='week',keys=W?[...Array(7)].map((_,i)=>addD(iso(mondayOf(parse(K))),i)):(()=>{const k=[iso(new Date(parse(K).getFullYear(),parse(K).getMonth(),1))];for(let i=1;i<12;i++)k.unshift(prevKey('month',k[0]));return k;})();
     const vals=keys.map(k=>k>todayIso?null:totalScore(scoresAt(W?'day':'month',k))),cur=W?keys.indexOf(todayIso):11,L=k=>W?parse(k).toLocaleDateString(LOC,{weekday:'narrow'}):parse(k).toLocaleDateString(LOC,{month:'narrow'});
     $('ovRing').innerHTML=`<div class="tt" style="--n:${keys.length}">${keys.map((k,i)=>`<div class="tt-b${i===cur?' now':''}${k>todayIso?' fut':''}"><b>${vals[i]==null?'':vals[i]}</b><i style="height:${vals[i]==null?0:Math.max(3,vals[i])}%"></i><span>${L(k)}</span></div>`).join('')}</div>`;}
-  else{const d=scoreLine(P,K,null,'lineBig',true),lb=x=>x===todayIso?'Today':P==='month'?'W'+isoWeek(parse(x)):P==='year'?parse(x).toLocaleDateString(LOC,{month:'short'}):fmtDs(x);$('ovRing').innerHTML=barsHTML(d.keys,d.vals,d.cap,lb,'lineBig');}document.querySelector('.ov-top').classList.toggle('big',!!UI.lineBig);$('ovNum').innerHTML=`<b class="${pop?'pop':''}">${tot==null?'–':tot}</b><span>${homeIn()&&ov&&!ovDay?'today':itot()&&!ovDay?(totK?(P==='week'?'W'+isoWeek(parse(K)):parse(K).toLocaleDateString(LOC,{month:'long'})):'this '+P):'score'}</span>`;$('ovNum').dataset.v=String(tot);$('ovNum').dataset.k=P+K;renderOvWeek();
+  else{const d=scoreLine(P,K,null,'lineBig',true),lb=x=>x===todayIso?'Today':P==='month'?'W'+isoWeek(parse(x)):P==='year'?parse(x).toLocaleDateString(LOC,{month:'short'}):fmtDs(x);$('ovRing').innerHTML=barsHTML(d.keys,d.vals,d.cap,lb,'lineBig');}document.querySelector('.ov-top').classList.toggle('big',!!UI.lineBig);$('ovNum').innerHTML=`<b class="${pop?'pop':''}">${tot==null?'–':tot}</b><span>${homeIn()&&ov&&!ovDay?(homeDay===todayIso?'today':homeDay===addD(todayIso,-1)?'yesterday':parse(homeDay).toLocaleDateString(LOC,{weekday:'long'})):itot()&&!ovDay?(totK?(P==='week'?'W'+isoWeek(parse(K)):parse(K).toLocaleDateString(LOC,{month:'long'})):'this '+P):'score'}</span>`;$('ovNum').dataset.v=String(tot);$('ovNum').dataset.k=P+K;renderOvWeek();
   const dlt=tot!=null&&prev!=null?tot-prev:null;
   $('ovDelta').innerHTML=ovDay?`<span class="ov-dsel">${parse(ovDay).toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'short'})}<button type="button" class="ov-dx" data-ovclear aria-label="Back">×</button></span>`:dlt==null?'<span class="muted">Your first score</span>':`<b class="${dlt>=0?'up':'dn'}">${dlt>=0?'+':''}${dlt}</b> vs ${lbl}`;
   if(itot()){const sel=$('totSel'),opts=[];if(P==='week'){let m=iso(mondayOf(new Date()));for(let i=0;i<12;i++){opts.push([m,'W'+isoWeek(parse(m))]);m=addD(m,-7);}}else{const t=new Date();for(let i=0;i<12;i++){const d=new Date(t.getFullYear(),t.getMonth()-i,1);opts.push([iso(d),d.toLocaleDateString(LOC,{month:'short'})]);}}
@@ -1907,14 +1912,16 @@ function renderOverview(){$('homeIn').hidden=true;if(!ov&&!itot())return;
     let a1,a0,b0;if(P==='week'){a1=iso(mondayOf(new Date()));a0=addD(a1,-7);b0=addD(todayIso,-7);}else{const t=new Date();a1=iso(new Date(t.getFullYear(),t.getMonth(),1));const pm=new Date(t.getFullYear(),t.getMonth()-1,1);a0=iso(pm);b0=iso(new Date(pm.getFullYear(),pm.getMonth(),Math.min(t.getDate(),new Date(pm.getFullYear(),pm.getMonth()+1,0).getDate())));}
     const x=rng(a1,todayIso),y=rng(a0,b0),d=x!=null&&y!=null?x-y:null;$('ovDelta').innerHTML=d==null?'<span class="muted">Your first score</span>':`<b class="${d>=0?'up':'dn'}">${d>=0?'+':''}${d}</b> vs last ${P}`;}
   // Today: two quick comparisons, day vs yesterday and week vs last week
-  if(homeIn()&&ov&&!ovDay){const td=totalScore(scoresAt('day',todayIso)),yd=totalScore(scoresAt('day',addD(todayIso,-1))),pill=(a,b,l)=>{if(a==null||b==null)return '';const d=a-b;return `<span class="dp ${d>=0?'up':'dn'}"><b>${d>=0?'+':''}${d}</b> ${l}</span>`;};
+  if(homeIn()&&ov&&!ovDay){const td=totalScore(scoresAt('day',homeDay)),yd=totalScore(scoresAt('day',addD(homeDay,-1))),pill=(a,b,l)=>{if(a==null||b==null)return '';const d=a-b;return `<span class="dp ${d>=0?'up':'dn'}"><b>${d>=0?'+':''}${d}</b> ${l}</span>`;};
     const rng=(a,b)=>{const o={};userMods().forEach(m=>{o[m]=modScore(m,a,b);});return totalScore(o);},mon=iso(mondayOf(new Date())),dow=Math.round((parse(todayIso)-parse(mon))/864e5),lw=addD(mon,-7);
-    const all=hMods().filter(x=>x!=='training').every(hDone);$('ovDelta').innerHTML=((all?'<span class="dp all">Day complete</span>':pill(td,yd,'vs yesterday'))+pill(rng(mon,todayIso),rng(lw,addD(lw,dow)),'vs last week'))||'<span class="dp">Your first score</span>';}
+    const all=hMods().filter(x=>x!=='training').every(hDone),isT=homeDay===todayIso;$('ovDelta').innerHTML=((all?'<span class="dp all">Day complete</span>':pill(td,yd,isT?'vs yesterday':'vs day before'))+(isT?pill(rng(mon,todayIso),rng(lw,addD(lw,dow)),'vs last week'):''))||'<span class="dp">Your first score</span>';}
   $('ovNote').textContent=tot==null?'Tick your first actions to get a score.':tot>=90?'Excellent. Keep the chain going.':tot>=70?'Solid. 1% better every day.':tot>=40?'Building. One more action today.':'Start small: one action today.';
   const psc=scoresAt(P,prevKey(P,K));
   const dTxt=(v,pv)=>v==null||pv==null?'':`<span class="dl ${v-pv>=0?'up':'dn'}">${v-pv>=0?'+':''}${v-pv}</span>`;
   $('ovRows').classList.remove('compact');$('ovNote').hidden=true;
   hLast={sc,P,K};renderHome();
+  {let dd=$('dayDots');if(!dd){dd=document.createElement('div');dd.id='dayDots';dd.className='day-dots';$('overCard').appendChild(dd);}dd.hidden=!(homeIn()&&ov);
+    if(!dd.hidden)dd.innerHTML=[...Array(7)].map((_,i)=>{const d=addD(todayIso,i-6);return `<i class="${d===homeDay?'on':''}" data-hday="${d}" title="${fmtDs(d)}"></i>`;}).join('');}
   // trend: total per week, last 12 weeks
   const wk=[];for(let i=11;i>=0;i--){const k=addD(iso(mondayOf(new Date())),-7*i);wk.push(totalScore(scoresAt('week',k)));}
   const pts=wk.map((v,i)=>v==null?null:[8+i*(284/11),70-v*0.6]);
@@ -1931,7 +1938,7 @@ function renderOverview(){$('homeIn').hidden=true;if(!ov&&!itot())return;
 let hSel={day:null,m:null};
 const homeIn=()=>hasScore();
 const hMods=()=>['training','food','sleep'].filter(m=>userMods().includes(m));
-function hDone(m){if(m==='training')return has(todayIso,'Training');if(m==='sleep')return rateOf(todayIso)>0;return dayVal(m,todayIso)>=100;}
+function hDone(m){if(m==='training')return has(homeDay,'Training');if(m==='sleep')return rateOf(homeDay)>0;return dayVal(m,homeDay)>=100;}
 function hOpen(){if(hSel.day===todayIso)return hSel.m;const U=hMods();
   if(U.includes('sleep')&&!hDone('sleep')&&new Date().getHours()<12)return 'sleep';return U.find(m=>m!=='training'&&!hDone(m))||null;}
 const OKI='<span class="hb-ok"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span>';
@@ -1946,10 +1953,10 @@ function hBody(m){const keep=mod;mod=m;let sum='',body='';
   }finally{mod=keep;}
   return {sum,body};}
 function hRow(m,v,P,K,open){
-  if(m==='training'&&ov&&homeIn()){const on=has(todayIso,'Training');
+  if(m==='training'&&ov&&homeIn()){const on=has(homeDay,'Training');
     return `<div class="hb hb-tr" data-hbody="training"><div class="ov-row" data-hblk="training" role="button" tabindex="0"><span class="ov-ic"><svg viewBox="0 0 24 24">${MODS[m].icon}</svg></span>
       <span class="ov-mid"><span class="ov-n">${MODS[m].label}</span><span class="ov-bar"><i style="width:${on?100:0}%"></i></span></span>
-      <b class="ov-v"></b><span class="ctl"><button type="button" class="tr-c${on?' on':''}" data-trtoggle aria-pressed="${on}" aria-label="Trained today">${on?crossSVG(todayIso,false):''}</button></span></div></div>`;}
+      <b class="ov-v"></b><span class="ctl"><button type="button" class="tr-c${on?' on':''}" data-trtoggle aria-pressed="${on}" aria-label="Trained today">${on?crossSVG(homeDay,false):''}</button></span></div></div>`;}
   const {sum,body}=hBody(m);
   const val=m==='training'&&P==='day'?(has(K,'Training')?`<span class="ov-x">${crossSVG(K,!ovDay)}</span>`:'<span class="ov-box" aria-label="Not yet"></span>'):(v==null?'–':v)+(v!=null?'<i>/ 100</i>':'');
   return `<div class="hb${open?' open':''}" data-hbody="${m}"><button type="button" class="ov-row" data-hblk="${m}" aria-expanded="${open}"><span class="ov-ic"><svg viewBox="0 0 24 24">${MODS[m].icon}</svg></span>
@@ -1964,15 +1971,17 @@ function renderSheet(){if(!sheetMod)return;
   if(sheetMod==='boost'){const Q=(S.quotes||[]).length;$('fsIc').innerHTML='<svg viewBox="0 0 24 24"><path d="M13.2 2.8 5.6 13.2h6l-1.2 8 7.6-10.4h-6z"/></svg>';$('fsT').textContent='Boost';$('fsSc').innerHTML='<i>A quick lift</i>';
     $('fsB').innerHTML=`<div class="bst">${Q?`<button type="button" class="bst-o" data-bm="quotes"><b>Quotes</b></button>`:''}<button type="button" class="bst-o" data-bm="intro"><b>Why</b></button></div>`;return;}
   const m=sheetMod,keep=mod;mod=m;
-  try{const v=dayVal(m,todayIso);$('fsIc').innerHTML=`<svg viewBox="0 0 24 24">${MODS[m].icon}</svg>`;$('fsT').textContent=MODS[m].label;
-    if(m==='training'){const mon=iso(mondayOf(new Date())),n=[...Array(7)].filter((_,i)=>has(addD(mon,i),'Training')).length,pw=pwOf('training'),on=has(todayIso,'Training');
+  try{const v=dayVal(m,homeDay);$('fsIc').innerHTML=`<svg viewBox="0 0 24 24">${MODS[m].icon}</svg>`;$('fsT').textContent=MODS[m].label;
+    if(m==='training'){const mon=iso(mondayOf(new Date())),n=[...Array(7)].filter((_,i)=>has(addD(mon,i),'Training')).length,pw=pwOf('training'),on=has(homeDay,'Training');
       $('fsSc').innerHTML=`<b>${n}</b><i>/ ${pw||'–'} this week</i>`;
-      $('fsB').innerHTML=`<div class="big-trw"><button type="button" class="big-tr${on?' on':''}" data-trtoggle aria-pressed="${on}" aria-label="Trained today">${on?crossSVG(todayIso,false):''}</button><p>${on?'Trained today':'Tap when you trained'}</p></div>`;}
-    else{$('fsSc').innerHTML=`<b>${v}</b><i>/ 100 today</i>`;$('fsB').innerHTML=`<div class="checks">${checksHTML(todayIso)}</div>`;}}finally{mod=keep;}const L=hMods();if(L.length>1)$('fsB').insertAdjacentHTML('beforeend',`<div class="fs-dots">${L.map(x=>`<i class="${x===sheetMod?'on':''}"></i>`).join('')}</div>`);}
-// swipe left/right in the full screen = next/previous part
-{let sx=0,sy=0;const fs=document.getElementById('fsheet');fs.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
-  fs.addEventListener('touchend',e=>{if(!sheetMod||sheetMod==='boost')return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)<60||Math.abs(dy)>50)return;
-    const L=hMods(),i=L.indexOf(sheetMod),n=L[(i+(dx<0?1:-1)+L.length)%L.length];if(n&&n!==sheetMod){sheetMod=n;renderSheet();const b=$('fsB');b.style.animation='none';void b.offsetWidth;b.style.animation=(dx<0?'fsInR':'fsInL')+' .28s cubic-bezier(.2,.8,.2,1)';}},{passive:true});}
+      $('fsB').innerHTML=`<div class="big-trw"><button type="button" class="big-tr${on?' on':''}" data-trtoggle aria-pressed="${on}" aria-label="Trained today">${on?crossSVG(homeDay,false):''}</button><p>${on?'Trained today':'Tap when you trained'}</p></div>`;}
+    else{$('fsSc').innerHTML=`<b>${v}</b><i>/ 100 today</i>`;$('fsB').innerHTML=`<div class="checks">${checksHTML(homeDay)}</div>`;}}finally{mod=keep;}}
+// Today is a stack of days: swipe right for yesterday (up to 6 days back), left to come back
+function setHomeDay(d,dir){if(d>todayIso||d<addD(todayIso,-6)||d===homeDay)return;homeDay=d;hSel={day:null,m:null};renderOverview();
+  const c=$('overCard');c.style.animation='none';void c.offsetWidth;c.style.animation=(dir>0?'fsInL':'fsInR')+' .3s cubic-bezier(.2,.8,.2,1)';}
+{let sx=0,sy=0;const oc=document.getElementById('overCard');oc.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+  oc.addEventListener('touchend',e=>{if(!ov)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)<60||Math.abs(dy)>50)return;
+    setHomeDay(addD(homeDay,dx>0?-1:1),dx>0?1:-1);},{passive:true});}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(sheetMod)closeSheet();else if(insView)closeIns();}});
 function renderHome(){$('homeIn').hidden=true;if((!ov&&!itot())||!hLast)return;const {sc,P,K}=hLast,o=null,el=$('ovRows');renderSheet();
   el.innerHTML=userMods().map(m=>hRow(m,sc[m],P,K,m===o)).join('');
@@ -2199,7 +2208,7 @@ const INSIGHT_ICON='<path d="M3.5 17.5l5.2-5.6 4 3.4 7.8-8.6"/><path d="M15.4 6.
 const BOLT_ICON='<path d="M13.2 2.8 5.6 13.2h6l-1.2 8 7.6-10.4h-6z"/>';
 const HOME_ICON='<path d="M4 11.2 12 4.5l8 6.7V19a1 1 0 0 1-1 1h-4.6v-5.4H9.6V20H5a1 1 0 0 1-1-1z"/>';
 const OV_ICON='<path d="M12 20.2s-7.6-4.6-7.6-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.6 2.7c0 5.6-7.6 10.2-7.6 10.2z"/>';
-function setMod(m){if(m!=='overview'&&insView&&!ov){closeIns();return;}if(m!=='overview'&&ov&&homeIn()&&userMods().includes('training'))m='training';if(m==='overview'){if(ov||!hasScore())return;ov=true;insView=null;insTot=false;}else{if(!ov&&m===mod)return;ov=false;mod=m;try{localStorage.setItem('training.mod',m)}catch(e){}}
+function setMod(m){if(m!=='overview'&&insView&&!ov){closeIns();return;}if(m!=='overview')homeDay=todayIso;if(m!=='overview'&&ov&&homeIn()&&userMods().includes('training'))m='training';if(m==='overview'){if(ov||!hasScore())return;ov=true;insView=null;insTot=false;}else{if(!ov&&m===mod)return;ov=false;mod=m;try{localStorage.setItem('training.mod',m)}catch(e){}}
   try{localStorage.setItem('training.ov',ov?'1':'0')}catch(e){}
   render();window.scrollTo({top:0,behavior:'smooth'});}
 
@@ -2457,7 +2466,8 @@ document.addEventListener('click',e=>{
     else{monthStart=parse(k);const t=new Date(monthStart);t.setDate(4);weekStart=mondayOf(t);year=monthStart.getFullYear();}
     fillPeriod();renderWeek();renderMonth();renderSum();renderTrend();return;}
   if(e.target.closest('[data-totchart]')){UI.totChart=!UI.totChart;saveUI();document.body.classList.toggle('totchart',!!UI.totChart);return;}
-  if(e.target.closest('[data-trtoggle]')){toggleItem(todayIso,'Training');if(sheetMod==='training'&&has(todayIso,'Training'))setTimeout(()=>{if(sheetMod==='training')closeSheet();},1100);return;}
+  const hd=e.target.closest('[data-hday]');if(hd){setHomeDay(hd.dataset.hday,hd.dataset.hday<homeDay?1:-1);return;}
+  if(e.target.closest('[data-trtoggle]')){toggleItem(homeDay,'Training');if(sheetMod==='training'&&has(homeDay,'Training'))setTimeout(()=>{if(sheetMod==='training')closeSheet();},1100);return;}
   const bmo=e.target.closest('#fsB [data-bm]');if(bmo){const k=bmo.dataset.bm;closeSheet();if(k==='quotes')openQuotes(true);else playIntro(true);return;}
   const ip=e.target.closest('[data-insp]');if(ip){insP=ip.dataset.insp;try{localStorage.setItem('training.insp',insP)}catch(x){}renderInsList();return;}
   const io=e.target.closest('[data-insopen]');if(io){openIns(io.dataset.insopen);return;}
