@@ -1131,26 +1131,57 @@ async function load(){
   showWho();
   if(!remote()){setSync('','Not logged in');render();setTimeout(askLogin,300);return;}
   S=ls.get(LS_DATA(),S);render();setSync('busy','Loading…');
-  try{
-    const r=await fetch(API_URL+'?name='+encodeURIComponent(auth.name)+'&token='+encodeURIComponent(auth.token));
-    const j=await r.json();
-    if(!j.ok)throw new Error(j.error||'Error');
-    setData(j);setSync('ok','Connected to Google');
-  }catch(e){setSync('err','Sheet unreachable: '+e.message);if(/log in/i.test(e.message)){logout();setTimeout(askLogin,300);}}
-  render();
+  await refresh(true);
 }
+// Fetch fresh data from the sheet. Used at start and whenever the app comes back to the front
+// (Dock/PWA stays open in the background). One fetch at a time, at most once per REFRESH_MS,
+// and never while a save is running or local input is unsent (a newer save always wins).
+const REFRESH_MS=30000;let lastSync=0,refreshing=null,saving=0,saveGen=0;
+function refresh(force){
+  if(!remote())return Promise.resolve();
+  if(refreshing)return refreshing;
+  if(!force&&(saving||Date.now()-lastSync<REFRESH_MS))return Promise.resolve();
+  const gen=saveGen,a=auth;
+  refreshing=(async()=>{
+    try{
+      const r=await fetch(API_URL+'?name='+encodeURIComponent(a.name)+'&token='+encodeURIComponent(a.token),{cache:'no-store'});
+      const j=await r.json();
+      if(!j.ok)throw new Error(j.error||'Error');
+      // a save started meanwhile (or user switched): its answer is newer, drop this one
+      if(gen!==saveGen||saving||auth!==a)return;
+      setData(j);lastSync=Date.now();setSync('ok','Connected to Google');
+    }catch(e){setSync('err','Sheet unreachable: '+e.message);if(/log in/i.test(e.message)){logout();setTimeout(askLogin,300);}}
+    finally{refreshing=null;}
+    render();
+  })();
+  return refreshing;
+}
+// back in front: new day -> reload page (dates are fixed at start), otherwise fetch fresh data
+function onResume(){
+  if(document.hidden)return;
+  const busy=$('dlg').open||!!($('wKg').value||$('wFat').value)||saving;
+  if(iso(new Date())!==todayIso&&!busy){location.reload();return;}
+  if(!busy)refresh(false);
+}
+document.addEventListener('visibilitychange',onResume);
+addEventListener('focus',onResume);
+addEventListener('online',onResume);
+addEventListener('pageshow',e=>{if(e.persisted)onResume();});
+setInterval(()=>{if(!document.hidden)onResume();},5*60000);
 
 // Optimistic: update locally first, then write to the sheet.
 async function save(payload){
   if(!remote()){render();askLogin();return;}
   ls.set(LS_DATA(),S);render();
-  setSync('busy','Saving…');
+  setSync('busy','Saving…');saving++;const gen=++saveGen;
   try{
     const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...payload,name:auth.name,token:auth.token})});
     const j=await r.json();
     if(!j.ok)throw new Error(j.error||'Error');
-    setData(j);setSync('','Saved to Google');render();
+    // only the newest save may replace local state (older answers lack later optimistic ticks)
+    if(gen===saveGen){setData(j);lastSync=Date.now();}setSync('','Saved to Google');render();
   }catch(e){setSync('err','Not saved: '+e.message);}
+  finally{saving--;}
 }
 function saveSettings(obj){Object.assign(S.settings,obj);save({type:'settings',settings:obj});}
 
