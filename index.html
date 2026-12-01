@@ -347,6 +347,37 @@ button.ghost{font-weight:700;border-radius:11px}
 #intro .in-bar i{display:block;height:100%;width:0;background:#60a5fa;border-radius:3px}
 #intro .in-skip{top:calc(28px + env(safe-area-inset-top));bottom:auto;right:20px;color:rgba(255,255,255,.6)}
 @media (max-width:420px){#intro .in-term{font-size:23px}#intro .in-final .word{font-size:54px}#intro .in-final .eq{font-size:38px}}
+
+/* ===== 01-12: intro in light mode: the dark intro, inverted (blues stay blue via hue-rotate) ===== */
+:root:not([data-theme="dark"]) #intro{filter:invert(1) hue-rotate(180deg)}
+
+/* ===== 01-12: dialogs (settings, login, edits) in the card style: calm, roomy, no clutter ===== */
+dialog{border:none;border-radius:24px;padding:24px 22px 20px;box-shadow:0 2px 6px rgba(15,23,42,.06),0 24px 60px rgba(15,23,42,.18);max-height:calc(100dvh - 32px);overflow:auto}
+:root[data-theme="dark"] dialog{border:1px solid var(--border)}
+dialog::backdrop{background:rgba(15,23,42,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog h3{font-size:22px!important;font-weight:900;letter-spacing:-.4px;margin:0 0 6px!important}
+dialog p{font-size:13px!important;font-weight:600;color:var(--muted)!important;line-height:1.4}
+dialog label:not(.set-ck){font-size:10px!important;font-weight:700!important;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)!important;margin:14px 0 6px!important}
+dialog input:not([type=checkbox]):not([type=range]):not([type=hidden]),dialog select,dialog textarea{height:48px;padding:0 14px;border:none;border-radius:14px;background:var(--surface2);font-size:16px;font-weight:600}
+dialog textarea{height:auto;padding:12px 14px}
+dialog input:focus,dialog select:focus,dialog textarea:focus{box-shadow:0 0 0 2px var(--text)}
+dialog .row{gap:8px}
+dialog button.primary{height:46px;padding:0 22px;border-radius:14px;font-size:15px;font-weight:800;background:var(--text);color:var(--surface)}
+dialog button.ghost{height:46px;padding:0 18px;border:none;border-radius:14px;background:none;font-size:15px;font-weight:700;color:var(--muted)}
+@media (max-width:600px){
+  dialog{margin:auto auto 0;width:100%;max-width:none;border-radius:26px 26px 0 0;padding:22px 20px calc(18px + env(safe-area-inset-bottom))}
+  dialog .row{justify-content:stretch!important}dialog .row button{flex:1}
+}
+/* settings: fewer words, one label style, no dividers */
+#dlgForm .set-hint{display:none}
+#dlgForm .set-sec{border-top:none!important;padding:12px 0!important}
+#dlgForm .set-h{font-size:10px!important;font-weight:700!important;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)!important;margin-bottom:8px!important}
+#dlgForm .set-wv{font-size:12px!important;letter-spacing:0;text-transform:none}
+#dlgForm .set-ck span{height:44px;border-radius:14px;justify-content:center;font-size:14px}
+#dlgForm .set-ck span svg{display:none}
+#dlgForm .set-seg{display:grid;grid-template-columns:repeat(3,1fr);border-radius:14px}
+#dlgForm .set-seg button{height:38px;border-radius:11px;font-size:13px}
+.set-mods{grid-template-columns:repeat(3,1fr)!important}
 /* ===== laptop layout ===== */
 @media (min-width:1000px){
   /* laptop: Today + Calendar centre stage in one column; Goal, Deadline, Plan, Consistency and Progress fold into the stack below */
@@ -1044,7 +1075,7 @@ body.hin #actionCard .calhead .cal-share{position:absolute;right:0;top:50%;trans
 #ovRows .hb-wkd .xm path{stroke-width:13}
 body.hin .ov-top .ov-side{flex:1!important;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 body.hin .ov-side .ov-delta{margin-top:0!important}
-.set-play{all:unset;cursor:pointer;font-size:12px;font-weight:800;color:var(--accent)}
+.set-play{all:unset;cursor:pointer;font-size:12px;font-weight:800;color:var(--accent);text-transform:none;letter-spacing:0}
 .set-intro{width:100%}
 /* Today/Insights: icons only */
 body.hin .tabbar button span{display:none}
