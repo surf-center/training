@@ -1076,22 +1076,23 @@ body.hin #todayCard,body.hin #pairCard,body.hin.ov #ovWeek,body.hin.ov #ovDD{dis
 body.itot #actionCard,body.itot .stack,body.itot #progCard,body.itot #trendCard{display:none!important}
 body.itot #ovRows .hb-c{display:none}
 .chart-tog{display:none}
-body.itot .chart-tog{display:grid;place-items:center;position:absolute;right:0;top:50%;transform:translateY(-50%);width:36px;height:36px;border:none;border-radius:50%;background:var(--surface2);color:var(--muted);cursor:pointer}
+body.itot .chart-tog{display:none!important;place-items:center;position:absolute;right:0;top:50%;transform:translateY(-50%);width:36px;height:36px;border:none;border-radius:50%;background:var(--surface2);color:var(--muted);cursor:pointer}
 body.itot.totchart .chart-tog{background:var(--text);color:var(--surface)}
 .chart-tog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
 body.itot #overCard>.label{display:flex!important;flex-wrap:nowrap;justify-content:center;position:relative}
-body.itot:not(.totchart) #ovRing{display:none!important}
-body.itot.totchart .ov-top{flex-wrap:wrap}body.itot.totchart #ovRing{flex-basis:100%;order:3}body.itot.totchart #ovRing .sline-w,body.itot.totchart #ovRing .tbars{max-width:none}
+
+body.itot .ov-top{flex-wrap:wrap}body.itot #ovRing{flex-basis:100%;order:3;margin-top:8px}body.itot #ovRing .tbars{max-width:none}
 body.itot #ovRing .tbars{height:120px}
 body.itot #overCard{display:flex;flex-direction:column}
 body.itot #overCard>.label{order:0}body.itot #ovWeek{order:1;margin-top:14px!important}body.itot #ovDD{order:2}body.itot .ov-top{order:3;margin-top:18px!important}body.itot #ovRows{order:4}
 /* stack (Insights) = one calm card: closed = key numbers, open = everything inside the same card */
-body.hin:not(.ov) .stack{background:var(--surface);border-radius:22px;padding:20px 22px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);margin-bottom:16px}
-:root[data-theme="dark"] body.hin:not(.ov) .stack{box-shadow:none;border:1px solid var(--border)}
-body.hin:not(.ov) .stack .scard{position:static!important;transform:none!important;opacity:1!important;height:auto!important;background:none!important;box-shadow:none!important;border:none!important;border-radius:0!important;padding:0!important;margin:0!important;pointer-events:auto!important;overflow:visible!important}
+body.hin:not(.ov) .stack{background:none;padding:0;margin-bottom:16px;display:flex;flex-direction:column;gap:12px}
+body.hin:not(.ov) .stack .scard:not([hidden]){background:var(--surface)!important;border-radius:22px!important;padding:20px 22px!important;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06)!important}
+:root[data-theme="dark"] body.hin:not(.ov) .stack .scard{box-shadow:none!important;border:1px solid var(--border)!important}
+body.hin:not(.ov) .stack .scard{position:static!important;transform:none!important;opacity:1!important;height:auto!important;margin:0!important;pointer-events:auto!important;overflow:visible!important}
 body.hin:not(.ov) .stack .scard>*{visibility:visible!important}
 body.hin:not(.ov) .stack[aria-expanded="false"] .scard:not(#planCard){display:none!important}
-body.hin:not(.ov) .stack[aria-expanded="true"] .scard:not(#planCard):not([hidden]){border-top:1px solid var(--border)!important;padding-top:14px!important;margin-top:14px!important}
+
 body.hin:not(.ov) .stack .stack-less{display:none!important}
 body.hin:not(.ov) .stack .more-n{display:none!important}
 /* selection & focus: black/white, no blue */
@@ -1216,7 +1217,6 @@ body.hin #consCard .countdown,body.hin #planCard .countdown{font-size:26px!impor
 /* calendar head: periods centred, share on the right */
 body.hin #actionCard .calhead{justify-content:flex-start;margin-top:2px}
 body.hin #actionCard .calhead .cal-share{margin-left:auto!important}
-body.hin #actionCard[data-view="week"] .calhead .period,body.hin #actionCard[data-view="month"] .calhead .period{display:none!important}
 body.hin #actionCard .calhead{justify-content:center!important;position:relative}
 body.hin #actionCard .calhead .cal-share{position:absolute;right:0;top:50%;transform:translateY(-50%);background:none!important;margin:0!important}
 body.hin #actionCard .calhead .period{flex:none!important;width:auto!important;position:absolute;left:0;top:50%;transform:translateY(-50%)}body.hin #actionCard .calhead .period select{width:auto!important;min-width:0}
@@ -1995,13 +1995,13 @@ const SUM_ICON='<path d="M4 19.5h16M6.5 16V11M12 16V6M17.5 16v-7"/>';
 function insItems(){return [['total','Total',SUM_ICON]].concat(userMods().map(m=>[m,MODS[m].label,MODS[m].icon]));}
 function insScore(k){const sc=scoresAt(insP,todayIso);if(k==='total')return totalScore(sc);const v=sc[k];return v==null?null:planPct(k,v);}
 function renderInsList(){const L=$('insList'),B=$('insBar');const on=homeIn()&&!ov;L.hidden=!(on&&!insView);B.hidden=!(on&&insView);
-  if(on&&!insView){$('insRows').innerHTML=insItems().map(([k,l,ic])=>{const v=insScore(k);return `<div class="hb"><div class="ov-row" data-insopen="${k}" role="button" tabindex="0"><span class="ov-ic"><svg viewBox="0 0 24 24">${ic}</svg></span><span class="ov-mid"><span class="ov-n">${l}</span><span class="ov-bar"><i style="width:${v||0}%"></i></span></span><b class="ov-v">${v==null?'–':v}<i>/ 100</i></b></div></div>`;}).join('')+`<div class="ins-cap">This ${insP}</div>`;document.querySelectorAll('#insSeg button').forEach(b=>b.classList.toggle('on',b.dataset.insp===insP));}
+  if(on&&!insView){$('insRows').innerHTML=insItems().map(([k,l,ic])=>{const v=insScore(k);return `<div class="hb"><div class="ov-row" data-insopen="${k}" role="button" tabindex="0"><span class="ov-ic"><svg viewBox="0 0 24 24">${ic}</svg></span><span class="ov-mid"><span class="ov-n">${l}</span><span class="ov-bar"><i style="width:${v||0}%"></i></span></span><b class="ov-v">${v==null?'–':v}<i>/ 100</i></b></div></div>`;}).join('');document.querySelectorAll('#insSeg button').forEach(b=>b.classList.toggle('on',b.dataset.insp===insP));}
   if(on&&insView){const it=insItems().find(x=>x[0]===insView)||insItems()[0],v=insScore(it[0]);$('ibIc').innerHTML=`<svg viewBox="0 0 24 24">${it[2]}</svg>`;$('ibT').textContent=it[1];$('ibSc').innerHTML=`<b>${v==null?'–':v}</b><i>/ 100 this ${insP}</i>`;}}
 function openIns(k){insView=k;if(k==='total'){insTot=true;ovP=insP;}else{insTot=false;mod=k;try{localStorage.setItem('training.mod',k)}catch(e){}}if(actView!==insP)setView(insP);render();scrollTo(0,0);}
 function closeIns(){insView=null;insTot=false;if(userMods().includes('training'))mod='training';render();scrollTo(0,0);}
 // Insights: the selected part's score over time (12 weeks; 12 months in Month/Year view); tap = big with values
 function renderTrend(){$('trendCard').hidden=true;const el=$('calTrend');if(!el)return;
-  const on=homeIn()&&!ov&&!insTot&&actView!=='year';el.hidden=!on;if(!on)return;
+  const on=false;el.hidden=true;if(!on)return;
   const W=actView==='week',P=W?'week':'month',now=new Date(),cur=W?iso(mondayOf(now)):iso(new Date(now.getFullYear(),now.getMonth(),1)),sel=W?iso(weekStart):iso(new Date(monthStart.getFullYear(),monthStart.getMonth(),1));
   const back=end=>{const k=[end];for(let i=1;i<12;i++)k.unshift(prevKey(P,k[0]));return k;};let keys=back(cur);if(!keys.includes(sel))keys=back(sel);
   const lbl=k=>W?'W'+isoWeek(parse(k)):parse(k).toLocaleDateString(LOC,{month:'short'});
