@@ -1085,6 +1085,32 @@ body.itot.totchart .ov-top{flex-wrap:wrap}body.itot.totchart #ovRing{flex-basis:
 body.itot #ovRing .tbars{height:120px}
 body.itot #overCard{display:flex;flex-direction:column}
 body.itot #overCard>.label{order:0}body.itot #ovWeek{order:1;margin-top:14px!important}body.itot #ovDD{order:2}body.itot .ov-top{order:3;margin-top:18px!important}body.itot #ovRows{order:4}
+/* stack (Insights) = one calm card: closed = key numbers, open = everything inside the same card */
+body.hin:not(.ov) .stack{background:var(--surface);border-radius:22px;padding:20px 22px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);margin-bottom:16px}
+:root[data-theme="dark"] body.hin:not(.ov) .stack{box-shadow:none;border:1px solid var(--border)}
+body.hin:not(.ov) .stack .scard{position:static!important;transform:none!important;opacity:1!important;height:auto!important;background:none!important;box-shadow:none!important;border:none!important;border-radius:0!important;padding:0!important;margin:0!important;pointer-events:auto!important;overflow:visible!important}
+body.hin:not(.ov) .stack .scard>*{visibility:visible!important}
+body.hin:not(.ov) .stack[aria-expanded="false"] .scard:not(#planCard){display:none!important}
+body.hin:not(.ov) .stack[aria-expanded="true"] .scard:not(#planCard):not([hidden]){border-top:1px solid var(--border)!important;padding-top:14px!important;margin-top:14px!important}
+body.hin:not(.ov) .stack .stack-less{display:none!important}
+body.hin:not(.ov) .stack .more-n{display:none!important}
+/* selection & focus: black/white, no blue */
+:focus-visible{outline-color:var(--text)!important}
+input:focus,textarea:focus,select:focus{border-color:var(--text)!important;box-shadow:none!important}
+::selection{background:color-mix(in srgb,var(--text) 14%,transparent)}
+html{accent-color:var(--text)}
+.edit{color:var(--text)!important;font-weight:700!important}
+.cal-share{color:var(--text)!important}
+select{-webkit-tap-highlight-color:transparent}
+/* trend inside the calendar: tap a bar to pick that week/month */
+.ctr-w{margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
+.ctr{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;height:78px;align-items:end}
+.ctb{all:unset;cursor:pointer;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;-webkit-tap-highlight-color:transparent}
+.ctb i{display:block;width:100%;max-width:16px;border-radius:5px;background:var(--cell);transition:background .2s,height .4s cubic-bezier(.2,.8,.2,1)}
+.ctb.sel i{background:var(--text)}
+.ctb b{font-size:11px;font-weight:900;color:var(--text);margin-bottom:4px;min-height:13px}
+.ctr-l{display:flex;justify-content:space-between;margin-top:6px;font-size:10px;font-weight:700;color:var(--muted2)}
+.ctr-l span:nth-child(2){color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
 .rec-seg{display:flex;justify-content:center;gap:6px;margin:-6px 0 14px}.rec-seg[hidden]{display:none}
 .rec-seg button{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:800;color:var(--muted)}.rec-seg button.on{background:var(--text);color:var(--surface)}
 /* less = more (01-12): one period choice (Insights), one header button, calm calendar head, dot only when it matters */
@@ -1316,6 +1342,7 @@ body:not(.hin) .pair-seg .seg:has(button:nth-child(2).on)::before{transform:tran
       <div class="month" id="month"></div>
     </div>
     <div id="yearView" class="view"><div id="actions"></div></div>
+    <div class="ctr-w" id="calTrend" hidden></div>
   </div>
 
   <button type="button" class="plan-tog" id="planTog" data-tog="plan"><span>Goal &amp; plan</span><i class="hb-c" aria-hidden="true"></i></button>
@@ -1895,10 +1922,13 @@ function render(){
   fillPeriod();renderProcess();renderWeek();renderWeight();renderActions();renderMonth();renderSum();renderMods();renderStkSum();renderTrend();
 }
 // Insights: the selected part's score over time (12 weeks; 12 months in Month/Year view); tap = big with values
-function renderTrend(){const c=$('trendCard');const on=homeIn()&&!ov&&!insTot;c.hidden=!on;if(!on)return;
-  if(c.previousElementSibling!==$('actionCard'))$('actionCard').after(c);
-  const P=actView==='week'?'month':'year',k=P==='month'?todayIso:iso(new Date(new Date().getFullYear(),new Date().getMonth(),1));
-  $('trendLine').innerHTML=trendBars(P,k,mod);$('trendNow').textContent=MODS[mod].label;}
+function renderTrend(){$('trendCard').hidden=true;const el=$('calTrend');if(!el)return;
+  const on=homeIn()&&!ov&&!insTot&&actView!=='year';el.hidden=!on;if(!on)return;
+  const W=actView==='week',P=W?'week':'month',now=new Date(),cur=W?iso(mondayOf(now)):iso(new Date(now.getFullYear(),now.getMonth(),1)),sel=W?iso(weekStart):iso(new Date(monthStart.getFullYear(),monthStart.getMonth(),1));
+  const back=end=>{const k=[end];for(let i=1;i<12;i++)k.unshift(prevKey(P,k[0]));return k;};let keys=back(cur);if(!keys.includes(sel))keys=back(sel);
+  const lbl=k=>W?'W'+isoWeek(parse(k)):parse(k).toLocaleDateString(LOC,{month:'short'});
+  const vals=keys.map(k=>{const v=scoresAt(P,k)[mod];return v==null?null:planPct(mod,v);});
+  el.innerHTML=`<div class="ctr">${keys.map((k,i)=>`<button type="button" class="ctb${k===sel?' sel':''}${k===cur?' cur':''}" data-trk="${k}" aria-label="${lbl(k)}: ${vals[i]??'–'}"><b>${k===sel&&vals[i]!=null?vals[i]:''}</b><i style="height:${vals[i]==null?0:Math.max(4,vals[i])}%"></i></button>`).join('')}</div><div class="ctr-l"><span>${lbl(keys[0])}</span><span>${W?'Last 12 weeks':'Last 12 months'}</span><span>${lbl(keys[11])}</span></div>`;}
 function barsHTML(keys,vals,cap,lbl,bigKey){const big=!!UI[bigKey],cur=keys.length-1,n=keys.length;
   return `<div class="tbars${big?' big':''}" style="--n:${n}" data-linebig="${bigKey}" role="button" tabindex="0" aria-label="${cap}: ${vals.map(v=>v??'–').join(', ')}">${vals.map((v,i)=>`<div class="tb${i===cur?' now':''}"><b>${v==null?'':v}</b><i style="height:${v==null?0:Math.max(3,v)}%"></i><span>${i===0||i===cur||(big&&i%3===0&&i<cur-1)?lbl(keys[i]):''}</span></div>`).join('')}</div><div class="sl-cap">${cap}${big?'':' ▸'}</div>`;}
 function trendBars(P,k,m){const keys=[k];for(let i=1;i<12;i++)keys.unshift(prevKey(P==='month'?'week':'month',keys[0]));
@@ -2304,6 +2334,10 @@ function renderSum(){
 // ---------- events ----------
 document.addEventListener('click',e=>{
   const lb=e.target.closest('[data-linebig]');if(lb){const k=lb.dataset.linebig||'lineBig';UI[k]=!UI[k];saveUI();if(k==='lineBig')renderOverview();else renderTrend();return;}
+  const trb=e.target.closest('[data-trk]');if(trb){const k=trb.dataset.trk;
+    if(actView==='week'){weekStart=parse(k);const t=new Date(weekStart);t.setDate(t.getDate()+3);monthStart=new Date(t.getFullYear(),t.getMonth(),1);year=t.getFullYear();}
+    else{monthStart=parse(k);const t=new Date(monthStart);t.setDate(4);weekStart=mondayOf(t);year=monthStart.getFullYear();}
+    fillPeriod();renderWeek();renderMonth();renderSum();renderTrend();return;}
   if(e.target.closest('[data-totchart]')){UI.totChart=!UI.totChart;saveUI();document.body.classList.toggle('totchart',!!UI.totChart);return;}
   if(e.target.closest('[data-trtoggle]')){toggleItem(todayIso,'Training');return;}
   const hh=e.target.closest('[data-hblk]');if(hh&&itot()){insTot=false;try{localStorage.setItem('training.instot','0')}catch(x){}mod=hh.dataset.hblk;try{localStorage.setItem('training.mod',mod)}catch(x){}render();scrollTo({top:0,behavior:'smooth'});return;}
@@ -2376,11 +2410,11 @@ $('selYear').onchange=e=>{year=+e.target.value;
   const cur=mondayOf(new Date());
   weekStart=cur.getFullYear()===year?cur:mondayOf(new Date(year,0,1));
   const now=new Date();monthStart=new Date(year,now.getFullYear()===year?now.getMonth():0,1);
-  fillPeriod();renderWeek();renderActions();renderMonth();renderSum();};
+  fillPeriod();renderWeek();renderActions();renderMonth();renderSum();renderTrend();};
 $('selWeek').onchange=e=>{
   if(actView==='month'){monthStart=new Date(year,+e.target.value,1);const t=new Date(monthStart);t.setDate(4);weekStart=mondayOf(t);}
   else{weekStart=parse(e.target.value);const t=new Date(weekStart);t.setDate(t.getDate()+3);monthStart=new Date(t.getFullYear(),t.getMonth(),1);}
-  renderWeek();renderMonth();renderSum();};
+  renderWeek();renderMonth();renderSum();renderTrend();};
 $('wListToggle').onclick=()=>{const l=$('wList'),open=l.hidden;l.hidden=!open;$('wListToggle').textContent=open?'Hide measurements ▴':'Show measurements ▾';};
 // stack: collapsed like notifications, tap to expand
 // one tap opens everything: the stack unfolds and History (its top card) opens with it
