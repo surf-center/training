@@ -375,11 +375,12 @@ button.ghost{font-weight:700;border-radius:11px}
   background:none}
 .who.out{color:var(--accent)}
 /* sync status beside the name: green = up to date with the sheet, orange = loading/saving, red = error */
-.live{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:7px;vertical-align:.38em;background:#22c55e;transition:background .25s}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:.28em;background:#22c55e;transition:background .25s}
 .live.busy{background:#f59e0b;animation:livePulse 1s ease-in-out infinite}.live.err{background:#ef4444}
 @keyframes livePulse{50%{opacity:.45}}
 @media (prefers-reduced-motion:reduce){.live.busy{animation:none}}
 .hello{font-size:30px;font-weight:900;letter-spacing:-.6px;line-height:1.05;color:var(--muted2);white-space:nowrap}
+.hello{font-size:15px!important;font-weight:600!important;letter-spacing:0!important;color:var(--muted)!important;margin-bottom:2px}
 header h1{line-height:1.05}header .sync{margin-top:7px}
 @media (min-width:1000px){.hello{font-size:34px}}
 @media (max-width:430px){.hello,header h1{font-size:27px}}
@@ -970,6 +971,20 @@ header h1{font-size:30px!important;letter-spacing:-.7px}
 body.ov #actionCard,body.ov #pairCard,body.ov .stack,body.ov #progCard{display:none!important}
 /* Home = invoer: in de tabs alleen kalender/plan/geschiedenis */
 body.hin #todayCard,body.hin #pairCard{display:none!important}
+/* tabs (input lives on Home): calendar always open, goal/plan folded away behind one quiet toggle */
+body.hin:not(.ov):not(.plan-open) #planCard,body.hin:not(.ov):not(.plan-open) #consCard{display:none!important}
+body.hin .stack-less{display:none!important}
+body.hin:not(.ov) .stack .scard+.plan-tog{margin-top:-2px}
+body.hin #actionCard .hist-h{pointer-events:none}
+.plan-tog{display:none}
+body.hin:not(.ov) .plan-tog{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 0;font-size:13px;font-weight:800;color:var(--muted);-webkit-tap-highlight-color:transparent}
+body.plan-open .plan-tog .hb-c{transform:rotate(-135deg);margin-top:4px}
+/* Home: one list = period score + today's input */
+#ovRows .ov-row{border-top:none!important;width:100%}
+#ovRows .ov-w{display:block!important}
+#ovRows .hb-c{margin-left:2px}
+#ovRows .hb-b{padding:2px 0 16px}
+.hb-wkd{margin-top:2px}
 #homeIn{padding:6px 22px}
 .hb+.hb{border-top:1px solid var(--border)}
 .hb-h{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px 0;-webkit-tap-highlight-color:transparent}
@@ -1043,8 +1058,8 @@ body.hin #todayCard,body.hin #pairCard{display:none!important}
       <div class="seg" id="ovSeg" aria-label="Score period"><button data-p="day">Day</button><button data-p="week">Week</button><button data-p="month">Month</button><button data-p="year">Year</button></div></div>
     <div class="ov-top"><div id="ovRing"></div><div class="ov-side"><div class="ov-num" id="ovNum"></div><div class="ov-delta" id="ovDelta"></div><div class="ov-note" id="ovNote"></div></div></div>
     <!-- Home 29-11: deze week per dag een rondje met de dagscore; tik = meer inzicht -->
-    <div class="ov-week" id="ovWeek"></div><div class="ov-dd" id="ovDD" hidden></div>
     <div class="ov-rows" id="ovRows"></div>
+    <div class="ov-week" id="ovWeek"></div><div class="ov-dd" id="ovDD" hidden></div>
     <div class="ov-trend"><button type="button" class="ov-th cg-tog" data-tog="trend"><span>Last 12 weeks</span><b id="ovTrendTxt"></b></button><div id="ovSpark"></div></div>
   </div>
 
@@ -1094,6 +1109,7 @@ body.hin #todayCard,body.hin #pairCard{display:none!important}
     <div id="yearView" class="view"><div id="actions"></div></div>
   </div>
 
+  <button type="button" class="plan-tog" id="planTog" data-tog="plan"><span>Goal &amp; plan</span><i class="hb-c" aria-hidden="true"></i></button>
   <!-- Goal / Deadline / Plan as a stack (tap to expand) -->
   <div class="stack" id="stack" aria-expanded="false">
     <div class="card scard" id="planCard">
@@ -1154,7 +1170,7 @@ let S={settings:{},weight:[],actions:[],modules:['training'],friends:[],boosts:{
 const remote=()=>!!(auth&&auth.token);
 const setData=j=>{S={settings:j.settings||{},weight:j.weight||[],actions:j.actions||[],modules:j.modules||['training'],quotes:j.quotes||[],friends:j.friends||[],friendList:j.friendList||[],boosts:j.boosts||{received:[],sent:[]}};ls.set(LS_DATA(),S);};
 // a short greeting above the name, by time of day
-const greet=()=>{const h=new Date().getHours();return h>=5&&h<12?'Good morning,':h>=12&&h<18?'Good afternoon,':h>=18&&h<23?'Good evening,':'Good night,';};
+const greet=()=>{const h=new Date().getHours();return h>=5&&h<12?'Good morning':h>=12&&h<18?'Good afternoon':h>=18&&h<23?'Good evening':'Good night';};
 function showWho(){const w=$('who');w.textContent=auth?auth.name:'Log in';w.classList.toggle('out',!auth);const g=$('hello');g.hidden=!auth;g.textContent=auth?greet():'';$('live').hidden=!auth;}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&auth)$('hello').textContent=greet();});
 function logout(){auth=null;try{localStorage.removeItem(LS_AUTH)}catch(e){}S={settings:{},weight:[],actions:[]};showWho();render();}
@@ -1511,7 +1527,7 @@ function renderOvWeek(){const W=$('ovWeek'),dd=$('ovDD'),now=new Date();
   else{const y=now.getFullYear(),mo=now.getMonth(),n=new Date(y,mo+1,0).getDate(),lead=(new Date(y,mo,1).getDay()+6)%7;
     W.innerHTML=`<div class="month">${'<div class="dc"></div>'.repeat(lead)}${[...Array(n)].map((_,i)=>ovCell(iso(new Date(y,mo,i+1)))).join('')}</div>`;}
   dd.hidden=true;}
-function renderOverview(){renderHome();if(!ov)return;
+function renderOverview(){$('homeIn').hidden=true;if(!ov)return;
   /* gekozen dag in de kalender neemt de plek van de periode over (hartje, score en balken); geen apart detailkaartje meer */
   if(ovDay&&(ovP==='day'||ovDay>todayIso))ovDay=null;const P=ovDay?'day':ovP,K=ovDay||todayIso;
   const sc=scoresAt(P,K),tot=totalScore(sc),prev=totalScore(scoresAt(P,prevKey(P,K)));
@@ -1524,10 +1540,7 @@ function renderOverview(){renderHome();if(!ov)return;
   const psc=scoresAt(P,prevKey(P,K));
   const dTxt=(v,pv)=>v==null||pv==null?'':`<span class="dl ${v-pv>=0?'up':'dn'}">${v-pv>=0?'+':''}${v-pv}</span>`;
   $('ovRows').classList.remove('compact');$('ovNote').hidden=true;
-  $('ovRows').innerHTML=userMods().map(m=>{const v=sc[m],[a,b]=period(P,K,m);
-    return `<button class="ov-row" data-mod="${m}"><span class="ov-ic"><svg viewBox="0 0 24 24">${MODS[m].icon}</svg></span>
-      <span class="ov-mid"><span class="ov-n">${MODS[m].label}</span><span class="ov-bar"><i style="width:${planPct(m,v)||0}%"></i></span><span class="ov-w">${P==='day'&&m==='training'?(has(K,'Training')?(ovDay?'Trained':'Trained today'):'Rest day'):weakest(m,a,b)}</span></span>
-      <b class="ov-v">${m==='training'&&P==='day'?(has(K,'Training')?`<span class="ov-x">${crossSVG(K,!ovDay)}</span>`:'<span class="ov-box" aria-label="Not yet"></span>'):v==null?'–':v}${!(m==='training'&&P==='day')&&v!=null?'<i>/ 100</i>':''}</b></button>`;}).join('');
+  hLast={sc,P,K};renderHome();
   // trend: total per week, last 12 weeks
   const wk=[];for(let i=11;i>=0;i--){const k=addD(iso(mondayOf(new Date())),-7*i);wk.push(totalScore(scoresAt('week',k)));}
   const pts=wk.map((v,i)=>v==null?null:[8+i*(284/11),70-v*0.6]);
@@ -1549,20 +1562,23 @@ function hOpen(){if(hSel.day===todayIso)return hSel.m;const U=hMods();
   if(U.includes('sleep')&&!hDone('sleep')&&new Date().getHours()<12)return 'sleep';return U.find(m=>!hDone(m))||null;}
 const OKI='<span class="hb-ok"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span>';
 const dRing=v=>v?`<svg class="dring" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" class="bg"/><circle cx="12" cy="12" r="9.5" pathLength="100" stroke-dasharray="${v} 100" transform="rotate(-90 12 12)"/></svg><b>${v}</b>`:'<b class="z">–</b>';
-function hBlock(m,open){const keep=mod;mod=m;let sum='',right='',body='';
+function hBody(m){const keep=mod;mod=m;let sum='',body='';
   try{
-    if(m==='training'){const mon=iso(mondayOf(new Date())),n=[...Array(7)].filter((_,i)=>has(addD(mon,i),'Training')).length,pw=pwOf('training'),on=has(todayIso,'Training');
-      sum=(on?'Trained today':'Not yet today')+(pw?` · ${n} / ${pw} this week`:'');right=on?OKI:'';
-      body=`<button type="button" class="mrow tr${on?' on':''}" data-item="Training" data-day="${todayIso}" aria-pressed="${on}"><span class="mrow-l">${on?'Trained today':'I trained today'}</span><span class="mrow-k">${on?'<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>':''}</span></button>`
-        +(pw?`<div class="hb-wk">${n>=pw?`Week done: ${n} of ${pw}. Strong.`:`${pw-n} more ${pw-n===1?'session':'sessions'} to hit your week`}</div>`:'');}
-    else if(m==='food'){const meals=['Breakfast','Lunch','Dinner'].filter(a=>has(todayIso,a)).length,v=dayVal('food',todayIso);
-      sum=`${L(waterN(todayIso)*MODS.food.water.ml)} / ${L(wGoal()*MODS.food.water.ml)} L · ${meals} of 3 meals`;right=v>=100?OKI:dRing(v);body=`<div class="checks">${checksHTML(todayIso)}</div>`;}
-    else{const r=rateOf(todayIso);sum=r?`Slept: ${RATE[r-1].l.toLowerCase()}`:'How did you sleep?';right=r>=4?OKI:dRing(r*20);body=`<div class="checks">${checksHTML(todayIso)}</div>`;}
+    if(m==='training'){const mon=iso(mondayOf(new Date())),days=[...Array(7)].map((_,i)=>addD(mon,i)),n=days.filter(k=>has(k,'Training')).length,pw=pwOf('training');
+      sum=pw?`${n} / ${pw} this week`:`${n} this week`;body=`<div class="dgrid wk tw hb-wkd">${days.map(k=>dayBtn(k,trained())).join('')}</div>`;}
+    else if(m==='food'){const meals=['Breakfast','Lunch','Dinner'].filter(a=>has(todayIso,a)).length;
+      sum=`${L(waterN(todayIso)*MODS.food.water.ml)} / ${L(wGoal()*MODS.food.water.ml)} L · ${meals} / 3 meals`;body=`<div class="checks">${checksHTML(todayIso)}</div>`;}
+    else{const r=rateOf(todayIso);sum=r?`Slept: ${RATE[r-1].l.toLowerCase()}`:'How did you sleep?';body=`<div class="checks">${checksHTML(todayIso)}</div>`;}
   }finally{mod=keep;}
-  return `<div class="hb${open?' open':''}" data-hbody="${m}"><button type="button" class="hb-h" data-hblk="${m}" aria-expanded="${open}"><svg class="hb-ic" viewBox="0 0 24 24" aria-hidden="true">${MODS[m].icon}</svg><span class="hb-t"><span class="hb-n">${MODS[m].label}</span><span class="hb-s">${sum}</span></span><span class="hb-r">${right}</span><i class="hb-c" aria-hidden="true"></i></button>${open?`<div class="hb-b">${body}</div>`:''}</div>`;}
-let hLastOpen=null;
-function renderHome(){const el=$('homeIn'),on=ov&&homeIn();el.hidden=!on;if(!on)return;const o=hOpen();
-  el.innerHTML=hMods().map(m=>hBlock(m,m===o)).join('');
+  return {sum,body};}
+function hRow(m,v,P,K,open){const {sum,body}=hBody(m);
+  const val=m==='training'&&P==='day'?(has(K,'Training')?`<span class="ov-x">${crossSVG(K,!ovDay)}</span>`:'<span class="ov-box" aria-label="Not yet"></span>'):(v==null?'–':v)+(v!=null?'<i>/ 100</i>':'');
+  return `<div class="hb${open?' open':''}" data-hbody="${m}"><button type="button" class="ov-row" data-hblk="${m}" aria-expanded="${open}"><span class="ov-ic"><svg viewBox="0 0 24 24">${MODS[m].icon}</svg></span>
+    <span class="ov-mid"><span class="ov-n">${MODS[m].label}</span><span class="ov-bar"><i style="width:${planPct(m,v)||0}%"></i></span><span class="ov-w">${sum}</span></span>
+    <b class="ov-v">${val}</b><i class="hb-c" aria-hidden="true"></i></button>${open?`<div class="hb-b">${body}</div>`:''}</div>`;}
+let hLastOpen=null,hLast=null;
+function renderHome(){$('homeIn').hidden=true;if(!ov||!hLast)return;const {sc,P,K}=hLast,o=homeIn()?hOpen():null,el=$('ovRows');
+  el.innerHTML=userMods().map(m=>hRow(m,sc[m],P,K,m===o)).join('');
   // no replay of the fade-in when only the content of the open block changed
   if(o===hLastOpen)el.querySelectorAll('.hb-b').forEach(b=>b.style.animation='none');hLastOpen=o;}
 $('ovSeg').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;ovP=b.dataset.p;ovDay=null;try{localStorage.setItem('training.ovp',ovP)}catch(_){};renderOverview();};
@@ -1633,7 +1649,7 @@ function renderMods(){const U=userMods();if(!U.includes(mod))mod=U[0];
   const tb=$('tabbar');tb.hidden=!tabs;document.body.classList.toggle('has-tabbar',tabs);if(!SC)ov=false;
   tb.innerHTML=(SC?`<button data-mod="overview" class="${ov?'on':''}" aria-label="Overview"><svg viewBox="0 0 24 24" aria-hidden="true">${HOME_ICON}</svg><span>Home</span></button>`:'')
     +U.filter(k=>!(pairOn()&&k==='sleep')).map(k=>{const pr=pairOn()&&k==='food',lb=pr?'Recovery':MODS[k].label,on=!ov&&(k===mod||(pr&&mod==='sleep'));return `<button data-mod="${k}" class="${on?'on':''}" aria-label="${lb}"><svg viewBox="0 0 24 24" aria-hidden="true">${pr?BOLT_ICON:MODS[k].icon}</svg><span>${lb}</span></button>`;}).join('');
-  document.body.classList.toggle('ov',ov);document.body.classList.toggle('hin',homeIn());$('overCard').hidden=!ov;renderOverview();renderQuotes();renderFriends();
+  document.body.classList.toggle('ov',ov);document.body.classList.toggle('hin',homeIn());{const pt=$('planTog'),ac=$('actionCard');if(homeIn()){if(ac.parentElement===$('stack')&&pt.previousElementSibling!==ac)ac.after(pt);}else if(pt.parentElement===$('stack'))$('stack').before(pt);}if(homeIn()&&!ov&&$('stack').getAttribute('aria-expanded')!=='true')setStack(true);document.body.classList.toggle('plan-open',!!UI.plan);$('overCard').hidden=!ov;renderOverview();renderQuotes();renderFriends();
   // Consistency (Training only): weeks in a row on plan
   $('consCard').hidden=mod!=='training';
   if(mod==='training'){const w=trainWeeks();$('consView').textContent=w.total?w.streak+(w.streak===1?' week':' weeks'):'–';
@@ -1745,7 +1761,7 @@ $('friendCard').addEventListener('click',e=>{if(e.target.closest('[data-frinfo]'
 const BOLT_ICON='<path d="M13.2 2.8 5.6 13.2h6l-1.2 8 7.6-10.4h-6z"/>';
 const HOME_ICON='<path d="M4 11.2 12 4.5l8 6.7V19a1 1 0 0 1-1 1h-4.6v-5.4H9.6V20H5a1 1 0 0 1-1-1z"/>';
 const OV_ICON='<path d="M12 20.2s-7.6-4.6-7.6-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.6 2.7c0 5.6-7.6 10.2-7.6 10.2z"/>';
-function setMod(m){if(m==='overview'){if(ov||!hasScore())return;ov=true;}else{if(!ov&&m===mod)return;ov=false;mod=m;try{localStorage.setItem('training.mod',m)}catch(e){}if(homeIn())setStack(true);}
+function setMod(m){if(m==='overview'){if(ov||!hasScore())return;ov=true;}else{if(!ov&&m===mod)return;ov=false;mod=m;try{localStorage.setItem('training.mod',m)}catch(e){}}
   try{localStorage.setItem('training.ov',ov?'1':'0')}catch(e){}
   render();window.scrollTo({top:0,behavior:'smooth'});}
 
@@ -1999,6 +2015,7 @@ function renderSum(){
 document.addEventListener('click',e=>{
   const hh=e.target.closest('[data-hblk]');if(hh){const m=hh.dataset.hblk;hSel={day:todayIso,m:hOpen()===m?null:m};renderHome();return;}
   const hbd=e.target.closest('[data-hbody]');if(hbd)hSel={day:todayIso,m:hbd.dataset.hbody};
+  if(hbd&&hbd.dataset.hbody==='training'){const wd=e.target.closest('[data-wd]');if(wd){if(wd.dataset.wd<=todayIso)toggleItem(wd.dataset.wd,'Training');return;}}
   const odb=e.target.closest('[data-ovday]');if(odb){if(odb.disabled)return;ovDay=ovDay===odb.dataset.ovday?null:odb.dataset.ovday;renderOverview();return;}
   if(e.target.closest('[data-ovclear]')){ovDay=null;renderOverview();return;}
   const pmb=e.target.closest('[data-pm]');if(pmb){const m=pmb.dataset.pm;if(m!==mod){mod=m;try{localStorage.setItem('training.mod',m)}catch(x){}render();}
@@ -2009,7 +2026,7 @@ document.addEventListener('click',e=>{
   const it=e.target.closest('[data-item]');
   if(it){const d=it.dataset.day;toggleItem(d,it.dataset.item);const dc=$('dayChecks');if(dc)dc.innerHTML=checksHTML(d);return;}
   const tg=e.target.closest('[data-tog]');
-  if(tg){UI[tg.dataset.tog]=!UI[tg.dataset.tog];saveUI();if(tg.dataset.tog==='hist'){UI.hist=!UI.hist;setStack(!($('stack').getAttribute('aria-expanded')==='true'&&$('actionCard').classList.contains('open')));return;}if(tg.dataset.tog==='friends'){renderFriends();return;}if(tg.dataset.tog==='trend'||tg.dataset.tog==='details')renderOverview();else{renderToday();const dc=$('dayChecks');if(dc)dc.innerHTML=checksHTML(dc.dataset.day||todayIso);}return;}
+  if(tg){UI[tg.dataset.tog]=!UI[tg.dataset.tog];saveUI();if(tg.dataset.tog==='hist'){UI.hist=!UI.hist;setStack(!($('stack').getAttribute('aria-expanded')==='true'&&$('actionCard').classList.contains('open')));return;}if(tg.dataset.tog==='friends'){renderFriends();return;}if(tg.dataset.tog==='plan'){document.body.classList.toggle('plan-open',!!UI.plan);return;}if(tg.dataset.tog==='trend'||tg.dataset.tog==='details')renderOverview();else{renderToday();const dc=$('dayChecks');if(dc)dc.innerHTML=checksHTML(dc.dataset.day||todayIso);}return;}
   const rb=e.target.closest('[data-rate]');
   if(rb){const d=rb.dataset.day;setRating(d,+rb.dataset.rate);const dc=$('dayChecks');if(dc)dc.innerHTML=checksHTML(d);return;}
   const wb=e.target.closest('[data-water]');
