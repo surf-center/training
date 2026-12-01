@@ -69,6 +69,12 @@ h1{font-size:22px;font-weight:800;margin:0;letter-spacing:-.3px}
 .stack[aria-expanded="true"] .more-n{display:none}
 .stack-less{display:none;margin:10px auto 0;border:none;background:none;font-family:var(--font);font-size:12px;font-weight:800;color:var(--muted);cursor:pointer}
 .stack[aria-expanded="true"] .stack-less{display:block}
+.stk-close{display:none}
+body.hin .stack[aria-expanded="true"] .stk-close{display:block;position:absolute;top:0;left:50%;transform:translateX(-50%);width:90px;height:26px;border:none;background:none;font-size:0;color:transparent;cursor:pointer;z-index:3}
+body.hin .stack[aria-expanded="true"] .stk-close::before{content:"";position:absolute;left:50%;top:10px;width:40px;height:5px;border-radius:5px;background:var(--cell);transform:translateX(-50%)}
+body.hin .stack[aria-expanded="true"] #planCard{padding-top:30px}
+body.hin #planCard{position:relative}
+body.hin .stack[aria-expanded="true"] .stack-less{background:var(--surface2);border-radius:999px;padding:10px 18px;font-size:13px}
 .wform{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:8px;margin-top:16px}
 .wform input{min-width:0;width:100%;box-sizing:border-box}
 .wkf{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
@@ -1039,7 +1045,7 @@ body.hin #overCard>.label{display:none!important}
 body.hin #ovRing{display:none!important}
 body.hin .ov-top{margin-top:0!important}
 #quoteBtn,#playBtn{display:none!important}
-body.hin #actionCard .period,body.hin .period{display:none!important}
+body.hin header .period{display:none!important}
 body.hin #actionCard .hist-h{pointer-events:none;flex:none!important;justify-content:center}
 body.hin #actionCard>.label{justify-content:center!important;margin-bottom:10px!important}
 body.hin #actionCard .calhead{margin-top:0!important}
@@ -1062,8 +1068,8 @@ body.hin .stack[aria-expanded="false"] .stk-sum{display:flex;justify-content:spa
 .stk-sum i{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .stk-sum b{font-size:18px;font-weight:900;letter-spacing:-.3px;color:var(--text);white-space:nowrap}
 /* calendar head: periods centred, share on the right */
-body.hin #actionCard .calhead{justify-content:center;position:relative;margin-top:2px}
-body.hin #actionCard .calhead .cal-share{position:absolute;right:0;top:50%;transform:translateY(-50%);margin:0!important}
+body.hin #actionCard .calhead{justify-content:flex-start;margin-top:2px}
+body.hin #actionCard .calhead .cal-share{margin-left:auto!important}
 
 /* Today: training days evenly spread, cross stays inside the row */
 #ovRows .hb-wkd{padding:0 4px;margin:10px 0 4px!important}
@@ -1082,6 +1088,7 @@ body.hin .ov-delta .dp{background:var(--surface2);border-radius:999px;padding:6p
 body.hin .ov-delta .dp b{font-size:14px!important;font-weight:900!important;color:var(--text)}
 body.hin .ov-delta .dp.up{background:rgba(34,197,94,.13)}body.hin .ov-delta .dp.up b{color:#16a34a!important}
 :root[data-theme="dark"] body.hin .ov-delta .dp.up b{color:#4ade80!important}
+body.hin .ov-delta .dp.all{background:var(--text);color:var(--surface);font-weight:800;animation:numPop .5s cubic-bezier(.3,1.6,.5,1)}
 #ovRows .ov-v{min-width:92px;text-align:right}
 #ovRows .ov-n{font-size:16px!important;font-weight:900!important;letter-spacing:-.2px}
 #ovRows .ov-bar{height:6px!important}
@@ -1235,6 +1242,7 @@ body:not(.hin) .pair-seg .seg:has(button:nth-child(2).on)::before{transform:tran
   <div class="stack" id="stack" aria-expanded="false">
     <div class="card scard" id="planCard">
       <div class="stk-sum" id="stkSum" aria-hidden="true"></div>
+      <button type="button" class="stk-close" id="stkClose" aria-label="Fold"></button>
       <span class="more-n" id="stackN" hidden>+2</span>
       <div class="prow"><div class="prow-h"><span>Goal</span><button class="edit" data-edit="goal">Edit</button></div><div class="countdown" id="goalView">–</div><div class="sub" id="goalSub"></div></div>
       <div class="prow"><div class="prow-h"><span id="dlTtl">Deadline</span><button class="edit" data-edit="deadline" id="dlEdit">Edit</button></div><div class="countdown" id="dlCount">–</div><div class="sub" id="dlDate"></div></div>
@@ -1697,7 +1705,7 @@ function renderOverview(){$('homeIn').hidden=true;if(!ov)return;
   $('ovDelta').innerHTML=ovDay?`<span class="ov-dsel">${parse(ovDay).toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'short'})}<button type="button" class="ov-dx" data-ovclear aria-label="Back">×</button></span>`:dlt==null?'<span class="muted">Your first score</span>':`<b class="${dlt>=0?'up':'dn'}">${dlt>=0?'+':''}${dlt}</b> vs ${lbl}`;
   // Today: two quick comparisons, day vs yesterday and week vs last week
   if(homeIn()&&!ovDay){const td=totalScore(scoresAt('day',todayIso)),yd=totalScore(scoresAt('day',addD(todayIso,-1))),pill=(a,b,l)=>{if(a==null||b==null)return '';const d=a-b;return `<span class="dp ${d>=0?'up':'dn'}"><b>${d>=0?'+':''}${d}</b> ${l}</span>`;};
-    $('ovDelta').innerHTML=(pill(td,yd,'vs yesterday')+pill(tot,prev,'vs last week'))||'<span class="dp">Your first score</span>';}
+    const all=hMods().every(hDone);$('ovDelta').innerHTML=((all?'<span class="dp all">Day complete</span>':pill(td,yd,'vs yesterday'))+pill(tot,prev,'vs last week'))||'<span class="dp">Your first score</span>';}
   $('ovNote').textContent=tot==null?'Tick your first actions to get a score.':tot>=90?'Excellent. Keep the chain going.':tot>=70?'Solid. 1% better every day.':tot>=40?'Building. One more action today.':'Start small: one action today.';
   const psc=scoresAt(P,prevKey(P,K));
   const dTxt=(v,pv)=>v==null||pv==null?'':`<span class="dl ${v-pv>=0?'up':'dn'}">${v-pv>=0?'+':''}${v-pv}</span>`;
@@ -2189,6 +2197,8 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-linebig]')){UI.lineBig=!UI.lineBig;saveUI();renderOverview();return;}
   const hh=e.target.closest('[data-hblk]');if(hh){const m=hh.dataset.hblk;hSel={day:todayIso,m:hOpen()===m?null:m};renderHome();return;}
   const hbd=e.target.closest('[data-hbody]');if(hbd)hSel={day:todayIso,m:hbd.dataset.hbody};
+  // day-to-day flow: finishing a part moves you on to the next one still open (or folds when the day is done)
+  if(hbd){const m=hbd.dataset.hbody,was=hDone(m);setTimeout(()=>{if(!was&&hDone(m)){setTimeout(()=>{if(hSel.m!==m)return;hSel={day:todayIso,m:hMods().find(x=>!hDone(x))||null};renderHome();},750);}},0);}
   if(hbd&&hbd.dataset.hbody==='training'){const wd=e.target.closest('[data-wd]');if(wd){if(wd.dataset.wd<=todayIso)toggleItem(wd.dataset.wd,'Training');return;}}
   const odb=e.target.closest('[data-ovday]');if(odb){if(odb.disabled)return;ovDay=ovDay===odb.dataset.ovday?null:odb.dataset.ovday;renderOverview();return;}
   if(e.target.closest('[data-ovclear]')){ovDay=null;renderOverview();return;}
@@ -2261,7 +2271,7 @@ $('wListToggle').onclick=()=>{const l=$('wList'),open=l.hidden;l.hidden=!open;$(
 function histLbl(open){return open||homeIn()?'Calendar':'Open Stack';}
 function setStack(open){$('stack').setAttribute('aria-expanded',open?'true':'false');$('histMore').textContent=histLbl($('stack').getAttribute('aria-expanded')==='true');UI.hist=open;saveUI();$('actionCard').classList.toggle('open',open||homeIn());}
 $('stack').addEventListener('click',e=>{const st=$('stack'),isOpen=st.getAttribute('aria-expanded')==='true';
-  if(e.target.closest('#stackLess')){setStack(false);return;}
+  if(e.target.closest('#stackLess,#stkClose')){setStack(false);return;}
   // taps on controls, or inside an open History/Progress card, never fold the stack
   if(e.target.closest('[data-edit],button,input,select,label,a,#chartWrap,.wtable')||(isOpen&&e.target.closest('#progCard,#actionCard')))return;
   setStack(!isOpen);});
