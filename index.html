@@ -1111,6 +1111,21 @@ select{-webkit-tap-highlight-color:transparent}
 .ctb b{font-size:11px;font-weight:900;color:var(--text);margin-bottom:4px;min-height:13px}
 .ctr-l{display:flex;justify-content:space-between;margin-top:6px;font-size:10px;font-weight:700;color:var(--muted2)}
 .ctr-l span:nth-child(2){color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.fsheet{position:fixed;inset:0;z-index:70;background:var(--bg);display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));overflow:auto;animation:sheetUp .3s cubic-bezier(.2,.8,.2,1)}
+.fsheet[hidden]{display:none}
+.fs-h{display:flex;align-items:center;gap:12px;margin:4px 0 22px}
+.fs-ic{width:40px;height:40px;border-radius:13px;background:var(--surface);display:grid;place-items:center}.fs-ic svg{width:22px;height:22px;fill:none;stroke:var(--text);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.fs-h>b{font-size:26px;font-weight:900;letter-spacing:-.5px;color:var(--text)}
+.fs-sc{margin-left:auto;display:flex;align-items:baseline;gap:3px}.fs-sc b{font-size:24px;font-weight:900;color:var(--text)}.fs-sc i{font-style:normal;font-size:12px;font-weight:700;color:var(--muted2)}
+.fs-x{width:42px;height:42px;flex:none;border:none;border-radius:50%;background:var(--surface);color:var(--text);font:400 28px/1 var(--font);cursor:pointer;margin-left:8px}
+.fs-b{background:var(--surface);border-radius:24px;padding:22px 20px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06)}
+:root[data-theme="dark"] .fs-b{box-shadow:none;border:1px solid var(--border)}
+body.fs-open{overflow:hidden}body.fs-open .tabbar{display:none}
+@media (min-width:700px){.fsheet{padding-left:calc(50vw - 300px);padding-right:calc(50vw - 300px)}}
+body.ov #ovRows .hb-c{display:none}
+body.ov #ovRows .ov-v{min-width:92px!important}
+body.ov #ovRows .hb-tr .ov-v{display:none}
+body.ov #ovRows .hb-tr .ctl{width:92px;justify-content:flex-end}
 .rec-seg{display:flex;justify-content:center;gap:6px;margin:-6px 0 14px}.rec-seg[hidden]{display:none}
 .rec-seg button{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:800;color:var(--muted)}.rec-seg button.on{background:var(--text);color:var(--surface)}
 /* less = more (01-12): one period choice (Insights), one header button, calm calendar head, dot only when it matters */
@@ -1394,6 +1409,7 @@ body:not(.hin) .pair-seg .seg:has(button:nth-child(2).on)::before{transform:tran
   <div class="in-stage" id="inStage"></div>
   <div class="in-dots" id="inDots"></div>
 </div>
+<div class="fsheet" id="fsheet" hidden role="dialog" aria-modal="true"><div class="fs-h"><span class="fs-ic" id="fsIc"></span><b id="fsT"></b><span class="fs-sc" id="fsSc"></span><button type="button" class="fs-x" id="fsX" aria-label="Close">×</button></div><div class="fs-b" id="fsB"></div></div>
 <dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
 
 <script>
@@ -1866,7 +1882,15 @@ function hRow(m,v,P,K,open){
     <span class="ov-mid"><span class="ov-n">${MODS[m].label}</span><span class="ov-bar"><i style="width:${planPct(m,v)||0}%"></i></span></span>
     <b class="ov-v">${val}</b><i class="hb-c" aria-hidden="true"></i></button>${open?`<div class="hb-b">${body}</div>`:''}</div>`;}
 let hLastOpen=null,hLast=null;
-function renderHome(){$('homeIn').hidden=true;if((!ov&&!itot())||!hLast)return;const {sc,P,K}=hLast,o=homeIn()&&ov?hOpen():null,el=$('ovRows');
+// Today: Nutrition / Sleep open full screen (close with ×); finishing a part closes it
+let sheetMod=null;
+function openSheet(m){sheetMod=m;renderSheet();const f=$('fsheet');f.hidden=false;document.body.classList.add('fs-open');}
+function closeSheet(){sheetMod=null;const f=$('fsheet');f.hidden=true;document.body.classList.remove('fs-open');}
+function renderSheet(){if(!sheetMod)return;const m=sheetMod,keep=mod;mod=m;
+  try{const v=dayVal(m,todayIso);$('fsIc').innerHTML=`<svg viewBox="0 0 24 24">${MODS[m].icon}</svg>`;$('fsT').textContent=MODS[m].label;
+    $('fsSc').innerHTML=`<b>${v}</b><i>/ 100</i>`;$('fsB').innerHTML=`<div class="checks">${checksHTML(todayIso)}</div>`;}finally{mod=keep;}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetMod)closeSheet();});
+function renderHome(){$('homeIn').hidden=true;if((!ov&&!itot())||!hLast)return;const {sc,P,K}=hLast,o=null,el=$('ovRows');renderSheet();
   el.innerHTML=userMods().map(m=>hRow(m,sc[m],P,K,m===o)).join('');
   // no replay of the fade-in when only the content of the open block changed
   if(o===hLastOpen)el.querySelectorAll('.hb-b').forEach(b=>b.style.animation='none');hLastOpen=o;}
@@ -2340,6 +2364,9 @@ document.addEventListener('click',e=>{
     fillPeriod();renderWeek();renderMonth();renderSum();renderTrend();return;}
   if(e.target.closest('[data-totchart]')){UI.totChart=!UI.totChart;saveUI();document.body.classList.toggle('totchart',!!UI.totChart);return;}
   if(e.target.closest('[data-trtoggle]')){toggleItem(todayIso,'Training');return;}
+  if(e.target.closest('#fsX')){closeSheet();return;}
+  const fsb=e.target.closest('#fsB');if(fsb&&sheetMod){const m=sheetMod,was=hDone(m);setTimeout(()=>{if(!was&&hDone(m))setTimeout(()=>{if(sheetMod===m)closeSheet();},800);},0);}
+  const hh0=e.target.closest('[data-hblk]');if(hh0&&ov&&homeIn()){openSheet(hh0.dataset.hblk);return;}
   const hh=e.target.closest('[data-hblk]');if(hh&&itot()){insTot=false;try{localStorage.setItem('training.instot','0')}catch(x){}mod=hh.dataset.hblk;try{localStorage.setItem('training.mod',mod)}catch(x){}render();scrollTo({top:0,behavior:'smooth'});return;}
   if(hh){const m=hh.dataset.hblk;hSel={day:todayIso,m:hOpen()===m?null:m};renderHome();return;}
   const hbd=e.target.closest('[data-hbody]');if(hbd)hSel={day:todayIso,m:hbd.dataset.hbody};
