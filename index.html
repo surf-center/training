@@ -1375,6 +1375,17 @@ body.hin .stack[aria-expanded="true"] .stk-chev{top:calc(50% - 7px)}
 /* dag-slider: vorige dagen dekkend (geen opacity) en achterste laag echt achter de middelste, zodat randen niet doorschemeren (01-12) */
 body.ov #overCard::before{opacity:1!important;background:color-mix(in srgb,var(--surface) 72%,var(--bg))!important;z-index:-1}
 body.ov #overCard::after{opacity:1!important;background:color-mix(in srgb,var(--surface) 42%,var(--bg))!important;z-index:-2}
+/* dag-stack binnen de 16px-kantlijn houden (01-12) */
+body.ov #overCard::before{left:-7px!important}
+body.ov #overCard::after{left:-13px!important}
+/* kleine schermen (iPhone mini / Weergavezoom): kiezerrij compacter zodat Week/Month/Year passen (01-12) */
+@media (max-width:360px){
+html body.hin #actionCard{padding-left:16px!important;padding-right:16px!important}
+html body.hin #actionCard .calhead{column-gap:6px!important}
+html body.hin #actionCard .calhead .period select{padding:0 24px 0 11px!important;background-position:right 7px center!important;background-size:12px!important;font-size:12.5px!important}
+html body.hin #actionCard .calhead .seg button{flex:1 1 auto!important;padding:0 7px!important;font-size:11.5px!important}
+html body.hin #actionCard .calhead .cal-share{width:30px!important;height:30px!important}
+}
 </style>
 </head>
 <body>
