@@ -416,7 +416,7 @@ dialog button.ghost{height:46px;padding:0 18px;border:none;border-radius:14px;ba
 #dlgForm .set-ck span{height:46px;border-radius:14px;justify-content:center;font-size:14px;font-weight:800}
 #dlgForm .set-seg{display:grid;grid-template-columns:repeat(3,1fr);border-radius:14px}
 #dlgForm .set-seg button{height:38px;border-radius:11px;font-size:13px}
-.set-mods{grid-template-columns:1fr 1fr!important}
+.set-mods{grid-template-columns:repeat(3,1fr)!important}
 /* ===== laptop layout ===== */
 @media (min-width:1000px){
   /* laptop: Today + Calendar centre stage in one column; Goal, Deadline, Plan, Consistency and Progress fold into the stack below */
@@ -1169,6 +1169,15 @@ body.itot #ovSeg [data-p="day"],body.itot #ovSeg [data-p="year"]{display:none!im
 .tt-b.fut i{background:var(--cell)}
 .tt-b b{font-size:10px;font-weight:800;color:var(--muted);min-height:12px}.tt-b.now b{color:var(--text)}
 .tt-b span{font-size:10.5px;font-weight:800;color:var(--muted2)}.tt-b.now span{color:var(--text)}
+@keyframes fsInR{from{transform:translateX(40px);opacity:0}}@keyframes fsInL{from{transform:translateX(-40px);opacity:0}}
+.fs-dots{display:flex;justify-content:center;gap:6px;margin-top:16px}.fs-dots i{width:6px;height:6px;border-radius:50%;background:var(--cell)}.fs-dots i.on{background:var(--text)}
+/* only Training: no day score on Today */
+body.solo.ov .ov-top{display:none!important}
+/* Total: period picker on the left; pickers look like buttons */
+.tot-sel{display:none}
+body.itot .tot-sel{display:block;position:absolute;left:0;top:50%;transform:translateY(-50%)}
+.tot-sel,body.hin #actionCard .calhead .period select{-webkit-appearance:none;appearance:none;height:36px!important;padding:0 30px 0 14px!important;border:none!important;border-radius:999px!important;background:var(--surface2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center/14px!important;font:800 13px var(--font)!important;color:var(--text)!important;width:auto!important;box-shadow:none!important;cursor:pointer}
+body.hin #actionCard .calhead .period{background:none!important;box-shadow:none!important;padding:0!important}
 .rec-seg{display:flex;justify-content:center;gap:6px;margin:-6px 0 14px}.rec-seg[hidden]{display:none}
 .rec-seg button{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:800;color:var(--muted)}.rec-seg button.on{background:var(--text);color:var(--surface)}
 /* less = more (01-12): one period choice (Insights), one header button, calm calendar head, dot only when it matters */
@@ -1352,7 +1361,7 @@ body:not(.hin) .pair-seg .seg:has(button:nth-child(2).on)::before{transform:tran
   <!-- Overview: one score for everything -->
   <div class="card" id="overCard" hidden>
     <div class="label">
-      <button type="button" class="chart-tog" data-totchart aria-label="Show chart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-7"/></svg></button><div class="seg" id="ovSeg" aria-label="Score period"><button data-p="day">Day</button><button data-p="week">Week</button><button data-p="month">Month</button><button data-p="year">Year</button></div></div>
+      <select id="totSel" class="tot-sel" aria-label="Period"></select><button type="button" class="chart-tog" data-totchart aria-label="Show chart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-7"/></svg></button><div class="seg" id="ovSeg" aria-label="Score period"><button data-p="day">Day</button><button data-p="week">Week</button><button data-p="month">Month</button><button data-p="year">Year</button></div></div>
     <div class="ov-top"><div id="ovRing"></div><div class="ov-side"><div class="ov-num" id="ovNum"></div><div class="ov-delta" id="ovDelta"></div><div class="ov-note" id="ovNote"></div></div></div>
     <!-- Home 29-11: deze week per dag een rondje met de dagscore; tik = meer inzicht -->
     <div class="ov-rows" id="ovRows"></div>
@@ -1798,7 +1807,7 @@ function weakest(m,a,b){const M=MODS[m],st=startOf(m);if(!st)return 'Not started
 let ovP=(()=>{try{return localStorage.getItem('training.ovp')||'week'}catch(e){return 'week'}})();
 let ov=(()=>{try{return localStorage.getItem('training.ov')==='1'}catch(e){return false}})();
 let insTot=(()=>{try{return localStorage.getItem('training.instot')==='1'}catch(e){return false}})();
-let insView=null,insP=(()=>{try{return localStorage.getItem('training.insp')==='month'?'month':'week'}catch(e){return 'week'}})(); // Insights: null = list of four, else the part opened full screen
+let totK=null,insView=null,insP=(()=>{try{return localStorage.getItem('training.insp')==='month'?'month':'week'}catch(e){return 'week'}})(); // Insights: null = list of four, else the part opened full screen
 const itot=()=>homeIn()&&!ov&&insTot&&!!insView;
 function ring(v){const p=v==null?0:Math.max(0,Math.min(100,v));
   const H='M70 32.2 C 77.2 21.4, 88 13, 101.2 13 C 118 13, 132.4 26.2, 132.4 46.6 C 132.4 79, 101.2 105.4, 70 127 C 38.8 105.4, 7.6 79, 7.6 46.6 C 7.6 26.2, 22 13, 38.8 13 C 52 13, 62.8 21.4, 70 32.2 Z'; /* start bovenin (inkeping), met de klok mee zoals de oude ring */
@@ -1873,17 +1882,19 @@ function renderOvWeek(){const W=$('ovWeek'),dd=$('ovDD'),now=new Date();
   dd.hidden=true;}
 function renderOverview(){$('homeIn').hidden=true;if(!ov&&!itot())return;
   /* gekozen dag in de kalender neemt de plek van de periode over (hartje, score en balken); geen apart detailkaartje meer */
-  if(ovDay&&(ovP==='day'||ovDay>todayIso))ovDay=null;const P=ovDay||(homeIn()&&ov)?'day':ovP,K=ovDay||todayIso;
+  if(ovDay&&(ovP==='day'||ovDay>todayIso))ovDay=null;const P=ovDay||(homeIn()&&ov)?'day':ovP,K=ovDay||(itot()&&totK)||todayIso;
   const sc=scoresAt(P,K),tot=totalScore(sc),prev=totalScore(scoresAt(P,prevKey(P,K)));
   const lbl={day:'yesterday',week:'last week',month:'last month',year:'last year'}[P];
   document.querySelectorAll('#ovSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p===ovP));
   const pop=$('ovNum').dataset.v!==undefined&&$('ovNum').dataset.v!==String(tot)&&$('ovNum').dataset.k===P+K;if(itot()){const W=P==='week',keys=W?[...Array(7)].map((_,i)=>addD(iso(mondayOf(parse(K))),i)):(()=>{const k=[iso(new Date(parse(K).getFullYear(),parse(K).getMonth(),1))];for(let i=1;i<12;i++)k.unshift(prevKey('month',k[0]));return k;})();
     const vals=keys.map(k=>k>todayIso?null:totalScore(scoresAt(W?'day':'month',k))),cur=W?keys.indexOf(todayIso):11,L=k=>W?parse(k).toLocaleDateString(LOC,{weekday:'narrow'}):parse(k).toLocaleDateString(LOC,{month:'narrow'});
     $('ovRing').innerHTML=`<div class="tt" style="--n:${keys.length}">${keys.map((k,i)=>`<div class="tt-b${i===cur?' now':''}${k>todayIso?' fut':''}"><b>${vals[i]==null?'':vals[i]}</b><i style="height:${vals[i]==null?0:Math.max(3,vals[i])}%"></i><span>${L(k)}</span></div>`).join('')}</div>`;}
-  else{const d=scoreLine(P,K,null,'lineBig',true),lb=x=>x===todayIso?'Today':P==='month'?'W'+isoWeek(parse(x)):P==='year'?parse(x).toLocaleDateString(LOC,{month:'short'}):fmtDs(x);$('ovRing').innerHTML=barsHTML(d.keys,d.vals,d.cap,lb,'lineBig');}document.querySelector('.ov-top').classList.toggle('big',!!UI.lineBig);$('ovNum').innerHTML=`<b class="${pop?'pop':''}">${tot==null?'–':tot}</b><span>${homeIn()&&ov&&!ovDay?'today':itot()&&!ovDay?'this '+P:'score'}</span>`;$('ovNum').dataset.v=String(tot);$('ovNum').dataset.k=P+K;renderOvWeek();
+  else{const d=scoreLine(P,K,null,'lineBig',true),lb=x=>x===todayIso?'Today':P==='month'?'W'+isoWeek(parse(x)):P==='year'?parse(x).toLocaleDateString(LOC,{month:'short'}):fmtDs(x);$('ovRing').innerHTML=barsHTML(d.keys,d.vals,d.cap,lb,'lineBig');}document.querySelector('.ov-top').classList.toggle('big',!!UI.lineBig);$('ovNum').innerHTML=`<b class="${pop?'pop':''}">${tot==null?'–':tot}</b><span>${homeIn()&&ov&&!ovDay?'today':itot()&&!ovDay?(totK?(P==='week'?'W'+isoWeek(parse(K)):parse(K).toLocaleDateString(LOC,{month:'long'})):'this '+P):'score'}</span>`;$('ovNum').dataset.v=String(tot);$('ovNum').dataset.k=P+K;renderOvWeek();
   const dlt=tot!=null&&prev!=null?tot-prev:null;
   $('ovDelta').innerHTML=ovDay?`<span class="ov-dsel">${parse(ovDay).toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'short'})}<button type="button" class="ov-dx" data-ovclear aria-label="Back">×</button></span>`:dlt==null?'<span class="muted">Your first score</span>':`<b class="${dlt>=0?'up':'dn'}">${dlt>=0?'+':''}${dlt}</b> vs ${lbl}`;
-  if(itot()&&!ovDay&&(P==='week'||P==='month')){const rng=(a,b)=>{const o={};userMods().forEach(m=>{o[m]=modScore(m,a,b);});return totalScore(o);};
+  if(itot()){const sel=$('totSel'),opts=[];if(P==='week'){let m=iso(mondayOf(new Date()));for(let i=0;i<12;i++){opts.push([m,'W'+isoWeek(parse(m))]);m=addD(m,-7);}}else{const t=new Date();for(let i=0;i<12;i++){const d=new Date(t.getFullYear(),t.getMonth()-i,1);opts.push([iso(d),d.toLocaleDateString(LOC,{month:'short'})]);}}
+    const curv=P==='week'?iso(mondayOf(parse(K))):iso(new Date(parse(K).getFullYear(),parse(K).getMonth(),1));sel.innerHTML=opts.map(([v,l])=>`<option value="${v}"${v===curv?' selected':''}>${l}</option>`).join('');}
+  if(itot()&&!ovDay&&!totK&&(P==='week'||P==='month')){const rng=(a,b)=>{const o={};userMods().forEach(m=>{o[m]=modScore(m,a,b);});return totalScore(o);};
     let a1,a0,b0;if(P==='week'){a1=iso(mondayOf(new Date()));a0=addD(a1,-7);b0=addD(todayIso,-7);}else{const t=new Date();a1=iso(new Date(t.getFullYear(),t.getMonth(),1));const pm=new Date(t.getFullYear(),t.getMonth()-1,1);a0=iso(pm);b0=iso(new Date(pm.getFullYear(),pm.getMonth(),Math.min(t.getDate(),new Date(pm.getFullYear(),pm.getMonth()+1,0).getDate())));}
     const x=rng(a1,todayIso),y=rng(a0,b0),d=x!=null&&y!=null?x-y:null;$('ovDelta').innerHTML=d==null?'<span class="muted">Your first score</span>':`<b class="${d>=0?'up':'dn'}">${d>=0?'+':''}${d}</b> vs last ${P}`;}
   // Today: two quick comparisons, day vs yesterday and week vs last week
@@ -1942,19 +1953,24 @@ function openSheet(m){sheetMod=m;renderSheet();const f=$('fsheet');f.hidden=fals
 function closeSheet(){sheetMod=null;const f=$('fsheet');f.hidden=true;document.body.classList.remove('fs-open');}
 function renderSheet(){if(!sheetMod)return;
   if(sheetMod==='boost'){const Q=(S.quotes||[]).length;$('fsIc').innerHTML='<svg viewBox="0 0 24 24"><path d="M13.2 2.8 5.6 13.2h6l-1.2 8 7.6-10.4h-6z"/></svg>';$('fsT').textContent='Boost';$('fsSc').innerHTML='<i>A quick lift</i>';
-    $('fsB').innerHTML=`<div class="bst">${Q?`<button type="button" class="bst-o" data-bm="quotes"><b>Quotes</b><span>Your ${Q} ${Q===1?'line':'lines'} to keep going</span></button>`:''}<button type="button" class="bst-o" data-bm="intro"><b>Intro</b><span>Goal + deadline + plan + consistency</span></button></div>`;return;}
+    $('fsB').innerHTML=`<div class="bst">${Q?`<button type="button" class="bst-o" data-bm="quotes"><b>Quotes</b></button>`:''}<button type="button" class="bst-o" data-bm="intro"><b>Why</b></button></div>`;return;}
   const m=sheetMod,keep=mod;mod=m;
   try{const v=dayVal(m,todayIso);$('fsIc').innerHTML=`<svg viewBox="0 0 24 24">${MODS[m].icon}</svg>`;$('fsT').textContent=MODS[m].label;
     if(m==='training'){const mon=iso(mondayOf(new Date())),n=[...Array(7)].filter((_,i)=>has(addD(mon,i),'Training')).length,pw=pwOf('training'),on=has(todayIso,'Training');
       $('fsSc').innerHTML=`<b>${n}</b><i>/ ${pw||'–'} this week</i>`;
       $('fsB').innerHTML=`<div class="big-trw"><button type="button" class="big-tr${on?' on':''}" data-trtoggle aria-pressed="${on}" aria-label="Trained today">${on?crossSVG(todayIso,false):''}</button><p>${on?'Trained today':'Tap when you trained'}</p></div>`;}
-    else{$('fsSc').innerHTML=`<b>${v}</b><i>/ 100 today</i>`;$('fsB').innerHTML=`<div class="checks">${checksHTML(todayIso)}</div>`;}}finally{mod=keep;}}
+    else{$('fsSc').innerHTML=`<b>${v}</b><i>/ 100 today</i>`;$('fsB').innerHTML=`<div class="checks">${checksHTML(todayIso)}</div>`;}}finally{mod=keep;}const L=hMods();if(L.length>1)$('fsB').insertAdjacentHTML('beforeend',`<div class="fs-dots">${L.map(x=>`<i class="${x===sheetMod?'on':''}"></i>`).join('')}</div>`);}
+// swipe left/right in the full screen = next/previous part
+{let sx=0,sy=0;const fs=document.getElementById('fsheet');fs.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+  fs.addEventListener('touchend',e=>{if(!sheetMod||sheetMod==='boost')return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)<60||Math.abs(dy)>50)return;
+    const L=hMods(),i=L.indexOf(sheetMod),n=L[(i+(dx<0?1:-1)+L.length)%L.length];if(n&&n!==sheetMod){sheetMod=n;renderSheet();const b=$('fsB');b.style.animation='none';void b.offsetWidth;b.style.animation=(dx<0?'fsInR':'fsInL')+' .28s cubic-bezier(.2,.8,.2,1)';}},{passive:true});}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(sheetMod)closeSheet();else if(insView)closeIns();}});
 function renderHome(){$('homeIn').hidden=true;if((!ov&&!itot())||!hLast)return;const {sc,P,K}=hLast,o=null,el=$('ovRows');renderSheet();
   el.innerHTML=userMods().map(m=>hRow(m,sc[m],P,K,m===o)).join('');
   // no replay of the fade-in when only the content of the open block changed
   if(o===hLastOpen)el.querySelectorAll('.hb-b').forEach(b=>b.style.animation='none');hLastOpen=o;}
-$('ovSeg').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;ovP=b.dataset.p;ovDay=null;try{localStorage.setItem('training.ovp',ovP)}catch(_){};if(itot()&&(ovP==='week'||ovP==='month')){insP=ovP;try{localStorage.setItem('training.insp',insP)}catch(_){}}renderOverview();renderInsList();};
+$('totSel').onchange=e=>{const v=e.target.value,cur=ovP==='week'?iso(mondayOf(new Date())):iso(new Date(new Date().getFullYear(),new Date().getMonth(),1));totK=v===cur?null:(ovP==='week'?addD(v,6):iso(new Date(parse(v).getFullYear(),parse(v).getMonth()+1,0)));renderOverview();};
+$('ovSeg').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;ovP=b.dataset.p;ovDay=null;totK=null;try{localStorage.setItem('training.ovp',ovP)}catch(_){};if(itot()&&(ovP==='week'||ovP==='month')){insP=ovP;try{localStorage.setItem('training.insp',insP)}catch(_){}}renderOverview();renderInsList();};
 // water: tap bottle n to fill up to n; tap the last filled one again to remove it
 function setWater(d,n){const cur=waterN(d),t=n===cur?n-1:n,set={};lastToggled=d;setTimeout(()=>{lastToggled=null;},600);
   for(let k=1;k<=MODS.food.water.max;k++){const on=k<=t,was=has(d,'Water:'+k);if(on!==was)set['Water:'+k]=on;}
@@ -2007,12 +2023,12 @@ function render(){
 }
 // Insights = same logic as Today: four rows (this week); tap one = full screen with everything for it
 const SUM_ICON='<path d="M4 19.5h16M6.5 16V11M12 16V6M17.5 16v-7"/>';
-function insItems(){return [['total','Total',SUM_ICON]].concat(userMods().map(m=>[m,MODS[m].label,MODS[m].icon]));}
+function insItems(){return (userMods().length>1?[['total','Total',SUM_ICON]]:[]).concat(userMods().map(m=>[m,MODS[m].label,MODS[m].icon]));}
 function insScore(k){const sc=scoresAt(insP,todayIso);if(k==='total')return totalScore(sc);const v=sc[k];return v==null?null:planPct(k,v);}
 function renderInsList(){const L=$('insList'),B=$('insBar');const on=homeIn()&&!ov;L.hidden=!(on&&!insView);B.hidden=!(on&&insView);
   if(on&&!insView){$('insRows').innerHTML=insItems().map(([k,l,ic])=>{const v=insScore(k);return `<div class="hb"><div class="ov-row" data-insopen="${k}" role="button" tabindex="0"><span class="ov-ic"><svg viewBox="0 0 24 24">${ic}</svg></span><span class="ov-mid"><span class="ov-n">${l}</span><span class="ov-bar"><i style="width:${v||0}%"></i></span></span><b class="ov-v">${v==null?'–':v}<i>/ 100</i></b></div></div>`;}).join('');document.querySelectorAll('#insSeg button').forEach(b=>b.classList.toggle('on',b.dataset.insp===insP));}
   if(on&&insView){const it=insItems().find(x=>x[0]===insView)||insItems()[0],v=insScore(it[0]);$('ibIc').innerHTML=`<svg viewBox="0 0 24 24">${it[2]}</svg>`;$('ibT').textContent=it[1];$('ibSc').innerHTML=`<b>${v==null?'–':v}</b><i>/ 100 this ${insP}</i>`;}}
-function openIns(k){insView=k;if(k==='total'){insTot=true;ovP=insP;ovDay=null;}else{insTot=false;mod=k;try{localStorage.setItem('training.mod',k)}catch(e){}}if(actView!==insP)setView(insP);render();scrollTo(0,0);}
+function openIns(k){insView=k;if(k==='total'){insTot=true;ovP=insP;ovDay=null;totK=null;}else{insTot=false;mod=k;try{localStorage.setItem('training.mod',k)}catch(e){}}if(actView!==insP)setView(insP);render();scrollTo(0,0);}
 function closeIns(){insView=null;insTot=false;if(userMods().includes('training'))mod='training';render();scrollTo(0,0);}
 // Insights: the selected part's score over time (12 weeks; 12 months in Month/Year view); tap = big with values
 function renderTrend(){$('trendCard').hidden=true;const el=$('calTrend');if(!el)return;
@@ -2060,7 +2076,7 @@ function renderMods(){const U=userMods();if(!U.includes(mod))mod=U[0];
   if(homeIn()){tb.innerHTML=`<button data-mod="overview" class="${ov?'on':''}" aria-label="Today"><svg viewBox="0 0 24 24" aria-hidden="true">${TODAY_ICON}</svg><span>Today</span></button><button data-mod="${mod}" class="${ov?'':'on'}" aria-label="Insights"><svg viewBox="0 0 24 24" aria-hidden="true">${INSIGHT_ICON}</svg><span>Insights</span></button>`;}
   else tb.innerHTML=(SC?`<button data-mod="overview" class="${ov?'on':''}" aria-label="Overview"><svg viewBox="0 0 24 24" aria-hidden="true">${HOME_ICON}</svg><span>Home</span></button>`:'')
     +U.filter(k=>!(pairOn()&&k==='sleep')).map(k=>{const pr=pairOn()&&k==='food',lb=pr?'Recovery':MODS[k].label,on=!ov&&(k===mod||(pr&&mod==='sleep'));return `<button data-mod="${k}" class="${on?'on':''}" aria-label="${lb}"><svg viewBox="0 0 24 24" aria-hidden="true">${pr?BOLT_ICON:MODS[k].icon}</svg><span>${lb}</span></button>`;}).join('');
-  document.body.classList.toggle('ov',ov);document.body.classList.toggle('hin',homeIn());{const ac=$('actionCard'),st=$('stack');if(homeIn()&&!UI.sr1){UI.sr1=1;setStack(false);}if(homeIn()){if(ac.parentElement===st){st.before(ac);ac.classList.remove('scard');}ac.classList.add('open');$('histMore').textContent='Calendar';}else if(ac.parentElement!==st){st.prepend(ac);ac.classList.add('scard');}}document.body.classList.toggle('plan-open',!!UI.plan);document.body.classList.toggle('itot',itot());document.body.classList.toggle('insl',homeIn()&&!ov&&!insView);document.body.classList.toggle('insd',homeIn()&&!ov&&!!insView);renderInsList();document.body.classList.toggle('totchart',!!UI.totChart);$('overCard').hidden=!(ov||itot());renderOverview();renderQuotes();renderFriends();
+  document.body.classList.toggle('ov',ov);document.body.classList.toggle('hin',homeIn());{const ac=$('actionCard'),st=$('stack');if(homeIn()&&!UI.sr1){UI.sr1=1;setStack(false);}if(homeIn()){if(ac.parentElement===st){st.before(ac);ac.classList.remove('scard');}ac.classList.add('open');$('histMore').textContent='Calendar';}else if(ac.parentElement!==st){st.prepend(ac);ac.classList.add('scard');}}document.body.classList.toggle('plan-open',!!UI.plan);document.body.classList.toggle('itot',itot());document.body.classList.toggle('solo',userMods().length<2);document.body.classList.toggle('insl',homeIn()&&!ov&&!insView);document.body.classList.toggle('insd',homeIn()&&!ov&&!!insView);renderInsList();document.body.classList.toggle('totchart',!!UI.totChart);$('overCard').hidden=!(ov||itot());renderOverview();renderQuotes();renderFriends();
   // Consistency (Training only): weeks in a row on plan
   $('consCard').hidden=mod!=='training';
   if(mod==='training'){const w=trainWeeks();$('consView').textContent=w.total?w.streak+(w.streak===1?' week':' weeks'):'–';
@@ -2091,7 +2107,7 @@ let frBy=(()=>{try{return localStorage.getItem('training.frby')||'training'}catc
 const FR_ICON='<circle cx="9" cy="8.2" r="3.3"/><path d="M3.2 19.5c.6-3.3 2.9-5.2 5.8-5.2s5.2 1.9 5.8 5.2"/><circle cx="17.2" cy="9.2" r="2.6"/><path d="M16.2 14.4c2.5-.3 4.3 1.3 4.9 4.4"/>';
 // Friends sit under the Score card (Score must be on). Own period switch; folded by default.
 let frP=(()=>{try{return localStorage.getItem('training.frp')||'week'}catch(e){return 'week'}})();
-function renderFriends(){const F=(S.friends||[]).length>0,show=F&&(homeIn()?(!ov&&(itot()||!insView)):ov);if(homeIn()&&$('friendCard').previousElementSibling!==$('stack'))$('stack').after($('friendCard'));$('friendCard').hidden=!show;if(!show)return;
+function renderFriends(){const F=(S.friends||[]).length>0,show=F&&(homeIn()?(!ov&&!insView):ov);if(homeIn()&&$('friendCard').previousElementSibling!==$('stack'))$('stack').after($('friendCard'));$('friendCard').hidden=!show;if(!show)return;
   const open=!!UI.friends;$('frBody').hidden=!open;$('frByRow').hidden=!open||frP==='week';$('frCtl').hidden=!open;$('frShare').hidden=!open;
   document.querySelectorAll('#frSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p===frP));
   document.querySelectorAll('#frBy button').forEach(b=>b.classList.toggle('on',b.dataset.by===frBy));
@@ -2554,13 +2570,13 @@ function openSettings(){if(!auth)return askLogin();
   const sec=(t,body,hint='',extra='')=>`<section class="set-sec"><div class="set-h"><span>${t}</span>${extra}</div>${hint?`<p class="set-hint">${hint}</p>`:''}${body}</section>`;
   dialog(`<h3>Settings</h3>
     ${sec('Appearance',`<input type="hidden" name="theme" value="${tm}"><div class="seg set-seg" data-seg="theme">${[['auto','Auto'],['light','Light'],['dark','Dark']].map(([v,l])=>`<button type="button" data-v="${v}"${tm===v?' class="on"':''}>${l}</button>`).join('')}</div>`,'Auto switches to dark from 19:00 to 07:00.')}
-    ${sec('Modules',`<div class="set-mods">${tick('training','Training',true)}${tick('recovery','Nutrition & Sleep')}${tick('score','Today')}</div>`)}
+    ${sec('Modules',`<div class="set-mods">${tick('training','Training',true)}${tick('food','Nutrition')}${tick('sleep','Sleep')}</div>`)}
     ${sec('Water goal',`<input type="range" class="set-range" name="waterL" min="1" max="2.5" step="0.5" value="${wGoal()/2}"><div class="set-scale"><span>1 L</span><span>2.5 L</span></div>`,'',`<b class="set-wv" id="setWv">${L(wGoal()*500)} L</b>`)}
     ${sec('Nutrition extras',`<div class="set-x">${EXTRAS.map(a=>`<input name="x_${a}" maxlength="${X_MAX}" placeholder="Off" value="${esc(xLbl(a))}">`).join('')}</div>`,'Name them yourself. Leave empty to switch off.')}
     ${sec('Friends',setList('f',FL.map(f=>({v:f.name,st:f.mutual?'Friends':'Waiting',ok:f.mutual})),'Add a friend',30),'You see each other once you both add each other.')}
     ${sec('Quotes',setList('q',(S.quotes||[]).map(q=>({v:q})),'Add a quote',200),'',`${(S.quotes||[]).length?'<button type="button" class="set-play" onclick="this.closest(\'dialog\').close();openQuotes(true)">Show</button>':''}`)}`,
   f=>{try{localStorage.setItem('training.themeMode',f.theme.value);localStorage.removeItem('training.themeOverride')}catch(e){}setTheme(wantedTheme());
-    const mods=['training'].concat(f.m_recovery.checked?['food','sleep']:[]).concat(f.m_score.checked?['score']:[]); /* Recovery = Nutrition + Sleep samen (29-11) */
+    const mods=['training'].concat(f.m_food.checked?['food']:[]).concat(f.m_sleep.checked?['sleep']:[]).concat(['score']); /* Recovery = Nutrition + Sleep samen (29-11) */
     const fr=listVals(f,'f');
     const set={};if(+f.waterL.value!==wGoal()/2)set.waterL=f.waterL.value;EXTRAS.forEach(a=>{const v=f['x_'+a].value.trim().slice(0,X_MAX);if(v!==xLbl(a))set['x_'+a]=v;});
     Object.assign(S.settings,set);S.modules=mods;S.friendList=fr.map(n=>({name:n,mutual:(S.friendList||[]).some(x=>x.mutual&&x.name.toLowerCase()===n.toLowerCase())}));
