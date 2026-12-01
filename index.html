@@ -978,7 +978,16 @@ body.ov #actionCard,body.ov #pairCard,body.ov .stack,body.ov #progCard{display:n
 #pairCard .dsc{gap:9px}
 #pairCard .dsc .dring{width:27px;height:27px;stroke-width:3.2}
 #pairCard .dsc b{font-size:25px!important;font-weight:900;letter-spacing:-.7px!important}
-.pair-seg{display:flex;justify-content:center;margin:4px 0 14px}.pair-seg .seg button{padding-left:14px;padding-right:14px}
+.pair-seg{display:flex;justify-content:center;margin:4px 0 14px}
+/* Nutrition/Sleep: one track, two equal segments, sliding white indicator */
+.pair-seg .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(280px,100%);padding:4px;gap:0;border-radius:999px;background:var(--cell)}
+.pair-seg .seg::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--surface);box-shadow:0 1px 2px rgba(15,23,42,.06),0 2px 8px rgba(15,23,42,.08);transition:transform .25s cubic-bezier(.3,.7,.3,1)}
+.pair-seg .seg:has(button:nth-child(2).on)::before{transform:translateX(100%)}
+.pair-seg .seg button{position:relative;z-index:1;padding:9px 0;font-size:13px;font-weight:800;border-radius:999px;text-align:center;transition:color .2s;-webkit-tap-highlight-color:transparent}
+.pair-seg .seg button.on{background:none;box-shadow:none;color:var(--text)}
+:root[data-theme="dark"] .pair-seg .seg{background:var(--surface)}
+:root[data-theme="dark"] .pair-seg .seg::before{background:var(--border);box-shadow:0 1px 3px rgba(0,0,0,.35)}
+@media (prefers-reduced-motion:reduce){.pair-seg .seg::before{transition:none}}
 </style>
 </head>
 <body>
