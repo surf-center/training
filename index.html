@@ -1010,6 +1010,26 @@ body.hin #actionCard .hist-h,body.hin #actionCard .period,body.hin .period{displ
 body.hin #actionCard>.label{justify-content:flex-start}
 body.hin #actionCard>.label .cal-share{margin-left:auto}
 .live:not(.busy):not(.err){display:none}
+.hdr-right{position:relative}
+.boost-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;border-radius:16px;background:var(--surface);box-shadow:0 2px 6px rgba(15,23,42,.06),0 14px 34px rgba(15,23,42,.14)}
+:root[data-theme="dark"] .boost-menu{border:1px solid var(--border);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.boost-menu button{all:unset;cursor:pointer;padding:11px 14px;border-radius:11px;font-size:14px;font-weight:800;color:var(--text)}
+.boost-menu button:hover{background:var(--surface2)}.boost-menu button[hidden]{display:none}
+/* folded stack: compact card with the key numbers; opens on tap */
+.stk-sum{display:none}
+body.hin .stack[aria-expanded="false"] #planCard>*:not(.stk-sum){display:none!important}
+body.hin .stack[aria-expanded="false"] .stk-sum{display:flex;justify-content:space-around;gap:10px;text-align:center}
+.stk-sum span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.stk-sum i{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stk-sum b{font-size:18px;font-weight:900;letter-spacing:-.3px;color:var(--text);white-space:nowrap}
+/* calendar head: periods centred, share on the right */
+body.hin #actionCard .calhead{justify-content:center;position:relative;margin-top:2px}
+body.hin #actionCard .calhead .cal-share{position:absolute;right:0;top:50%;transform:translateY(-50%);margin:0!important}
+body.hin #actionCard>.label:empty,body.hin #actionCard>.label:not(:has(> :not(.hist-h):not([hidden]))){display:none}
+/* Today: training days evenly spread, cross stays inside the row */
+#ovRows .hb-wkd{padding:0 4px;margin:10px 0 4px!important}
+#ovRows .hb-wkd .dc{width:38px}
+#ovRows .hb-wkd .cday{max-width:38px}
 .set-play{all:unset;cursor:pointer;font-size:12px;font-weight:800;color:var(--accent)}
 .set-intro{width:100%}
 /* Today/Insights: icons only */
@@ -1089,6 +1109,8 @@ body:not(.hin) .pair-seg .seg:has(button:nth-child(2).on)::before{transform:tran
       <button class="themebtn" id="quoteBtn" title="Quotes" aria-label="Open quotes" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M4 17.5c0-3.6 1.2-7.4 4.6-10.5l1.6 1.4C8.4 10.3 7.6 12 7.5 13.6c1.6 0 2.9 1.3 2.9 2.9S9.1 19.4 7.3 19.4C5.4 19.4 4 18.2 4 17.5zm9.6 0c0-3.6 1.2-7.4 4.6-10.5l1.6 1.4c-1.8 1.9-2.6 3.6-2.7 5.2 1.6 0 2.9 1.3 2.9 2.9s-1.3 2.9-3.1 2.9c-1.9 0-3.3-1.2-3.3-1.9z"/></svg></button>
       <button class="themebtn" id="playBtn" title="Play intro" aria-label="Play intro"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
       <button class="themebtn" id="themeBtn" title="Light / dark" aria-label="Toggle dark mode" hidden></button>
+      <button class="themebtn" id="boostBtn" title="Boost" aria-label="Boost: quotes or intro" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 2.8 5.6 13.2h6l-1.2 8 7.6-10.4h-6z"/></svg></button>
+      <div class="boost-menu" id="boostMenu" hidden><button type="button" data-bm="quotes">Quotes</button><button type="button" data-bm="intro">Intro</button></div>
       <button class="themebtn" id="setBtn" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
   </header>
@@ -1156,6 +1178,7 @@ body:not(.hin) .pair-seg .seg:has(button:nth-child(2).on)::before{transform:tran
   <!-- Goal / Deadline / Plan as a stack (tap to expand) -->
   <div class="stack" id="stack" aria-expanded="false">
     <div class="card scard" id="planCard">
+      <div class="stk-sum" id="stkSum" aria-hidden="true"></div>
       <span class="more-n" id="stackN" hidden>+2</span>
       <div class="prow"><div class="prow-h"><span>Goal</span><button class="edit" data-edit="goal">Edit</button></div><div class="countdown" id="goalView">–</div><div class="sub" id="goalSub"></div></div>
       <div class="prow"><div class="prow-h"><span id="dlTtl">Deadline</span><button class="edit" data-edit="deadline" id="dlEdit">Edit</button></div><div class="countdown" id="dlCount">–</div><div class="sub" id="dlDate"></div></div>
@@ -1710,8 +1733,13 @@ function render(){
   const pw=perWeek();
   $('planView').textContent=pw?pw+'× / week':'–';
   $('planSub').innerHTML=pw?'Training days per week':'<span class="empty">How many days per week?</span>';
-  fillPeriod();renderProcess();renderWeek();renderWeight();renderActions();renderMonth();renderSum();renderMods();
+  fillPeriod();renderProcess();renderWeek();renderWeight();renderActions();renderMonth();renderSum();renderMods();renderStkSum();
 }
+// folded stack (Insights): just the key numbers of the cards inside
+function renderStkSum(){const el=$('stkSum');if(!el)return;const t=id=>($(id)?.textContent||'–').trim()||'–',W=weights(),cells=[];
+  if(mod==='training'){cells.push(['Plan',t('planView').replace(' / week','/wk')],['Streak',t('consView')],['Weight',W.length?fmtKg(W[W.length-1].kg)+' kg':'–']);}
+  else cells.push(['Plan',t('planView').replace(' / week','/wk')],[t('dlTtl'),t('dlCount')]);
+  el.innerHTML=cells.map(([l,v])=>`<span><i>${esc(l)}</i><b>${esc(v)}</b></span>`).join('');}
 // module switch: glassy tab bar (only when a person has more than one module)
 const pairOn=()=>{const U=userMods();return U.includes('food')&&U.includes('sleep');};
 function renderPair(){const pc=$('pairCard'),ps=$('pairSeg'),on=pairOn()&&!ov&&(mod==='food'||mod==='sleep');pc.hidden=!on;
@@ -2193,6 +2221,10 @@ setTheme(wantedTheme());
 setInterval(()=>setTheme(wantedTheme()),60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTheme(wantedTheme());});
 $('playBtn').onclick=()=>playIntro(true);
 $('setBtn').onclick=()=>openSettings();
+// Boost: a quick lift, either your quotes or the intro video
+$('boostBtn').onclick=e=>{e.stopPropagation();const m=$('boostMenu');m.querySelector('[data-bm="quotes"]').hidden=!(S.quotes||[]).length;m.hidden=!m.hidden;$('boostBtn').setAttribute('aria-expanded',String(!m.hidden));};
+$('boostMenu').onclick=e=>{const b=e.target.closest('[data-bm]');if(!b)return;$('boostMenu').hidden=true;$('boostBtn').setAttribute('aria-expanded','false');if(b.dataset.bm==='quotes')openQuotes(true);else playIntro(true);};
+document.addEventListener('click',e=>{if(!e.target.closest('#boostMenu,#boostBtn')&&!$('boostMenu').hidden){$('boostMenu').hidden=true;$('boostBtn').setAttribute('aria-expanded','false');}});
 // Settings: appearance, which modules you use, your Nutrition extras and your friends
 function openSettings(){if(!auth)return askLogin();
   const has_=m=>(S.modules||[]).includes(m),tm=themeMode(),FL=S.friendList||[];
@@ -2205,8 +2237,7 @@ function openSettings(){if(!auth)return askLogin();
     ${sec('Water goal',`<input type="range" class="set-range" name="waterL" min="1" max="2.5" step="0.5" value="${wGoal()/2}"><div class="set-scale"><span>1 L</span><span>2.5 L</span></div>`,'',`<b class="set-wv" id="setWv">${L(wGoal()*500)} L</b>`)}
     ${sec('Nutrition extras',`<div class="set-x">${EXTRAS.map(a=>`<input name="x_${a}" maxlength="${X_MAX}" placeholder="Off" value="${esc(xLbl(a))}">`).join('')}</div>`,'Name them yourself. Leave empty to switch off.')}
     ${sec('Friends',setList('f',FL.map(f=>({v:f.name,st:f.mutual?'Friends':'Waiting',ok:f.mutual})),'Add a friend',30),'You see each other once you both add each other.')}
-    ${sec('Quotes',setList('q',(S.quotes||[]).map(q=>({v:q})),'Add a quote',200),'',`${(S.quotes||[]).length?'<button type="button" class="set-play" onclick="this.closest(\'dialog\').close();openQuotes(true)">Show</button>':''}`)}
-    ${sec('Intro',`<button type="button" class="ghost set-intro" onclick="this.closest('dialog').close();playIntro(true)">Play intro</button>`)}`,
+    ${sec('Quotes',setList('q',(S.quotes||[]).map(q=>({v:q})),'Add a quote',200),'',`${(S.quotes||[]).length?'<button type="button" class="set-play" onclick="this.closest(\'dialog\').close();openQuotes(true)">Show</button>':''}`)}`,
   f=>{try{localStorage.setItem('training.themeMode',f.theme.value);localStorage.removeItem('training.themeOverride')}catch(e){}setTheme(wantedTheme());
     const mods=['training'].concat(f.m_recovery.checked?['food','sleep']:[]).concat(f.m_score.checked?['score']:[]); /* Recovery = Nutrition + Sleep samen (29-11) */
     const fr=listVals(f,'f');
