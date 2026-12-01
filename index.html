@@ -1372,6 +1372,9 @@ html body.hin #actionCard .calhead .cal-share{width:34px!important;height:34px!i
 /* stack-pijltje: verticaal op midden Plan/Streak (zonder padding-bottom), iets naar binnen (01-12) */
 body.hin .stk-chev{right:8px;top:calc(50% - 1px)}
 body.hin .stack[aria-expanded="true"] .stk-chev{top:calc(50% - 7px)}
+/* dag-slider: vorige dagen dekkend (geen opacity) en achterste laag echt achter de middelste, zodat randen niet doorschemeren (01-12) */
+body.ov #overCard::before{opacity:1!important;background:color-mix(in srgb,var(--surface) 72%,var(--bg))!important;z-index:-1}
+body.ov #overCard::after{opacity:1!important;background:color-mix(in srgb,var(--surface) 42%,var(--bg))!important;z-index:-2}
 </style>
 </head>
 <body>
@@ -2005,7 +2008,8 @@ function renderSheet(){if(!sheetMod)return;
     else{$('fsSc').innerHTML=`<b>${v}</b><i>/ 100 today</i>`;$('fsB').innerHTML=`<div class="checks">${checksHTML(homeDay)}</div>`;}}finally{mod=keep;}}
 // Today is a stack of days: swipe right for yesterday (up to 6 days back), left to come back
 function setHomeDay(d,dir){if(d>todayIso||d<addD(todayIso,-6)||d===homeDay)return;homeDay=d;hSel={day:null,m:null};renderOverview();
-  const c=$('overCard');c.style.animation='none';void c.offsetWidth;c.style.animation=(dir>0?'fsInL':'fsInR')+' .3s cubic-bezier(.2,.8,.2,1)';}
+  // alleen de inhoud animeren: opacity/transform op de kaart zelf maakt een stapellaag en trekt de vorige-dag-lagen vóór de kaartachtergrond
+  const a=(dir>0?'fsInL':'fsInR')+' .3s cubic-bezier(.2,.8,.2,1)';[...$('overCard').children].forEach(k=>{k.style.animation='none';void k.offsetWidth;k.style.animation=a;});}
 {let sx=0,sy=0;const oc=document.getElementById('overCard');oc.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
   oc.addEventListener('touchend',e=>{if(!ov)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)<60||Math.abs(dy)>50)return;
     setHomeDay(addD(homeDay,dx>0?-1:1),dx>0?1:-1);},{passive:true});}
