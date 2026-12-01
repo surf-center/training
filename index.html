@@ -1363,6 +1363,15 @@ body:not(.hin) .pair-seg .seg:has(button:nth-child(2).on)::before{transform:tran
 :root[data-theme="dark"] .pair-seg .seg{background:var(--surface)}
 :root[data-theme="dark"] .pair-seg .seg::before{background:var(--border);box-shadow:0 1px 3px rgba(0,0,0,.35)}
 @media (prefers-reduced-motion:reduce){.pair-seg .seg::before{transition:none}}
+/* calhead (Training sheet): kiezer | Week/Month/Year | delen op één lijn, segment vult het midden (01-12) */
+html body.hin #actionCard .calhead{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;column-gap:8px!important;align-items:center!important}
+html body.hin #actionCard .calhead .period select{height:38px!important}
+html body.hin #actionCard .calhead .seg{justify-self:stretch!important;width:100%!important;min-width:0!important;display:flex!important;box-sizing:border-box;height:38px;padding:3px!important;gap:2px!important;border-radius:999px!important}
+html body.hin #actionCard .calhead .seg button{flex:1 1 0!important;min-width:0;height:32px;padding:0 4px!important;border-radius:999px!important;font-size:12.5px!important;line-height:1;display:grid;place-items:center;white-space:nowrap}
+html body.hin #actionCard .calhead .cal-share{width:34px!important;height:34px!important;display:grid!important;place-items:center}
+/* stack-pijltje: verticaal op midden Plan/Streak (zonder padding-bottom), iets naar binnen (01-12) */
+body.hin .stk-chev{right:8px;top:calc(50% - 1px)}
+body.hin .stack[aria-expanded="true"] .stk-chev{top:calc(50% - 7px)}
 </style>
 </head>
 <body>
