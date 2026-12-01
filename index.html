@@ -374,6 +374,11 @@ button.ghost{font-weight:700;border-radius:11px}
 .who{all:unset;cursor:pointer;font:inherit;font-weight:900;color:var(--text);padding:0 .08em;margin-left:-.08em;-webkit-tap-highlight-color:transparent;
   background:none}
 .who.out{color:var(--accent)}
+/* sync status beside the name: green = up to date with the sheet, orange = loading/saving, red = error */
+.live{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:7px;vertical-align:.38em;background:#22c55e;transition:background .25s}
+.live.busy{background:#f59e0b;animation:livePulse 1s ease-in-out infinite}.live.err{background:#ef4444}
+@keyframes livePulse{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.live.busy{animation:none}}
 .hello{font-size:30px;font-weight:900;letter-spacing:-.6px;line-height:1.05;color:var(--muted2);white-space:nowrap}
 header h1{line-height:1.05}header .sync{margin-top:7px}
 @media (min-width:1000px){.hello{font-size:34px}}
@@ -995,7 +1000,7 @@ body.ov #actionCard,body.ov #pairCard,body.ov .stack,body.ov #progCard{display:n
   <header>
     <div>
       <div class="hello" id="hello" hidden></div>
-      <h1><button class="who" id="who" title="Account">Health</button></h1>
+      <h1><button class="who" id="who" title="Account">Health</button><span class="live" id="live" hidden role="status" aria-label="Sync status"></span></h1>
       <div class="sync" hidden><span class="dot" id="dot"></span><span id="syncText">Local</span></div>
     </div>
     <div class="hdr-right">
@@ -1128,12 +1133,13 @@ const remote=()=>!!(auth&&auth.token);
 const setData=j=>{S={settings:j.settings||{},weight:j.weight||[],actions:j.actions||[],modules:j.modules||['training'],quotes:j.quotes||[],friends:j.friends||[],friendList:j.friendList||[],boosts:j.boosts||{received:[],sent:[]}};ls.set(LS_DATA(),S);};
 // a short greeting above the name, by time of day
 const greet=()=>{const h=new Date().getHours();return h>=5&&h<12?'Good morning,':h>=12&&h<18?'Good afternoon,':h>=18&&h<23?'Good evening,':'Good night,';};
-function showWho(){const w=$('who');w.textContent=auth?auth.name:'Log in';w.classList.toggle('out',!auth);const g=$('hello');g.hidden=!auth;g.textContent=auth?greet():'';}
+function showWho(){const w=$('who');w.textContent=auth?auth.name:'Log in';w.classList.toggle('out',!auth);const g=$('hello');g.hidden=!auth;g.textContent=auth?greet():'';$('live').hidden=!auth;}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&auth)$('hello').textContent=greet();});
 function logout(){auth=null;try{localStorage.removeItem(LS_AUTH)}catch(e){}S={settings:{},weight:[],actions:[]};showWho();render();}
 
 // the dot only draws attention when needed: red on errors, green for 5 s after loading; otherwise neutral
-let syncT=0;function setSync(state,text){const d=document.getElementById('dot');d.parentElement.hidden=state!=='err';clearTimeout(syncT);d.className='dot '+(state==='busy'?'':state||'');document.getElementById('syncText').textContent=text;
+let syncT=0;function setSync(state,text){const L=document.getElementById('live');if(L){L.hidden=!remote();L.className='live'+(state==='busy'?' busy':state==='err'?' err':'');L.title=text;L.setAttribute('aria-label',text);}
+  const d=document.getElementById('dot');d.parentElement.hidden=state!=='err';clearTimeout(syncT);d.className='dot '+(state==='busy'?'':state||'');document.getElementById('syncText').textContent=text;
   if(state==='ok')syncT=setTimeout(()=>{if(d.classList.contains('ok'))d.className='dot';},5000);}
 
 async function load(){
@@ -1143,14 +1149,14 @@ async function load(){
   await refresh(true);
 }
 // Fetch fresh data from the sheet. Used at start and whenever the app comes back to the front
-// (Dock/PWA stays open in the background). One fetch at a time, at most once per REFRESH_MS,
+// (Dock/PWA stays open in the background). One fetch at a time; REFRESH_MS only merges the burst of events on return,
 // and never while a save is running or local input is unsent (a newer save always wins).
-const REFRESH_MS=30000;let lastSync=0,refreshing=null,saving=0,saveGen=0;
+const REFRESH_MS=2000;let lastSync=0,refreshing=null,saving=0,saveGen=0;
 function refresh(force){
   if(!remote())return Promise.resolve();
   if(refreshing)return refreshing;
   if(!force&&(saving||Date.now()-lastSync<REFRESH_MS))return Promise.resolve();
-  const gen=saveGen,a=auth;
+  const gen=saveGen,a=auth;setSync('busy','Loading…');
   refreshing=(async()=>{
     try{
       const r=await fetch(API_URL+'?name='+encodeURIComponent(a.name)+'&token='+encodeURIComponent(a.token),{cache:'no-store'});
