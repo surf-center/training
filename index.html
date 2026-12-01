@@ -1192,8 +1192,8 @@ body.itot #ovSeg [data-p="day"],body.itot #ovSeg [data-p="year"]{display:none!im
 .tt-b b{font-size:10px;font-weight:800;color:var(--muted);min-height:12px}.tt-b.now b{color:var(--text)}
 .tt-b span{font-size:10.5px;font-weight:800;color:var(--muted2)}.tt-b.now span{color:var(--text)}
 body.ov #overCard{position:relative;overflow:visible}
-body.ov #overCard::before,body.ov #overCard::after{content:"";position:absolute;top:16px;bottom:16px;left:14px;right:-10px;border-radius:22px;background:var(--surface);opacity:.75;z-index:-1;box-shadow:0 4px 12px rgba(15,23,42,.06)}
-body.ov #overCard::after{top:32px;bottom:32px;left:28px;right:-19px;opacity:.45}
+body.ov #overCard::before,body.ov #overCard::after{content:"";position:absolute;top:16px;bottom:16px;right:14px;left:-10px;border-radius:22px;background:var(--surface);opacity:.75;z-index:-1;box-shadow:0 4px 12px rgba(15,23,42,.06)}
+body.ov #overCard::after{top:32px;bottom:32px;right:28px;left:-19px;opacity:.45}
 body.ov.pastend #overCard::before,body.ov.pastend #overCard::after{display:none}
 body.ov .wrap{overflow-x:clip}
 :root[data-theme="dark"] body.ov #overCard::before,:root[data-theme="dark"] body.ov #overCard::after{border:1px solid var(--border)}
@@ -1933,7 +1933,7 @@ function renderOverview(){$('homeIn').hidden=true;if(!ov&&!itot())return;
   // Today: two quick comparisons, day vs yesterday and week vs last week
   if(homeIn()&&ov&&!ovDay){const td=totalScore(scoresAt('day',homeDay)),yd=totalScore(scoresAt('day',addD(homeDay,-1))),pill=(a,b,l)=>{if(a==null||b==null)return '';const d=a-b;return `<span class="dp ${d>=0?'up':'dn'}"><b>${d>=0?'+':''}${d}</b> ${l}</span>`;};
     const rng=(a,b)=>{const o={};userMods().forEach(m=>{o[m]=modScore(m,a,b);});return totalScore(o);},mon=iso(mondayOf(new Date())),dow=Math.round((parse(todayIso)-parse(mon))/864e5),lw=addD(mon,-7);
-    const all=hMods().filter(x=>x!=='training').every(hDone),isT=homeDay===todayIso;$('ovDelta').innerHTML=((all?'<span class="dp all"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>Day complete</span>':pill(td,yd,isT?'vs yesterday':'vs day before'))+(isT?pill(rng(mon,todayIso),rng(lw,addD(lw,dow)),'vs last week'):''))||'<span class="dp">Your first score</span>';}
+    const all=hMods().filter(x=>x!=='training').every(hDone),isT=homeDay===todayIso;$('ovDelta').innerHTML=(pill(td,yd,isT?'vs yesterday':'vs day before')+(isT?pill(rng(mon,todayIso),rng(lw,addD(lw,dow)),'vs last week'):''))||'<span class="dp">Your first score</span>';}
   $('ovNote').textContent=tot==null?'Tick your first actions to get a score.':tot>=90?'Excellent. Keep the chain going.':tot>=70?'Solid. 1% better every day.':tot>=40?'Building. One more action today.':'Start small: one action today.';
   const psc=scoresAt(P,prevKey(P,K));
   const dTxt=(v,pv)=>v==null||pv==null?'':`<span class="dl ${v-pv>=0?'up':'dn'}">${v-pv>=0?'+':''}${v-pv}</span>`;
@@ -1996,10 +1996,10 @@ function renderSheet(){if(!sheetMod)return;
     else{$('fsSc').innerHTML=`<b>${v}</b><i>/ 100 today</i>`;$('fsB').innerHTML=`<div class="checks">${checksHTML(homeDay)}</div>`;}}finally{mod=keep;}}
 // Today is a stack of days: swipe right for yesterday (up to 6 days back), left to come back
 function setHomeDay(d,dir){if(d>todayIso||d<addD(todayIso,-6)||d===homeDay)return;homeDay=d;hSel={day:null,m:null};renderOverview();
-  const c=$('overCard');c.style.animation='none';void c.offsetWidth;c.style.animation=(dir>0?'fsInR':'fsInL')+' .3s cubic-bezier(.2,.8,.2,1)';}
+  const c=$('overCard');c.style.animation='none';void c.offsetWidth;c.style.animation=(dir>0?'fsInL':'fsInR')+' .3s cubic-bezier(.2,.8,.2,1)';}
 {let sx=0,sy=0;const oc=document.getElementById('overCard');oc.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
   oc.addEventListener('touchend',e=>{if(!ov)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)<60||Math.abs(dy)>50)return;
-    setHomeDay(addD(homeDay,dx<0?-1:1),dx<0?1:-1);},{passive:true});}
+    setHomeDay(addD(homeDay,dx>0?-1:1),dx>0?1:-1);},{passive:true});}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(sheetMod)closeSheet();else if(insView)closeIns();}});
 function renderHome(){$('homeIn').hidden=true;if((!ov&&!itot())||!hLast)return;const {sc,P,K}=hLast,o=null,el=$('ovRows');renderSheet();
   el.innerHTML=userMods().map(m=>hRow(m,sc[m],P,K,m===o)).join('');
