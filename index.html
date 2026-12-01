@@ -1110,7 +1110,7 @@ select{-webkit-tap-highlight-color:transparent}
 .ctb.sel i{background:var(--text)}
 .ctb b{font-size:11px;font-weight:900;color:var(--text);margin-bottom:4px;min-height:13px}
 .ctr-l{display:flex;justify-content:space-between;margin-top:6px;font-size:10px;font-weight:700;color:var(--muted2)}
-.ctr-l span:nth-child(2){color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+
 .fsheet{position:fixed;inset:0;z-index:70;background:var(--bg);display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));overflow:auto;animation:sheetUp .3s cubic-bezier(.2,.8,.2,1)}
 .fsheet[hidden]{display:none}
 .fs-h{display:flex;align-items:center;gap:12px;margin:4px 0 22px}
@@ -1141,7 +1141,12 @@ body.ov #ovRows .ov-v{min-width:92px!important}
 body.ov #ovRows .hb-tr .ov-v{display:none}
 body.ov #ovRows .hb-tr .ctl{width:92px;justify-content:flex-end}
 /* Insights list (like Today) and full-screen detail */
-body.insl #pairSeg,body.insl #recSeg,body.insl #overCard,body.insl #actionCard,body.insl .stack,body.insl #friendCard,body.insl #trendCard{display:none!important}
+body.insl #pairSeg,body.insl #recSeg,body.insl #overCard,body.insl #actionCard,body.insl #trendCard{display:none!important}
+body.insd[data-mod="training"]:not(.itot) .stack{display:none!important}
+body.insd #actionCard>.label{display:none!important}
+body.hin #viewSeg [data-view="year"]{display:none!important}
+.ins-seg{display:flex;justify-content:center;width:max-content;margin:0 auto 6px}
+#insSeg button{padding:7px 16px}
 body.insd #pairSeg,body.insd #recSeg,body.insd header,body.insd .tabbar{display:none!important}
 .ins-bar{display:flex;align-items:center;gap:12px;margin:4px 0 18px;padding-top:env(safe-area-inset-top)}
 .ins-bar[hidden]{display:none}
@@ -1331,7 +1336,7 @@ body:not(.hin) .pair-seg .seg:has(button:nth-child(2).on)::before{transform:tran
     </div>
   </header>
   <div class="ins-bar" id="insBar" hidden><span class="fs-ic" id="ibIc"></span><span class="fs-tt"><b id="ibT"></b><span class="fs-sc" id="ibSc"></span></span><button type="button" class="fs-x" id="ibX" aria-label="Close">×</button></div>
-  <div class="card" id="insList" hidden><div class="ov-rows" id="insRows"></div></div>
+  <div class="card" id="insList" hidden><div class="seg ins-seg" id="insSeg"><button type="button" data-insp="week">Week</button><button type="button" data-insp="month">Month</button></div><div class="ov-rows" id="insRows"></div></div>
 
   <!-- Home 01-12: vandaag invullen op één plek (Training · Nutrition · Sleep), één blok tegelijk open -->
   <div class="card" id="homeIn" hidden></div>
@@ -1784,7 +1789,7 @@ function weakest(m,a,b){const M=MODS[m],st=startOf(m);if(!st)return 'Not started
 let ovP=(()=>{try{return localStorage.getItem('training.ovp')||'week'}catch(e){return 'week'}})();
 let ov=(()=>{try{return localStorage.getItem('training.ov')==='1'}catch(e){return false}})();
 let insTot=(()=>{try{return localStorage.getItem('training.instot')==='1'}catch(e){return false}})();
-let insView=null; // Insights: null = list of four, else the part opened full screen
+let insView=null,insP=(()=>{try{return localStorage.getItem('training.insp')==='month'?'month':'week'}catch(e){return 'week'}})(); // Insights: null = list of four, else the part opened full screen
 const itot=()=>homeIn()&&!ov&&insTot&&!!insView;
 function ring(v){const p=v==null?0:Math.max(0,Math.min(100,v));
   const H='M70 32.2 C 77.2 21.4, 88 13, 101.2 13 C 118 13, 132.4 26.2, 132.4 46.6 C 132.4 79, 101.2 105.4, 70 127 C 38.8 105.4, 7.6 79, 7.6 46.6 C 7.6 26.2, 22 13, 38.8 13 C 52 13, 62.8 21.4, 70 32.2 Z'; /* start bovenin (inkeping), met de klok mee zoals de oude ring */
@@ -1988,12 +1993,12 @@ function render(){
 // Insights = same logic as Today: four rows (this week); tap one = full screen with everything for it
 const SUM_ICON='<path d="M4 19.5h16M6.5 16V11M12 16V6M17.5 16v-7"/>';
 function insItems(){return [['total','Total',SUM_ICON]].concat(userMods().map(m=>[m,MODS[m].label,MODS[m].icon]));}
-function insScore(k){const sc=scoresAt('week',todayIso);if(k==='total')return totalScore(sc);const v=sc[k];return v==null?null:planPct(k,v);}
+function insScore(k){const sc=scoresAt(insP,todayIso);if(k==='total')return totalScore(sc);const v=sc[k];return v==null?null:planPct(k,v);}
 function renderInsList(){const L=$('insList'),B=$('insBar');const on=homeIn()&&!ov;L.hidden=!(on&&!insView);B.hidden=!(on&&insView);
-  if(on&&!insView){$('insRows').innerHTML=insItems().map(([k,l,ic])=>{const v=insScore(k);return `<div class="hb"><div class="ov-row" data-insopen="${k}" role="button" tabindex="0"><span class="ov-ic"><svg viewBox="0 0 24 24">${ic}</svg></span><span class="ov-mid"><span class="ov-n">${l}</span><span class="ov-bar"><i style="width:${v||0}%"></i></span></span><b class="ov-v">${v==null?'–':v}<i>/ 100</i></b></div></div>`;}).join('')+'<div class="ins-cap">This week</div>';}
-  if(on&&insView){const it=insItems().find(x=>x[0]===insView)||insItems()[0],v=insScore(it[0]);$('ibIc').innerHTML=`<svg viewBox="0 0 24 24">${it[2]}</svg>`;$('ibT').textContent=it[1];$('ibSc').innerHTML=`<b>${v==null?'–':v}</b><i>/ 100 this week</i>`;}}
-function openIns(k){insView=k;if(k==='total')insTot=true;else{insTot=false;mod=k;try{localStorage.setItem('training.mod',k)}catch(e){}}render();scrollTo(0,0);}
-function closeIns(){insView=null;insTot=false;render();scrollTo(0,0);}
+  if(on&&!insView){$('insRows').innerHTML=insItems().map(([k,l,ic])=>{const v=insScore(k);return `<div class="hb"><div class="ov-row" data-insopen="${k}" role="button" tabindex="0"><span class="ov-ic"><svg viewBox="0 0 24 24">${ic}</svg></span><span class="ov-mid"><span class="ov-n">${l}</span><span class="ov-bar"><i style="width:${v||0}%"></i></span></span><b class="ov-v">${v==null?'–':v}<i>/ 100</i></b></div></div>`;}).join('')+`<div class="ins-cap">This ${insP}</div>`;document.querySelectorAll('#insSeg button').forEach(b=>b.classList.toggle('on',b.dataset.insp===insP));}
+  if(on&&insView){const it=insItems().find(x=>x[0]===insView)||insItems()[0],v=insScore(it[0]);$('ibIc').innerHTML=`<svg viewBox="0 0 24 24">${it[2]}</svg>`;$('ibT').textContent=it[1];$('ibSc').innerHTML=`<b>${v==null?'–':v}</b><i>/ 100 this ${insP}</i>`;}}
+function openIns(k){insView=k;if(k==='total'){insTot=true;ovP=insP;}else{insTot=false;mod=k;try{localStorage.setItem('training.mod',k)}catch(e){}}if(actView!==insP)setView(insP);render();scrollTo(0,0);}
+function closeIns(){insView=null;insTot=false;if(userMods().includes('training'))mod='training';render();scrollTo(0,0);}
 // Insights: the selected part's score over time (12 weeks; 12 months in Month/Year view); tap = big with values
 function renderTrend(){$('trendCard').hidden=true;const el=$('calTrend');if(!el)return;
   const on=homeIn()&&!ov&&!insTot&&actView!=='year';el.hidden=!on;if(!on)return;
@@ -2071,7 +2076,7 @@ let frBy=(()=>{try{return localStorage.getItem('training.frby')||'training'}catc
 const FR_ICON='<circle cx="9" cy="8.2" r="3.3"/><path d="M3.2 19.5c.6-3.3 2.9-5.2 5.8-5.2s5.2 1.9 5.8 5.2"/><circle cx="17.2" cy="9.2" r="2.6"/><path d="M16.2 14.4c2.5-.3 4.3 1.3 4.9 4.4"/>';
 // Friends sit under the Score card (Score must be on). Own period switch; folded by default.
 let frP=(()=>{try{return localStorage.getItem('training.frp')||'week'}catch(e){return 'week'}})();
-function renderFriends(){const F=(S.friends||[]).length>0,show=F&&(homeIn()?itot():ov);if(homeIn()&&$('friendCard').previousElementSibling!==$('overCard'))$('overCard').after($('friendCard'));$('friendCard').hidden=!show;if(!show)return;
+function renderFriends(){const F=(S.friends||[]).length>0,show=F&&(homeIn()?(!ov&&(itot()||!insView)):ov);if(homeIn()&&$('friendCard').previousElementSibling!==$('stack'))$('stack').after($('friendCard'));$('friendCard').hidden=!show;if(!show)return;
   const open=!!UI.friends;$('frBody').hidden=!open;$('frByRow').hidden=!open||frP==='week';$('frCtl').hidden=!open;$('frShare').hidden=!open;
   document.querySelectorAll('#frSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p===frP));
   document.querySelectorAll('#frBy button').forEach(b=>b.classList.toggle('on',b.dataset.by===frBy));
@@ -2154,7 +2159,7 @@ const INSIGHT_ICON='<path d="M3.5 17.5l5.2-5.6 4 3.4 7.8-8.6"/><path d="M15.4 6.
 const BOLT_ICON='<path d="M13.2 2.8 5.6 13.2h6l-1.2 8 7.6-10.4h-6z"/>';
 const HOME_ICON='<path d="M4 11.2 12 4.5l8 6.7V19a1 1 0 0 1-1 1h-4.6v-5.4H9.6V20H5a1 1 0 0 1-1-1z"/>';
 const OV_ICON='<path d="M12 20.2s-7.6-4.6-7.6-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.6 2.7c0 5.6-7.6 10.2-7.6 10.2z"/>';
-function setMod(m){if(m!=='overview'&&insView&&!ov){closeIns();return;}if(m==='overview'){if(ov||!hasScore())return;ov=true;insView=null;insTot=false;}else{if(!ov&&m===mod)return;ov=false;mod=m;try{localStorage.setItem('training.mod',m)}catch(e){}}
+function setMod(m){if(m!=='overview'&&insView&&!ov){closeIns();return;}if(m!=='overview'&&ov&&homeIn()&&userMods().includes('training'))m='training';if(m==='overview'){if(ov||!hasScore())return;ov=true;insView=null;insTot=false;}else{if(!ov&&m===mod)return;ov=false;mod=m;try{localStorage.setItem('training.mod',m)}catch(e){}}
   try{localStorage.setItem('training.ov',ov?'1':'0')}catch(e){}
   render();window.scrollTo({top:0,behavior:'smooth'});}
 
@@ -2414,6 +2419,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-totchart]')){UI.totChart=!UI.totChart;saveUI();document.body.classList.toggle('totchart',!!UI.totChart);return;}
   if(e.target.closest('[data-trtoggle]')){toggleItem(todayIso,'Training');if(sheetMod==='training'&&has(todayIso,'Training'))setTimeout(()=>{if(sheetMod==='training')closeSheet();},1100);return;}
   const bmo=e.target.closest('#fsB [data-bm]');if(bmo){const k=bmo.dataset.bm;closeSheet();if(k==='quotes')openQuotes(true);else playIntro(true);return;}
+  const ip=e.target.closest('[data-insp]');if(ip){insP=ip.dataset.insp;try{localStorage.setItem('training.insp',insP)}catch(x){}renderInsList();return;}
   const io=e.target.closest('[data-insopen]');if(io){openIns(io.dataset.insopen);return;}
   if(e.target.closest('#ibX')){closeIns();return;}
   if(e.target.closest('#fsX')){closeSheet();return;}
