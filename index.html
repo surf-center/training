@@ -70,9 +70,9 @@ h1{font-size:22px;font-weight:800;margin:0;letter-spacing:-.3px}
 .stack-less{display:none;margin:10px auto 0;border:none;background:none;font-family:var(--font);font-size:12px;font-weight:800;color:var(--muted);cursor:pointer}
 .stack[aria-expanded="true"] .stack-less{display:block}
 .stk-close{display:none}
-body.hin .stack[aria-expanded="true"] .stk-close{display:block;position:absolute;top:0;left:50%;transform:translateX(-50%);width:90px;height:26px;border:none;background:none;font-size:0;color:transparent;cursor:pointer;z-index:3}
+body.hin .stack[aria-expanded="true"] .stk-close{display:none;position:absolute;top:0;left:50%;transform:translateX(-50%);width:90px;height:26px;border:none;background:none;font-size:0;color:transparent;cursor:pointer;z-index:3}
 body.hin .stack[aria-expanded="true"] .stk-close::before{content:"";position:absolute;left:50%;top:10px;width:40px;height:5px;border-radius:5px;background:var(--cell);transform:translateX(-50%)}
-body.hin .stack[aria-expanded="true"] #planCard{padding-top:30px}
+
 body.hin #planCard{position:relative}
 body.hin .stack[aria-expanded="true"] .stack-less{background:var(--surface2);border-radius:999px;padding:10px 18px;font-size:13px}
 .wform{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:8px;margin-top:16px}
@@ -1099,9 +1099,9 @@ body.hin #actionCard>.label .cal-share{margin-left:auto}
 .boost-menu button:hover{background:var(--surface2)}.boost-menu button[hidden]{display:none}
 /* folded stack: compact card with the key numbers; opens on tap */
 .stk-sum{display:none}
-.trend-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.trend-h b{font-size:12px;font-weight:700;color:var(--muted)}
+.trend-h{display:flex;justify-content:center;align-items:baseline;margin-bottom:12px}.trend-h b{font-size:12px;font-weight:700;color:var(--muted)}
 .trend-card .sline-w{max-width:none;margin:0}
-.tbars{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;height:120px;align-items:end;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tbars{display:grid;grid-template-columns:repeat(var(--n,12),1fr);gap:5px;height:120px;align-items:end;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tbars.big{height:170px}
 .tb{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
 .tb i{display:block;width:100%;max-width:18px;border-radius:6px;background:var(--text);transition:height .5s cubic-bezier(.2,.8,.2,1)}
@@ -1110,16 +1110,29 @@ body.hin #actionCard>.label .cal-share{margin-left:auto}
 .tbars.big .tb b,.tb.now b{opacity:1}.tb.now b{color:var(--text)}
 .tb span{position:absolute;bottom:-18px;font-size:9.5px;font-weight:700;color:var(--muted2);white-space:nowrap}
 .tbars{margin-bottom:20px}
+#ovRing .tbars{height:84px;gap:3px}#ovRing .tb b{font-size:9px}#ovRing .sl-cap{text-align:center}
+.ov-top.big #ovRing .tbars{height:150px}
 .trend-card .sl-cap{text-align:center;margin-top:2px}
 .stk-sum{display:none}
 body.hin .stack[aria-expanded="false"] #planCard>*:not(.stk-sum){display:none!important}
-body.hin .stack[aria-expanded="false"] .stk-sum{display:flex;justify-content:space-around;gap:10px;text-align:center}
+.stk-sum{display:none}
+body.hin .stk-sum{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;justify-content:space-around;gap:10px;text-align:center;position:relative;padding-bottom:2px;-webkit-tap-highlight-color:transparent}
+body.hin .stack[aria-expanded="true"] .stk-sum{padding-bottom:14px;margin-bottom:4px;border-bottom:1px solid var(--border)}
+.stk-chev{position:absolute;right:-6px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:2.4px solid var(--muted);border-bottom:2.4px solid var(--muted);transform:rotate(45deg);transition:transform .25s}
+body.hin .stack[aria-expanded="true"] .stk-chev{transform:rotate(-135deg);margin-top:-2px}
+body.hin .stack[aria-expanded="true"] .scard:not(#planCard){animation:hbIn .3s ease both}
+body.hin .stack[aria-expanded="true"] .scard:nth-child(3){animation-delay:.05s}body.hin .stack[aria-expanded="true"] .scard:nth-child(4){animation-delay:.1s}
+body.hin #planCard .prow-h>span:first-child,body.hin #consCard .ttl,body.hin #progCard>.label .ttl{font-size:10px!important;font-weight:700!important;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)!important}
+body.hin #progCard>.label .ttl .calicon{display:none}
+body.hin #planCard .prow:not(.prow ~ .prow){border-top:none}
+body.hin #consCard .countdown,body.hin #planCard .countdown{font-size:26px!important;font-weight:900}
 .stk-sum span{display:flex;flex-direction:column;gap:3px;min-width:0}
 .stk-sum i{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .stk-sum b{font-size:18px;font-weight:900;letter-spacing:-.3px;color:var(--text);white-space:nowrap}
 /* calendar head: periods centred, share on the right */
 body.hin #actionCard .calhead{justify-content:flex-start;margin-top:2px}
 body.hin #actionCard .calhead .cal-share{margin-left:auto!important}
+body.hin #actionCard .calhead .period{flex:none!important;width:auto!important}body.hin #actionCard .calhead .period select{width:auto!important;min-width:0}
 
 /* Today: training days evenly spread, cross stays inside the row */
 #ovRows .hb-wkd{padding:0 8px;margin:12px 0 6px!important}
@@ -1159,10 +1172,12 @@ body.plan-open .plan-tog .hb-c{transform:rotate(180deg)}
 #ovRows .hb-c{margin-left:2px}
 #ovRows .hb-b{overflow:hidden}
 /* Today training: one circle; the cross is a bit bigger than the circle (black here) */
-.tr-c{position:relative;display:inline-block;width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 2.5px var(--border);background:var(--surface2);vertical-align:middle}
+.tr-c{border:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;display:inline-block;width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 2.5px var(--border);background:var(--surface2);vertical-align:middle}
 .tr-c .xm{left:-6px;top:-6px;width:50px;height:50px}.tr-c .xm path{stroke:var(--text)!important}
 .tr-c.on{background:var(--surface)}
 .hb-none{visibility:hidden}
+.hb-tr .ov-row{cursor:default}
+.hb-tr .ov-v{display:flex;justify-content:flex-end;align-items:center}
 #ovRows .hb-b{padding:2px 0 16px}
 .hb-wkd{margin-top:2px}
 #homeIn{padding:6px 22px}
@@ -1293,11 +1308,11 @@ body:not(.hin) .pair-seg .seg:has(button:nth-child(2).on)::before{transform:tran
   </div>
 
   <button type="button" class="plan-tog" id="planTog" data-tog="plan"><span>Goal &amp; plan</span><i class="hb-c" aria-hidden="true"></i></button>
-  <div class="card trend-card" id="trendCard" hidden><div class="trend-h"><span class="ttl">Trend</span><b id="trendNow"></b></div><div id="trendLine"></div></div>
+  <div class="card trend-card" id="trendCard" hidden><div class="trend-h"><span class="ttl">Trend</span><b id="trendNow" hidden></b></div><div id="trendLine"></div></div>
   <!-- Goal / Deadline / Plan as a stack (tap to expand) -->
   <div class="stack" id="stack" aria-expanded="false">
     <div class="card scard" id="planCard">
-      <div class="stk-sum" id="stkSum" aria-hidden="true"></div>
+      <button type="button" class="stk-sum" id="stkSum" aria-label="Plan details"></button>
       <button type="button" class="stk-close" id="stkClose" aria-label="Fold"></button>
       <span class="more-n" id="stackN" hidden>+2</span>
       <div class="prow"><div class="prow-h"><span>Goal</span><button class="edit" data-edit="goal">Edit</button></div><div class="countdown" id="goalView">–</div><div class="sub" id="goalSub"></div></div>
@@ -1692,7 +1707,7 @@ function ring(v){const p=v==null?0:Math.max(0,Math.min(100,v));
   </svg>`;}
 // Today 01-12: score as a line over recent periods (motivating: you see it climb), last point = now
 let lineKey='',lineVal=null;
-function scoreLine(P,K,m=null,bigKey='lineBig'){
+function scoreLine(P,K,m=null,bigKey='lineBig',asData=false){
   // Day/Week look at now (short term, "1% better"), Month/Year at the long run; m = one part only (Insights)
   const SC=sc=>m?(sc[m]==null?null:planPct(m,sc[m])):totalScore(sc);
   const dayTot=k=>k>todayIso?null:SC(scoresAt('day',k));let keys=[],vals=[],cap='';
@@ -1703,6 +1718,7 @@ function scoreLine(P,K,m=null,bigKey='lineBig'){
     vals=keys.map(k=>{const w=[...Array(7)].map((_,j)=>raw[addD(k,-j)]).filter(v=>v!=null);return k>todayIso||!w.length?null:Math.round(w.reduce((a,b)=>a+b,0)/w.length);});cap='7-day average';}
   else if(P==='month'){let k=iso(mondayOf(new Date()));if(K<k)k=iso(mondayOf(parse(K)));keys=[k];for(let i=1;i<12;i++)keys.unshift(prevKey('week',keys[0]));vals=keys.map(k=>SC(scoresAt('week',k)));cap='Last 12 weeks';}
   else{keys=[K];for(let i=1;i<12;i++)keys.unshift(prevKey('month',keys[0]));vals=keys.map(k=>k>todayIso?null:SC(scoresAt('month',k)));cap='Last 12 months';}
+  if(asData)return {keys,vals,cap};
   const big=!!UI[bigKey],N=keys.length,W=big?320:220,H=big?160:110,top=big?16:12,bot=big?26:8;
   // scale to your own range (min. 24 points span) so small day-to-day gains are visible
   const vv=vals.filter(v=>v!=null);let lo=vv.length?Math.min(...vv):0,hi=vv.length?Math.max(...vv):100;
@@ -1759,7 +1775,7 @@ function renderOverview(){$('homeIn').hidden=true;if(!ov&&!itot())return;
   const sc=scoresAt(P,K),tot=totalScore(sc),prev=totalScore(scoresAt(P,prevKey(P,K)));
   const lbl={day:'yesterday',week:'last week',month:'last month',year:'last year'}[P];
   document.querySelectorAll('#ovSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p===ovP));
-  const pop=$('ovNum').dataset.v!==undefined&&$('ovNum').dataset.v!==String(tot)&&$('ovNum').dataset.k===P+K;$('ovRing').innerHTML=scoreLine(P,K);document.querySelector('.ov-top').classList.toggle('big',!!UI.lineBig);$('ovNum').innerHTML=`<b class="${pop?'pop':''}">${tot==null?'–':tot}</b><span>${homeIn()&&ov&&!ovDay?'today':'score'}</span>`;$('ovNum').dataset.v=String(tot);$('ovNum').dataset.k=P+K;renderOvWeek();
+  const pop=$('ovNum').dataset.v!==undefined&&$('ovNum').dataset.v!==String(tot)&&$('ovNum').dataset.k===P+K;{const d=scoreLine(P,K,null,'lineBig',true),lb=x=>x===todayIso?'Today':P==='month'?'W'+isoWeek(parse(x)):P==='year'?parse(x).toLocaleDateString(LOC,{month:'short'}):fmtDs(x);$('ovRing').innerHTML=barsHTML(d.keys,d.vals,d.cap,lb,'lineBig');}document.querySelector('.ov-top').classList.toggle('big',!!UI.lineBig);$('ovNum').innerHTML=`<b class="${pop?'pop':''}">${tot==null?'–':tot}</b><span>${homeIn()&&ov&&!ovDay?'today':'score'}</span>`;$('ovNum').dataset.v=String(tot);$('ovNum').dataset.k=P+K;renderOvWeek();
   const dlt=tot!=null&&prev!=null?tot-prev:null;
   $('ovDelta').innerHTML=ovDay?`<span class="ov-dsel">${parse(ovDay).toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'short'})}<button type="button" class="ov-dx" data-ovclear aria-label="Back">×</button></span>`:dlt==null?'<span class="muted">Your first score</span>':`<b class="${dlt>=0?'up':'dn'}">${dlt>=0?'+':''}${dlt}</b> vs ${lbl}`;
   // Today: two quick comparisons, day vs yesterday and week vs last week
@@ -1803,9 +1819,9 @@ function hBody(m){const keep=mod;mod=m;let sum='',body='';
   return {sum,body};}
 function hRow(m,v,P,K,open){
   if(m==='training'&&ov&&homeIn()){const on=has(todayIso,'Training');
-    return `<div class="hb hb-tr" data-hbody="training"><button type="button" class="ov-row" data-trtoggle aria-pressed="${on}" aria-label="Trained today"><span class="ov-ic"><svg viewBox="0 0 24 24">${MODS[m].icon}</svg></span>
+    return `<div class="hb hb-tr" data-hbody="training"><div class="ov-row"><span class="ov-ic"><svg viewBox="0 0 24 24">${MODS[m].icon}</svg></span>
       <span class="ov-mid"><span class="ov-n">${MODS[m].label}</span><span class="ov-bar"><i style="width:${on?100:0}%"></i></span></span>
-      <b class="ov-v"><span class="tr-c${on?' on':''}">${on?crossSVG(todayIso,false):''}</span></b><i class="hb-c hb-none" aria-hidden="true"></i></button></div>`;}
+      <b class="ov-v"><button type="button" class="tr-c${on?' on':''}" data-trtoggle aria-pressed="${on}" aria-label="Trained today">${on?crossSVG(todayIso,false):''}</button></b><i class="hb-c hb-none" aria-hidden="true"></i></div></div>`;}
   const {sum,body}=hBody(m);
   const val=m==='training'&&P==='day'?(has(K,'Training')?`<span class="ov-x">${crossSVG(K,!ovDay)}</span>`:'<span class="ov-box" aria-label="Not yet"></span>'):(v==null?'–':v)+(v!=null?'<i>/ 100</i>':'');
   return `<div class="hb${open?' open':''}" data-hbody="${m}"><button type="button" class="ov-row" data-hblk="${m}" aria-expanded="${open}"><span class="ov-ic"><svg viewBox="0 0 24 24">${MODS[m].icon}</svg></span>
@@ -1872,15 +1888,17 @@ function renderTrend(){const c=$('trendCard');const on=homeIn()&&!ov&&!insTot;c.
   if(c.previousElementSibling!==$('actionCard'))$('actionCard').after(c);
   const P=actView==='week'?'month':'year',k=P==='month'?todayIso:iso(new Date(new Date().getFullYear(),new Date().getMonth(),1));
   $('trendLine').innerHTML=trendBars(P,k,mod);$('trendNow').textContent=MODS[mod].label;}
+function barsHTML(keys,vals,cap,lbl,bigKey){const big=!!UI[bigKey],cur=keys.length-1,n=keys.length;
+  return `<div class="tbars${big?' big':''}" style="--n:${n}" data-linebig="${bigKey}" role="button" tabindex="0" aria-label="${cap}: ${vals.map(v=>v??'–').join(', ')}">${vals.map((v,i)=>`<div class="tb${i===cur?' now':''}"><b>${v==null?'':v}</b><i style="height:${v==null?0:Math.max(3,v)}%"></i><span>${i===0||i===cur||(big&&i%3===0&&i<cur-1)?lbl(keys[i]):''}</span></div>`).join('')}</div><div class="sl-cap">${cap}${big?'':' ▸'}</div>`;}
 function trendBars(P,k,m){const keys=[k];for(let i=1;i<12;i++)keys.unshift(prevKey(P==='month'?'week':'month',keys[0]));
   const vals=keys.map(x=>{const v=scoresAt(P==='month'?'week':'month',x)[m];return v==null?null:planPct(m,v);}),big=!!UI.trendBig,cur=keys.length-1;
   const lbl=x=>P==='month'?'W'+isoWeek(parse(x)):parse(x).toLocaleDateString(LOC,{month:'short'});
-  return `<div class="tbars${big?' big':''}" data-linebig="trendBig" role="button" tabindex="0" aria-label="${P==='month'?'Last 12 weeks':'Last 12 months'}: ${vals.map(v=>v??'–').join(', ')}">${vals.map((v,i)=>`<div class="tb${i===cur?' now':''}"><b>${v==null?'':v}</b><i style="height:${v==null?0:Math.max(3,v)}%"></i><span>${i===0||i===cur||big&&i%3===0?lbl(keys[i]):''}</span></div>`).join('')}</div><div class="sl-cap">${P==='month'?'Last 12 weeks':'Last 12 months'}${big?'':' ▸'}</div>`;}
+  return barsHTML(keys,vals,P==='month'?'Last 12 weeks':'Last 12 months',lbl,'trendBig');}
 // folded stack (Insights): just the key numbers of the cards inside
 function renderStkSum(){const el=$('stkSum');if(!el)return;const t=id=>($(id)?.textContent||'–').trim()||'–',W=weights(),cells=[];
   if(mod==='training'){cells.push(['Plan',t('planView').replace(' / week','/wk')],['Streak',t('consView')],['Weight',W.length?fmtKg(W[W.length-1].kg)+' kg':'–']);}
   else cells.push(['Target',t('planView')],[t('dlTtl'),t('dlCount')]);
-  el.innerHTML=cells.map(([l,v])=>`<span><i>${esc(l)}</i><b>${esc(v)}</b></span>`).join('');}
+  el.innerHTML=cells.map(([l,v])=>`<span><i>${esc(l)}</i><b>${esc(v)}</b></span>`).join('')+'<em class="stk-chev" aria-hidden="true"></em>';}
 // module switch: glassy tab bar (only when a person has more than one module)
 const pairOn=()=>{const U=userMods();return U.includes('food')&&U.includes('sleep');};
 function renderPair(){const pc=$('pairCard'),ps=$('pairSeg'),on=pairOn()&&!ov&&(mod==='food'||mod==='sleep');pc.hidden=!on;
@@ -2358,6 +2376,7 @@ function histLbl(open){return open||homeIn()?'Calendar':'Open Stack';}
 function setStack(open){$('stack').setAttribute('aria-expanded',open?'true':'false');$('histMore').textContent=histLbl($('stack').getAttribute('aria-expanded')==='true');UI.hist=open;saveUI();$('actionCard').classList.toggle('open',open||homeIn());}
 $('stack').addEventListener('click',e=>{const st=$('stack'),isOpen=st.getAttribute('aria-expanded')==='true';
   if(e.target.closest('#stackLess,#stkClose')){setStack(false);return;}
+  if(e.target.closest('#stkSum')){setStack(!isOpen);return;}
   // taps on controls, or inside an open History/Progress card, never fold the stack
   if(e.target.closest('[data-edit],button,input,select,label,a,#chartWrap,.wtable')||(isOpen&&e.target.closest('#progCard,#actionCard')))return;
   setStack(!isOpen);});
