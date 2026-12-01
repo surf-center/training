@@ -371,10 +371,9 @@ dialog button.ghost{height:46px;padding:0 18px;border:none;border-radius:14px;ba
 /* settings: fewer words, one label style, no dividers */
 #dlgForm .set-hint{display:none}
 #dlgForm .set-sec{border-top:none!important;padding:12px 0!important}
-#dlgForm .set-h{font-size:10px!important;font-weight:700!important;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)!important;margin-bottom:8px!important}
+#dlgForm .set-h{font-size:15px!important;font-weight:900!important;letter-spacing:-.2px;color:var(--text)!important;margin-bottom:10px!important}
 #dlgForm .set-wv{font-size:12px!important;letter-spacing:0;text-transform:none}
-#dlgForm .set-ck span{height:44px;border-radius:14px;justify-content:center;font-size:14px}
-#dlgForm .set-ck span svg{display:none}
+#dlgForm .set-ck span{height:46px;border-radius:14px;justify-content:center;font-size:14px;font-weight:800}
 #dlgForm .set-seg{display:grid;grid-template-columns:repeat(3,1fr);border-radius:14px}
 #dlgForm .set-seg button{height:38px;border-radius:11px;font-size:13px}
 .set-mods{grid-template-columns:repeat(3,1fr)!important}
@@ -1075,6 +1074,18 @@ body.hin #actionCard .calhead .cal-share{position:absolute;right:0;top:50%;trans
 #ovRows .hb-wkd .xm path{stroke-width:13}
 body.hin .ov-top .ov-side{flex:1!important;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 body.hin .ov-side .ov-delta{margin-top:0!important}
+/* a bit bolder (01-12): big score, delta as a pill, bars line up */
+body.hin .ov-num b{font-size:58px!important;letter-spacing:-2.5px!important}
+body.hin .ov-side{align-items:center!important}
+body.hin .ov-delta{display:flex!important;flex-direction:column;align-items:flex-end;gap:6px}
+body.hin .ov-delta .dp{background:var(--surface2);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+body.hin .ov-delta .dp b{font-size:14px!important;font-weight:900!important;color:var(--text)}
+body.hin .ov-delta .dp.up{background:rgba(34,197,94,.13)}body.hin .ov-delta .dp.up b{color:#16a34a!important}
+:root[data-theme="dark"] body.hin .ov-delta .dp.up b{color:#4ade80!important}
+#ovRows .ov-v{min-width:92px;text-align:right}
+#ovRows .ov-n{font-size:16px!important;font-weight:900!important;letter-spacing:-.2px}
+#ovRows .ov-bar{height:6px!important}
+@media (max-width:380px){body.hin .ov-num b{font-size:50px!important}#ovRows .ov-v{min-width:84px;font-size:24px!important}#ovRows .ov-ic{display:none!important}}
 .set-play{all:unset;cursor:pointer;font-size:12px;font-weight:800;color:var(--accent);text-transform:none;letter-spacing:0}
 .set-intro{width:100%}
 /* Today/Insights: icons only */
@@ -1227,7 +1238,7 @@ body:not(.hin) .pair-seg .seg:has(button:nth-child(2).on)::before{transform:tran
       <span class="more-n" id="stackN" hidden>+2</span>
       <div class="prow"><div class="prow-h"><span>Goal</span><button class="edit" data-edit="goal">Edit</button></div><div class="countdown" id="goalView">–</div><div class="sub" id="goalSub"></div></div>
       <div class="prow"><div class="prow-h"><span id="dlTtl">Deadline</span><button class="edit" data-edit="deadline" id="dlEdit">Edit</button></div><div class="countdown" id="dlCount">–</div><div class="sub" id="dlDate"></div></div>
-      <div class="prow"><div class="prow-h"><span>Plan</span><button class="edit" data-edit="plan">Edit</button></div><div class="countdown" id="planView">–</div><div class="sub" id="planSub"></div></div>
+      <div class="prow"><div class="prow-h"><span id="planLbl">Plan</span><button class="edit" data-edit="plan">Edit</button></div><div class="countdown" id="planView">–</div><div class="sub" id="planSub"></div></div>
     </div>
     <div class="card scard" id="consCard">
       <div class="label"><span class="ttl">Consistency</span></div>
@@ -1684,6 +1695,9 @@ function renderOverview(){$('homeIn').hidden=true;if(!ov)return;
   const pop=$('ovNum').dataset.v!==undefined&&$('ovNum').dataset.v!==String(tot)&&$('ovNum').dataset.k===P+K;$('ovRing').innerHTML=scoreLine(P,K);document.querySelector('.ov-top').classList.toggle('big',!!UI.lineBig);$('ovNum').innerHTML=`<b class="${pop?'pop':''}">${tot==null?'–':tot}</b><span>score</span>`;$('ovNum').dataset.v=String(tot);$('ovNum').dataset.k=P+K;renderOvWeek();
   const dlt=tot!=null&&prev!=null?tot-prev:null;
   $('ovDelta').innerHTML=ovDay?`<span class="ov-dsel">${parse(ovDay).toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'short'})}<button type="button" class="ov-dx" data-ovclear aria-label="Back">×</button></span>`:dlt==null?'<span class="muted">Your first score</span>':`<b class="${dlt>=0?'up':'dn'}">${dlt>=0?'+':''}${dlt}</b> vs ${lbl}`;
+  // Today: two quick comparisons, day vs yesterday and week vs last week
+  if(homeIn()&&!ovDay){const td=totalScore(scoresAt('day',todayIso)),yd=totalScore(scoresAt('day',addD(todayIso,-1))),pill=(a,b,l)=>{if(a==null||b==null)return '';const d=a-b;return `<span class="dp ${d>=0?'up':'dn'}"><b>${d>=0?'+':''}${d}</b> ${l}</span>`;};
+    $('ovDelta').innerHTML=(pill(td,yd,'vs yesterday')+pill(tot,prev,'vs last week'))||'<span class="dp">Your first score</span>';}
   $('ovNote').textContent=tot==null?'Tick your first actions to get a score.':tot>=90?'Excellent. Keep the chain going.':tot>=70?'Solid. 1% better every day.':tot>=40?'Building. One more action today.':'Start small: one action today.';
   const psc=scoresAt(P,prevKey(P,K));
   const dTxt=(v,pv)=>v==null||pv==null?'':`<span class="dl ${v-pv>=0?'up':'dn'}">${v-pv>=0?'+':''}${v-pv}</span>`;
@@ -1776,14 +1790,14 @@ function render(){
     $('dlDate').textContent=fmtD(st.deadline)+(days>=0?' · '+Math.ceil(days/7)+' weeks':'');
   }else{$('dlCount').textContent='–';$('dlDate').innerHTML='<span class="empty">When?</span>';}
   const pw=perWeek();
-  $('planView').textContent=pw?pw+'× / week':'–';
+  $('planView').textContent=pw?pw+'× / week':'–';if($('planLbl'))$('planLbl').textContent='Plan';
   $('planSub').innerHTML=pw?'Training days per week':'<span class="empty">How many days per week?</span>';
   fillPeriod();renderProcess();renderWeek();renderWeight();renderActions();renderMonth();renderSum();renderMods();renderStkSum();
 }
 // folded stack (Insights): just the key numbers of the cards inside
 function renderStkSum(){const el=$('stkSum');if(!el)return;const t=id=>($(id)?.textContent||'–').trim()||'–',W=weights(),cells=[];
   if(mod==='training'){cells.push(['Plan',t('planView').replace(' / week','/wk')],['Streak',t('consView')],['Weight',W.length?fmtKg(W[W.length-1].kg)+' kg':'–']);}
-  else cells.push(['Plan',t('planView').replace(' / week','/wk')],[t('dlTtl'),t('dlCount')]);
+  else cells.push(['Target',t('planView')],[t('dlTtl'),t('dlCount')]);
   el.innerHTML=cells.map(([l,v])=>`<span><i>${esc(l)}</i><b>${esc(v)}</b></span>`).join('');}
 // module switch: glassy tab bar (only when a person has more than one module)
 const pairOn=()=>{const U=userMods();return U.includes('food')&&U.includes('sleep');};
@@ -1823,7 +1837,7 @@ function renderMods(){const U=userMods();if(!U.includes(mod))mod=U[0];
     const w=daysOnTarget(mod);
     $('dlCount').textContent=w.total?w.streak+(w.streak===1?' day':' days'):'–';
     $('dlDate').innerHTML=w.total?`In a row · best ${w.best} · ${w.on} of ${w.total} days on target`:'<span class="empty">Counts from your first day</span>';
-    $('planView').textContent=targetOf(mod)+' / week';$('planSub').textContent=mod==='food'?'Week score · everything ticked = 100':'Week score · average of your nights';}
+    $('planView').textContent=targetOf(mod)+' / week';if($('planLbl'))$('planLbl').textContent='Target';$('planSub').textContent=mod==='food'?'Week score · everything ticked = 100':'Week score · average of your nights';}
   { // Food/Sleep: Plan comes before Days on target; Training keeps Goal, Deadline, Plan
     const dc=$('dlCount').closest('.prow'),pc=$('planView').closest('.prow');
     if(mod!=='training'&&pc.nextElementSibling!==dc)dc.before(pc);
