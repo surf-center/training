@@ -2194,14 +2194,17 @@ function setHomeDay(d,dir){if(d>todayIso||d<addD(todayIso,-6)||d===homeDay)retur
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(sheetMod)closeSheet();else if(insView)closeIns();}});
 // ---------- Coach (06-12): one insight on Today = where your progress is held back + one action for today ----------
 // No calories: it reads what you already log (meal/extra ticks, sleep faces, training days) and the weight trend vs your goal.
-const FUEL={Breakfast:3,Lunch:3,Dinner:3,Snack:2,Evening:2,Protein:2}; // how much each tick feeds weight gain
+const FUEL={Water:1,Breakfast:3,Lunch:3,Dinner:3,Snack:2,Evening:2,Protein:2}; // how much each tick feeds weight gain
+// water supports growth (training, recovery, creatine) but is no fuel itself: low weight, a bit more when you take creatine
+const cDone=(d,it)=>it==='Water'?waterN(d)>=wGoal():has(d,it);
+const fuelW=it=>it==='Water'&&xOn().includes('Creatine')?1.5:FUEL[it];
 // Coach learns from your own weeks: for every finished week, did you keep a habit (5+ of 7 days) and how fast did you grow?
 // growth of week w = average morning weight of the week after it minus that of the week itself (habits show with a lag).
 // effect = growth in "on" weeks − growth in "off" weeks; trusted from 6 usable weeks with ≥2 on and ≥2 off weeks.
 const C_NEED=6,C_MIN=.1;
 function coachLearn(){const W=weights().filter(w=>w.kg>0),mods=userMods(),out={weeks:0,eff:{},ready:false};if(W.length<4)return out;
   const avg=(a,b)=>{const v=W.filter(w=>w.date>=a&&w.date<=b).map(w=>w.kg);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null;};
-  const fac=[];if(mods.includes('food'))Object.keys(FUEL).filter(it=>!EXTRAS.includes(it)||xOn().includes(it)).forEach(it=>fac.push({k:it,lbl:itemLbl(it),on:mon=>{let n=0;for(let i=0;i<7;i++)if(has(addD(mon,i),it))n++;return n>=5;}}));
+  const fac=[];if(mods.includes('food'))Object.keys(FUEL).filter(it=>!EXTRAS.includes(it)||xOn().includes(it)).forEach(it=>fac.push({k:it,lbl:itemLbl(it),on:mon=>{let n=0;for(let i=0;i<7;i++)if(cDone(addD(mon,i),it))n++;return n>=5;}}));
   if(mods.includes('sleep'))fac.push({k:'sleep',lbl:'Good sleep',on:mon=>{let n=0;for(let i=0;i<7;i++)if(rateOf(addD(mon,i))>=4)n++;return n>=4;}});
   const first=iso(mondayOf(parse(W[0].date))),last=addD(iso(mondayOf(new Date())),-14),rows=[];
   for(let mon=first;mon<=last;mon=addD(mon,7)){const a=avg(mon,addD(mon,6)),b=avg(addD(mon,7),addD(mon,13));if(a==null||b==null)continue;rows.push({mon,g:b-a});}
@@ -2221,7 +2224,7 @@ function coachData(){const mods=userMods(),win=(m,n,off=0)=>{const st=startOf(m)
     out.w={pace,need,gain,behind,done,tw,now};}
   // last 14 days (calmer than one week); 'prev' = the 14 days before, to spot a habit you just built
   if(mods.includes('food')){const ds=win('food',14),pv=win('food',14,14);if(ds.length>=4){const items=Object.keys(FUEL).filter(it=>!EXTRAS.includes(it)||xOn().includes(it));
-    const gaps=items.map(it=>{const n=ds.filter(d=>has(d,it)).length,miss=ds.length-n;return {it,k:it,lbl:itemLbl(it),n,miss,rate:miss/ds.length,w:FUEL[it]*miss*7/ds.length,prev:pv.length>=7?pv.filter(d=>has(d,it)).length/pv.length:null,now:n/ds.length};}).sort((a,b)=>b.w-a.w||b.miss-a.miss);
+    const gaps=items.map(it=>{const n=ds.filter(d=>cDone(d,it)).length,miss=ds.length-n;return {it,k:it,lbl:itemLbl(it),n,miss,rate:miss/ds.length,w:fuelW(it)*miss*7/ds.length,prev:pv.length>=7?pv.filter(d=>cDone(d,it)).length/pv.length:null,now:n/ds.length};}).sort((a,b)=>b.w-a.w||b.miss-a.miss);
     out.f={ds,days:ds.length,gaps,top:gaps.filter(g=>g.rate>=.28),solid:gaps.every(g=>g.rate<=.15)};}}
   if(mods.includes('sleep')){const ds=win('sleep',14),r=ds.map(rateOf).filter(Boolean),pv=win('sleep',14,14).map(rateOf).filter(Boolean);if(r.length>=4){const av=r.reduce((x,y)=>x+y,0)/r.length,poor=r.filter(v=>v<=2).length,good=r.filter(v=>v>=4).length;
     out.s={ds,av,poor,good,n:r.length,rate:1-good/r.length,bad:av<3.4||poor>=r.length*.3,lbl:RATE[Math.round(av)-1].l,now:good/r.length,prev:pv.length>=7?pv.filter(v=>v>=4).length/pv.length:null};}}
@@ -2244,7 +2247,7 @@ function coachWell(D,won){const F=D.f,Sl=D.s,out=[];
   out.sort((a,b)=>b.sc-a.sc);
   const steady=[];['Breakfast','Lunch','Dinner'].forEach(k=>{const g=F&&F.gaps.find(x=>x.it===k);if(g&&g.miss<=1)steady.push(g.lbl);});
   if(Sl&&Sl.good>=Sl.n*.8)steady.push('Sleep');if(D.t&&D.t.plan&&D.t.c>=D.t.plan)steady.push('Training');
-  ['Snack','Evening','Protein'].forEach(k=>{const g=F&&F.gaps.find(x=>x.it===k);if(g&&g.miss<=1)steady.push(g.lbl);});
+  ['Water','Snack','Evening','Protein'].forEach(k=>{const g=F&&F.gaps.find(x=>x.it===k);if(g&&g.miss<=1)steady.push(g.lbl);});
   steady.forEach(l=>{if(!out.some(o=>o.t.startsWith(l)))out.push({sc:0,up:false,t:l});});
   return out;}
 // − side first (1% better a day): a direct headline, the habit(s) behind it as 14-day dot strips, and what to do today
@@ -2255,7 +2258,7 @@ function coachMsg(){const D=coachData(),W=D.w,F=D.f,Sl=D.s,T=D.t,L=D.L,k1=v=>(v>
   const won=levers.filter(e=>e.c.prev!=null&&e.c.now>=.7&&e.c.prev<=.5).sort((a,b)=>b.eff-a.eff)[0];
   const lv=levers.filter(e=>e.c.rate>=.2).sort((a,b)=>b.eff*b.c.rate-a.eff*a.c.rate)[0];
   const fuelGap=F&&F.top.length&&F.top[0].w>=2.5,sleepGap=Sl&&(Sl.bad||Sl.rate>=.4);
-  const foodRow=g=>({lbl:g.lbl,days:F.ds.map(d=>has(d,g.it)),n:g.n,d:F.days}),sleepRow=()=>({lbl:'Good sleep',days:Sl.ds.map(d=>rateOf(d)>=4),n:Sl.good,d:Sl.ds.length});
+  const foodRow=g=>({lbl:g.lbl,days:F.ds.map(d=>cDone(d,g.it)),n:g.n,d:F.days}),sleepRow=()=>({lbl:'Good sleep',days:Sl.ds.map(d=>rateOf(d)>=4),n:Sl.good,d:Sl.ds.length});
   const tick=g=>!has(todayIso,g.it)?[g]:[];
   let head='',why='',rows=[],acts=[],note='',mine=false,status='';
   if(W)status=W.done?'Goal reached':W.behind?'Behind pace':'On track';
@@ -2265,7 +2268,8 @@ function coachMsg(){const D=coachData(),W=D.w,F=D.f,Sl=D.s,T=D.t,L=D.L,k1=v=>(v>
     if(lv.k==='sleep'){rows=[sleepRow()];note='Lights out by 23:00';}else{rows=[foodRow(lv.c)];acts=tick(lv.c);}}
   else if(fuelGap&&(!sleepGap||F.top[0].w>=4)){const g=F.top.slice(0,2);
     head=g.length>1?`${g[0].lbl} and ${g[1].lbl.toLowerCase()} are holding you back.`:`${g[0].lbl} is holding you back.`;
-    why=hard?`You trained ${T.c}× last week. Missed meals cost growth.`:'Missed meals are missed growth.';
+    why=g[0].it==='Water'?`Water drives training and recovery${xOn().includes('Creatine')?', and creatine needs it':''}. Drink between meals, not with them.`
+      :hard?`You trained ${T.c}× last week. Missed meals cost growth.`:'Missed meals are missed growth.';
     rows=g.map(foodRow);g.forEach(x=>acts.push(...tick(x)));}
   else if(sleepGap){head=`Sleep is holding you back.`;why='Muscle grows while you sleep.';rows=[sleepRow()];note='Lights out by 23:00';}
   else if(stick){mine=true;head=`Keep ${won.lbl.toLowerCase()} going. The scale follows.`;why=`Your weeks with ${won.lbl.toLowerCase()}: ${k1(won.eff)} kg/wk. Give it 1–2 weeks.`;rows=[foodRow(won.c)];acts=tick(won.c);}
