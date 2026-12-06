@@ -1400,6 +1400,125 @@ html body.itot .tot-sel{padding:0 24px 0 11px!important;background-position:righ
 html body.itot #ovSeg button{flex:1 1 auto!important;padding:0 7px!important;font-size:11.5px!important}
 html body.itot .chart-tog{width:32px!important;height:32px!important}
 }
+/* Coach on Today (06-12): own card, icon + one line; open = why + action */
+.ov-coach{padding:0!important;overflow:hidden}
+.cc-h{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:100%;padding:14px 16px;background:none;border:0;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.cc-ic{width:34px;height:34px;border-radius:50%;background:var(--surface2);display:grid;place-items:center}
+.cc-ic svg{width:19px;height:19px;fill:none;stroke:var(--text);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cc-head{font-size:14.5px;font-weight:800;line-height:1.25}
+.cc-chev{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2;transition:transform .2s}
+.ov-coach.open .cc-chev{transform:rotate(180deg)}
+.cc-body{padding:0 16px 16px 62px;animation:ccIn .25s ease}
+@keyframes ccIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.cc-sub{font-size:13px;line-height:1.35;color:var(--text2)}
+.cc-pace{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;margin-top:10px;font-size:11px;font-weight:700;color:var(--muted)}
+.cc-pace i{height:4px;border-radius:2px;background:var(--border);overflow:hidden}.cc-pace b{display:block;height:100%;background:var(--text);border-radius:2px}
+.cc-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}.cc-now{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.cc-act{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 10px;border-radius:18px;border:1.5px solid var(--text);background:none;color:var(--text);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.cc-box{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--text);transition:background .2s}
+.cc-act.on{background:var(--text);color:var(--surface)}.cc-act.on .cc-box{background:var(--surface);border-color:var(--surface)}
+.cc-learn{margin-top:12px;font-size:11px;font-weight:700;color:var(--muted)}
+.cc-ic.mine{background:var(--text)}.cc-ic.mine svg{stroke:var(--surface)}
+.cc-tx{display:grid;gap:3px;min-width:0}
+.cc-w1,.cc-well{display:flex;align-items:flex-start;gap:5px;font-size:12.5px;font-weight:600;line-height:1.3;color:var(--text2)}
+.cc-up{flex:none;width:13px;height:13px;margin-top:1.5px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cc-well+.cc-well{margin-top:5px}
+.cc-lbl{margin:14px 0 6px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cc-lbl+.cc-pace{margin-top:0}
+/* Coach − / + (06-12 later): improve vs going well as two clear blocks */
+.cc-body{padding:0 12px 14px!important}
+.cc-sec{border-radius:14px;padding:12px 14px;margin-top:8px}
+.cc-sec:first-child{margin-top:0}
+.cc-sec.imp{background:var(--surface2)}
+.cc-sec.ok{border:1.5px solid var(--border)}
+.cc-sec .cc-lbl{display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.cc-mk{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center}
+.cc-mk svg{width:12px;height:12px;fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.cc-mk.imp{background:var(--text)}.cc-mk.imp svg{stroke:var(--surface)}
+.cc-mk.ok{background:var(--surface2);border:1.5px solid var(--text)}.cc-mk.ok svg{stroke:var(--text)}
+.cc-sec .cc-sub,.cc-well{padding-left:28px}
+.cc-sec .cc-acts{padding-left:28px;margin-top:10px}
+.cc-well{font-size:13px;font-weight:700;line-height:1.35;color:var(--text)}
+.cc-well+.cc-well{margin-top:4px}
+.cc-w1{align-items:center!important}.cc-w1 .cc-mk{width:16px;height:16px}.cc-w1 .cc-mk svg{width:10px;height:10px}
+.cc-foot{padding:12px 4px 0}
+.cc-st{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.cc-foot .cc-pace{margin-top:0}.cc-foot .cc-learn{margin-top:10px}
+.ov-coach .cc-h{grid-template-columns:1fr auto}
+.cc-r1{display:flex;align-items:flex-start;gap:10px}.cc-r1 .cc-mk{margin-top:0}
+.cc-tx{gap:7px!important}
+.cc-w1{gap:10px!important;font-size:13px!important}.cc-w1 .cc-mk{width:20px!important;height:20px!important}.cc-w1 .cc-mk svg{width:12px!important;height:12px!important}
+.cc-sec.imp .cc-lbl,.cc-sec.imp .cc-sub,.cc-sec.imp .cc-acts{padding-left:0}
+.cc-sec .cc-acts{padding-left:0!important}
+.cc-act{height:34px;font-size:12.5px}
+/* Coach v3 (06-12): 1% better — the gap first (direct), dots show where it slips, + side as small chips */
+.ov-coach{padding:16px 16px 6px!important}
+.cc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cc-tag{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cc-stat{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:10px;border:1.5px solid var(--border);color:var(--muted)}
+.cc-stat.bh{border-color:var(--text);color:var(--text)}
+.ov-coach .cc-head{display:block;font-size:20px;font-weight:900;line-height:1.2;letter-spacing:-.01em;margin-top:6px;color:var(--text)}
+.cc-rows{display:grid;gap:8px;margin-top:14px}
+.cc-row{display:grid;grid-template-columns:78px 1fr auto;align-items:center;gap:10px;font-size:12.5px}
+.cc-rl{font-weight:700;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-row b{font-weight:800;font-size:12.5px;color:var(--text);min-width:34px;text-align:right}
+.cc-dots{display:grid;grid-template-columns:repeat(14,1fr);gap:3px}
+.cc-dots i{aspect-ratio:1;border-radius:50%;background:none;border:1.5px solid var(--muted2);max-width:12px}
+.cc-dots i.on{background:var(--text);border-color:var(--text)}
+.ov-coach .cc-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;padding:0}
+.cc-note{font-size:13px;font-weight:800;color:var(--text)}
+.cc-good{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+.cc-chip{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px 0 8px;border-radius:13px;background:var(--surface2);font-size:12px;font-weight:700;color:var(--text2)}
+.cc-chip svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.cc-chip.up{color:var(--text)}
+.cc-more{display:flex;align-items:center;gap:4px;margin:6px auto 0;padding:8px 10px;background:none;border:0;font:inherit;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer}
+.cc-more svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;transition:transform .2s}
+.ov-coach.open .cc-more svg{transform:rotate(180deg)}
+.cc-det{padding:0 0 12px;animation:ccIn .25s ease}
+.cc-det p{margin:0;font-size:13px;line-height:1.4;color:var(--text2)}
+.cc-det .cc-pace{margin-top:10px}.cc-det .cc-learn{margin-top:10px}
+/* Coach v4 (06-12): v3 content + v2 split. − block grey with black arrow, + block outlined with check */
+.ov-coach{padding:14px 12px 4px!important}
+.ov-coach .cc-top{padding:0 4px}
+.ov-coach .cc-sec{border-radius:14px;padding:14px;margin-top:10px}
+.ov-coach .cc-sec.imp{background:var(--surface2)}
+.ov-coach .cc-sec.ok{border:1.5px solid var(--border);margin-top:8px}
+.cc-hd{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.cc-hd .cc-mk{width:24px;height:24px;margin-top:1px}.cc-hd .cc-mk svg{width:14px;height:14px}
+.ov-coach .cc-sec .cc-head{margin-top:0;font-size:19px}
+.ov-coach .cc-sec .cc-rows{margin-top:12px}
+.ov-coach .cc-sec .cc-acts{margin-top:12px}
+.ov-coach .cc-sec.ok .cc-lbl{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cc-gl{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;font-weight:700;line-height:1.35;color:var(--text);padding-left:2px}
+.cc-gl+.cc-gl{margin-top:5px}
+.cc-gl svg{flex:none;width:14px;height:14px;margin:2px 4px 0 3px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.ov-coach .cc-det{padding:0 4px 12px}
+/* Coach v5 (06-12): smaller, calmer */
+.ov-coach{padding:12px 10px 2px!important}
+.ov-coach .cc-top{padding:0 6px}
+.ov-coach .cc-tag{font-size:9.5px}
+.ov-coach .cc-stat{font-size:9.5px;padding:2px 7px;border-width:1px}
+.ov-coach .cc-sec{padding:12px;border-radius:12px;margin-top:8px}
+.ov-coach .cc-sec.ok{border-width:1px;margin-top:6px}
+.cc-hd{gap:8px!important}
+.cc-hd .cc-mk{width:18px!important;height:18px!important;margin-top:1px!important}.cc-hd .cc-mk svg{width:11px!important;height:11px!important}
+.ov-coach .cc-sec .cc-head{font-size:15.5px;font-weight:800;line-height:1.25;letter-spacing:0}
+.ov-coach .cc-sec .cc-rows{margin-top:10px;gap:6px;padding-left:26px}
+.cc-row{grid-template-columns:64px 1fr auto!important;gap:8px!important;font-size:11.5px!important}
+.cc-row b{font-size:11.5px!important;min-width:28px!important;font-weight:700!important;color:var(--muted)!important}
+.cc-dots{gap:2px!important}.cc-dots i{max-width:8px!important;border-width:1.2px!important}
+.ov-coach .cc-sec .cc-acts{margin-top:10px;gap:6px;padding-left:26px!important}
+.ov-coach .cc-now{font-size:9.5px}
+.ov-coach .cc-act{height:28px;padding:0 11px 0 8px;font-size:12px;border-width:1.2px;gap:6px}
+.ov-coach .cc-box{width:12px;height:12px;border-width:1.2px}
+.ov-coach .cc-note{font-size:12px}
+.ov-coach .cc-sec.ok .cc-lbl{margin:0 0 6px;font-size:9.5px;gap:8px}
+.ov-coach .cc-sec.ok .cc-mk{width:18px;height:18px;border-width:1.2px}.ov-coach .cc-sec.ok .cc-mk svg{width:10px;height:10px}
+.cc-gl{font-size:12.5px!important;font-weight:600!important;padding-left:26px!important;gap:6px!important;color:var(--text2)!important}
+.cc-gl svg{width:11px!important;height:11px!important;margin:2.5px 0 0!important}
+.cc-gl+.cc-gl{margin-top:3px!important}
+.ov-coach .cc-more{margin-top:2px;padding:6px 10px;font-size:11px}
+.ov-coach .cc-det{padding:0 6px 10px}.ov-coach .cc-det p{font-size:12px}
 </style>
 </head>
 <body>
@@ -1438,6 +1557,9 @@ html body.itot .chart-tog{width:32px!important;height:32px!important}
     <div class="ov-week" id="ovWeek"></div><div class="ov-dd" id="ovDD" hidden></div>
     <div class="ov-trend"><button type="button" class="ov-th cg-tog" data-tog="trend"><span>Last 12 weeks</span><b id="ovTrendTxt"></b></button><div id="ovSpark"></div></div>
   </div>
+
+  <!-- Coach (06-12): own small card under Today, icon + one line; tap = why + action -->
+  <div class="card ov-coach" id="ovCoach" hidden></div>
 
   <!-- Friends (part of the Score tab): training only (days, plan, consistency); 1v1 with one friend, a ranking with more -->
   <div class="card" id="friendCard" hidden>
@@ -1976,6 +2098,7 @@ function renderOverview(){$('homeIn').hidden=true;if(!ov&&!itot())return;
   const dTxt=(v,pv)=>v==null||pv==null?'':`<span class="dl ${v-pv>=0?'up':'dn'}">${v-pv>=0?'+':''}${v-pv}</span>`;
   $('ovRows').classList.remove('compact');$('ovNote').hidden=true;
   hLast={sc,P,K};renderHome();
+  renderCoach();
   document.body.classList.toggle('pastend',homeDay<=addD(todayIso,-6));
   // trend: total per week, last 12 weeks
   const wk=[];for(let i=11;i>=0;i--){const k=addD(iso(mondayOf(new Date())),-7*i);wk.push(totalScore(scoresAt('week',k)));}
@@ -2039,6 +2162,111 @@ function setHomeDay(d,dir){if(d>todayIso||d<addD(todayIso,-6)||d===homeDay)retur
   oc.addEventListener('touchend',e=>{if(!ov)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)<60||Math.abs(dy)>50)return;
     setHomeDay(addD(homeDay,dx>0?-1:1),dx>0?1:-1);},{passive:true});}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(sheetMod)closeSheet();else if(insView)closeIns();}});
+// ---------- Coach (06-12): one insight on Today = where your progress is held back + one action for today ----------
+// No calories: it reads what you already log (meal/extra ticks, sleep faces, training days) and the weight trend vs your goal.
+const FUEL={Breakfast:3,Lunch:3,Dinner:3,Snack:2,Evening:2,Protein:2}; // how much each tick feeds weight gain
+// Coach learns from your own weeks: for every finished week, did you keep a habit (5+ of 7 days) and how fast did you grow?
+// growth of week w = average morning weight of the week after it minus that of the week itself (habits show with a lag).
+// effect = growth in "on" weeks − growth in "off" weeks; trusted from 6 usable weeks with ≥2 on and ≥2 off weeks.
+const C_NEED=6,C_MIN=.1;
+function coachLearn(){const W=weights().filter(w=>w.kg>0),mods=userMods(),out={weeks:0,eff:{},ready:false};if(W.length<4)return out;
+  const avg=(a,b)=>{const v=W.filter(w=>w.date>=a&&w.date<=b).map(w=>w.kg);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null;};
+  const fac=[];if(mods.includes('food'))Object.keys(FUEL).filter(it=>!EXTRAS.includes(it)||xOn().includes(it)).forEach(it=>fac.push({k:it,lbl:itemLbl(it),on:mon=>{let n=0;for(let i=0;i<7;i++)if(has(addD(mon,i),it))n++;return n>=5;}}));
+  if(mods.includes('sleep'))fac.push({k:'sleep',lbl:'Good sleep',on:mon=>{let n=0;for(let i=0;i<7;i++)if(rateOf(addD(mon,i))>=4)n++;return n>=4;}});
+  const first=iso(mondayOf(parse(W[0].date))),last=addD(iso(mondayOf(new Date())),-14),rows=[];
+  for(let mon=first;mon<=last;mon=addD(mon,7)){const a=avg(mon,addD(mon,6)),b=avg(addD(mon,7),addD(mon,13));if(a==null||b==null)continue;rows.push({mon,g:b-a});}
+  out.weeks=rows.length;out.ready=rows.length>=C_NEED;if(!out.ready)return out;
+  fac.forEach(f=>{const on=rows.filter(r=>f.on(r.mon)).map(r=>r.g),off=rows.filter(r=>!f.on(r.mon)).map(r=>r.g);if(on.length<2||off.length<2)return;
+    const m=x=>x.reduce((p,q)=>p+q,0)/x.length;out.eff[f.k]={k:f.k,lbl:f.lbl,eff:m(on)-m(off),nOn:on.length,nOff:off.length};});
+  return out;}
+function coachData(){const mods=userMods(),win=(m,n,off=0)=>{const st=startOf(m);const ds=[];for(let i=n+off;i>off;i--){const d=addD(todayIso,-i);if(st&&d>=st)ds.push(d);}return ds;};
+  const out={};
+  // weight: pace (kg/week) vs what you need to reach the target by the deadline
+  const tw=Number(S.settings.targetKg)||null,dl=S.settings.deadline||null,tr=trend(),m=weightModel();
+  if(tr&&m&&m.n>=4){const pace=tr.slope*7,now=tr.at(Date.now()),gain=tw?tw>now:true;let need=null;
+    if(tw&&dl){const wks=(parse(dl)-parse(todayIso))/864e5/7;if(wks>0.5)need=(tw-now)/wks;}
+    if(need==null&&tw)need=gain?Math.max(.15,now*.0025):-Math.max(.15,now*.0025);
+    const left=tw?Math.abs(tw-now):null,done=tw!=null&&left<=.3;
+    const behind=!done&&need!=null&&(gain?pace<need*.8:pace>need*.8);
+    out.w={pace,need,gain,behind,done,tw,now};}
+  // last 14 days (calmer than one week); 'prev' = the 14 days before, to spot a habit you just built
+  if(mods.includes('food')){const ds=win('food',14),pv=win('food',14,14);if(ds.length>=4){const items=Object.keys(FUEL).filter(it=>!EXTRAS.includes(it)||xOn().includes(it));
+    const gaps=items.map(it=>{const n=ds.filter(d=>has(d,it)).length,miss=ds.length-n;return {it,k:it,lbl:itemLbl(it),n,miss,rate:miss/ds.length,w:FUEL[it]*miss*7/ds.length,prev:pv.length>=7?pv.filter(d=>has(d,it)).length/pv.length:null,now:n/ds.length};}).sort((a,b)=>b.w-a.w||b.miss-a.miss);
+    out.f={ds,days:ds.length,gaps,top:gaps.filter(g=>g.rate>=.28),solid:gaps.every(g=>g.rate<=.15)};}}
+  if(mods.includes('sleep')){const ds=win('sleep',14),r=ds.map(rateOf).filter(Boolean),pv=win('sleep',14,14).map(rateOf).filter(Boolean);if(r.length>=4){const av=r.reduce((x,y)=>x+y,0)/r.length,poor=r.filter(v=>v<=2).length,good=r.filter(v=>v>=4).length;
+    out.s={ds,av,poor,good,n:r.length,rate:1-good/r.length,bad:av<3.4||poor>=r.length*.3,lbl:RATE[Math.round(av)-1].l,now:good/r.length,prev:pv.length>=7?pv.filter(v=>v>=4).length/pv.length:null};}}
+  if(startOf('training')){let c=0;for(let i=7;i>=1;i--)if(has(addD(todayIso,-i),'Training'))c++;out.t={c,plan:pwOf('training')};}
+  if(startOf('training')){let n=0,p=0;for(let i=1;i<=14;i++)if(has(addD(todayIso,-i),'Training'))n++;for(let i=15;i<=28;i++)if(has(addD(todayIso,-i),'Training'))p++;out.t2={now:n,prev:p};}
+  {const Wt=weights().filter(w=>w.kg>0),av=(a,b)=>{const v=Wt.filter(w=>w.date>=a&&w.date<=b).map(w=>w.kg);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null;};
+   const a=av(addD(todayIso,-6),todayIso),b=av(addD(todayIso,-20),addD(todayIso,-14)),c=av(addD(todayIso,-34),addD(todayIso,-28));
+   out.g2={now:a!=null&&b!=null?(a-b)/2:null,prev:b!=null&&c!=null?(b-c)/2:null};}
+  out.L=coachLearn();
+  return out;}
+// What a good coach says: ONE thing to improve (always, your biggest growth lever) + what goes well compared with before.
+const sg=v=>Math.abs(v)<.05?'0.0':(v>0?'+':'−')+Math.abs(v).toFixed(1);
+// + side as short chips: up = better than the 2 weeks before, steady = every day; at most 3
+function coachWell(D,won){const F=D.f,Sl=D.s,out=[];
+  if(won)out.push({sc:9,up:true,t:`${won.lbl} is a habit`});
+  if(F)F.gaps.forEach(g=>{if(g.prev==null||(won&&won.k===g.k))return;const up=g.now-g.prev;if(up>=.2)out.push({sc:up*FUEL[g.it],up:true,t:`${g.lbl} ${g.n}/${F.days}`});});
+  if(Sl&&Sl.prev!=null){const d=Sl.good-Math.round(Sl.prev*Sl.n);if(Sl.now-Sl.prev>=.2)out.push({sc:3,up:true,t:`Sleep +${d} good nights`});}
+  if(D.t2&&D.t2.prev>0&&D.t2.now>D.t2.prev)out.push({sc:1,up:true,t:`Training ${D.t2.now}× vs ${D.t2.prev}×`});
+  if(D.g2&&D.g2.now!=null&&D.g2.prev!=null&&(D.w?D.w.gain:true)&&D.g2.now-D.g2.prev>=.1)out.push({sc:5,up:true,t:`Scale ${sg(D.g2.now)} kg/wk`});
+  out.sort((a,b)=>b.sc-a.sc);
+  const steady=[];['Breakfast','Lunch','Dinner'].forEach(k=>{const g=F&&F.gaps.find(x=>x.it===k);if(g&&g.miss<=1)steady.push(g.lbl);});
+  if(Sl&&Sl.good>=Sl.n*.8)steady.push('Sleep');if(D.t&&D.t.plan&&D.t.c>=D.t.plan)steady.push('Training');
+  ['Snack','Evening','Protein'].forEach(k=>{const g=F&&F.gaps.find(x=>x.it===k);if(g&&g.miss<=1)steady.push(g.lbl);});
+  steady.forEach(l=>{if(!out.some(o=>o.t.startsWith(l)))out.push({sc:0,up:false,t:l});});
+  return out;}
+// − side first (1% better a day): a direct headline, the habit(s) behind it as 14-day dot strips, and what to do today
+function coachMsg(){const D=coachData(),W=D.w,F=D.f,Sl=D.s,T=D.t,L=D.L,k1=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1);
+  const hard=T&&T.plan&&T.c>T.plan;
+  const cur=k=>k==='sleep'?Sl:F&&F.gaps.find(g=>g.k===k);
+  const levers=Object.values(L.eff).filter(e=>e.eff>=C_MIN&&cur(e.k)).map(e=>({...e,c:cur(e.k)}));
+  const won=levers.filter(e=>e.c.prev!=null&&e.c.now>=.7&&e.c.prev<=.5).sort((a,b)=>b.eff-a.eff)[0];
+  const lv=levers.filter(e=>e.c.rate>=.2).sort((a,b)=>b.eff*b.c.rate-a.eff*a.c.rate)[0];
+  const fuelGap=F&&F.top.length&&F.top[0].w>=2.5,sleepGap=Sl&&(Sl.bad||Sl.rate>=.4);
+  const foodRow=g=>({lbl:g.lbl,days:F.ds.map(d=>has(d,g.it)),n:g.n,d:F.days}),sleepRow=()=>({lbl:'Good sleep',days:Sl.ds.map(d=>rateOf(d)>=4),n:Sl.good,d:Sl.ds.length});
+  const tick=g=>!has(todayIso,g.it)?[g]:[];
+  let head='',why='',rows=[],acts=[],note='',mine=false,status='';
+  if(W)status=W.done?'Goal reached':W.behind?'Behind pace':'On track';
+  const stick=won&&W&&W.behind&&!lv&&!fuelGap&&!sleepGap;
+  if(lv){mine=true;head=`${lv.lbl} is your lever. You're missing it.`;
+    why=`Your weeks with ${lv.lbl.toLowerCase()}: ${k1(lv.eff)} kg/wk faster growth.`;
+    if(lv.k==='sleep'){rows=[sleepRow()];note='Lights out by 23:00';}else{rows=[foodRow(lv.c)];acts=tick(lv.c);}}
+  else if(fuelGap&&(!sleepGap||F.top[0].w>=4)){const g=F.top.slice(0,2);
+    head=g.length>1?`${g[0].lbl} and ${g[1].lbl.toLowerCase()} are holding you back.`:`${g[0].lbl} is holding you back.`;
+    why=hard?`You trained ${T.c}× last week. Missed meals cost growth.`:'Missed meals are missed growth.';
+    rows=g.map(foodRow);g.forEach(x=>acts.push(...tick(x)));}
+  else if(sleepGap){head=`Sleep is holding you back.`;why='Muscle grows while you sleep.';rows=[sleepRow()];note='Lights out by 23:00';}
+  else if(stick){mine=true;head=`Keep ${won.lbl.toLowerCase()} going. The scale follows.`;why=`Your weeks with ${won.lbl.toLowerCase()}: ${k1(won.eff)} kg/wk. Give it 1–2 weeks.`;rows=[foodRow(won.c)];acts=tick(won.c);}
+  else if(W&&W.behind&&F&&F.solid){head='Habits done. Portions too small.';why=hard?`You trained ${T.c}× last week: eat for it.`:'The ticks are there, the amount is not.';note='One extra handful each meal';}
+  else if(F&&F.gaps.some(g=>g.miss>=1)){const g=F.gaps[0];head=`${g.lbl}: not every day yet.`;why='Close to perfect. Finish the job.';rows=[foodRow(g)];acts=tick(g);}
+  else if(F||Sl){head='Next level: one extra snack a day.';why='Everything is ticked. More fuel, more growth.';note='One extra snack';}
+  return {head,why,rows,acts,note:note,W,status,mine,well:coachWell(D,won),learn:L.ready?(mine?`From ${L.weeks} weeks of your own data`:''):`Learning your patterns · ${Math.min(L.weeks,C_NEED)}/${C_NEED} weeks`};}
+const COACH_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>';
+function renderCoach(){const el=$('ovCoach');if(!el)return;
+  const show=homeIn()&&ov&&!ovDay&&!itot()&&homeDay===todayIso;if(!show){el.hidden=true;return;}
+  const c=coachMsg();if(!c.head){el.hidden=true;return;}
+  const open=!!UI.coach;el.classList.toggle('open',open);
+  const ic=t=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${t?'M12 19V5M6 11l6-6 6 6':'M6 12.5l4 4 8-9'}"/></svg>`;
+  const rows=c.rows.map(r=>`<div class="cc-row"><span class="cc-rl">${r.lbl}</span><span class="cc-dots">${r.days.map(x=>`<i class="${x?'on':''}"></i>`).join('')}</span><b>${r.n}/${r.d}</b></div>`).join('');
+  const acts=c.acts.length?c.acts.map(g=>`<button type="button" class="cc-act" data-coach="${g.it}"><span class="cc-box"></span>${g.lbl}</button>`).join(''):c.note?`<span class="cc-note">${c.note}</span>`:'';
+  const done=!c.acts.length&&c.rows.length&&!c.note; // today's part is already ticked
+  let bar='';if(c.W&&c.W.need&&!c.W.done){const r=Math.max(0,Math.min(1,c.W.pace/c.W.need)),f=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1);
+    bar=`<div class="cc-pace"><span>${f(c.W.pace)}</span><i><b style="width:${Math.round(r*100)}%"></b></i><span>${f(c.W.need)} kg/wk</span></div>`;}
+  // two clear blocks: − improve (grey, black arrow) and + going well (outlined, check); ↑ = better than before, ✓ = steady
+  const mk=t=>`<span class="cc-mk ${t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${t==='imp'?'M5 12h13M13 7l5 5-5 5':'M6 12.5l4 4 8-9'}"/></svg></span>`;
+  const ups=c.well.filter(w=>w.up).slice(0,2),st=c.well.filter(w=>!w.up).map(w=>w.t).slice(0,3),lc=x=>x.toLowerCase();
+  const good=ups.map(w=>`<div class="cc-gl">${ic(true)}<span>${w.t}</span></div>`).join('')
+    +(st.length?`<div class="cc-gl">${ic(false)}<span>${st.length>1?st[0]+(st.length>2?', '+st.slice(1,-1).map(lc).join(', '):'')+' and '+lc(st[st.length-1]):st[0]}: on point</span></div>`:'');
+  el.innerHTML=`<div class="cc-top"><span class="cc-tag">1% better today</span>${c.status?`<span class="cc-stat${c.W&&c.W.behind?' bh':''}">${c.status}</span>`:''}</div>`
+    +`<div class="cc-sec imp"><div class="cc-hd">${mk('imp')}<div class="cc-head">${c.head}</div></div>`
+    +(rows?`<div class="cc-rows">${rows}</div>`:'')
+    +(acts||done?`<div class="cc-acts"><span class="cc-now">${c.note&&/lights/i.test(c.note)?'Tonight':'Today'}</span>${done?`<span class="cc-note">Done today ✓</span>`:acts}</div>`:'')+`</div>`
+    +(good?`<div class="cc-sec ok"><div class="cc-lbl">${mk('ok')}Going well</div>${good}</div>`:'')
+    +`<button type="button" class="cc-more" data-coachtog aria-expanded="${open}">${open?'Less':'Why'}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`
+    +(open?`<div class="cc-det">${c.why?`<p>${c.why}</p>`:''}${bar}${c.learn?`<div class="cc-learn">${c.learn}</div>`:''}</div>`:'');
+  el.hidden=false;}
 function renderHome(){$('homeIn').hidden=true;if((!ov&&!itot())||!hLast)return;const {sc,P,K}=hLast,o=null,el=$('ovRows');renderSheet();
   el.innerHTML=userMods().map(m=>hRow(m,sc[m],P,K,m===o)).join('');
   // no replay of the fade-in when only the content of the open block changed
@@ -2150,7 +2378,7 @@ function renderMods(){const U=userMods();if(!U.includes(mod))mod=U[0];
   if(homeIn()){tb.innerHTML=`<button data-mod="overview" class="${ov?'on':''}" aria-label="Today"><svg viewBox="0 0 24 24" aria-hidden="true">${TODAY_ICON}</svg><span>Today</span></button><button data-mod="${mod}" class="${ov?'':'on'}" aria-label="Insights"><svg viewBox="0 0 24 24" aria-hidden="true">${INSIGHT_ICON}</svg><span>Insights</span></button>`;}
   else tb.innerHTML=(SC?`<button data-mod="overview" class="${ov?'on':''}" aria-label="Overview"><svg viewBox="0 0 24 24" aria-hidden="true">${HOME_ICON}</svg><span>Home</span></button>`:'')
     +U.filter(k=>!(pairOn()&&k==='sleep')).map(k=>{const pr=pairOn()&&k==='food',lb=pr?'Recovery':MODS[k].label,on=!ov&&(k===mod||(pr&&mod==='sleep'));return `<button data-mod="${k}" class="${on?'on':''}" aria-label="${lb}"><svg viewBox="0 0 24 24" aria-hidden="true">${pr?BOLT_ICON:MODS[k].icon}</svg><span>${lb}</span></button>`;}).join('');
-  document.body.classList.toggle('ov',ov);document.body.classList.toggle('hin',homeIn());{const ac=$('actionCard'),st=$('stack');if(homeIn()&&!UI.sr1){UI.sr1=1;setStack(false);}if(homeIn()){if(ac.parentElement===st){st.before(ac);ac.classList.remove('scard');}ac.classList.add('open');$('histMore').textContent='Calendar';}else if(ac.parentElement!==st){st.prepend(ac);ac.classList.add('scard');}}document.body.classList.toggle('plan-open',!!UI.plan);document.body.classList.toggle('itot',itot());document.body.classList.toggle('solo',userMods().length<2);document.body.classList.toggle('insl',homeIn()&&!ov&&!insView);document.body.classList.toggle('insd',homeIn()&&!ov&&!!insView);renderInsList();document.body.classList.toggle('totchart',!!UI.totChart);$('overCard').hidden=!(ov||itot());renderOverview();renderQuotes();renderFriends();
+  document.body.classList.toggle('ov',ov);document.body.classList.toggle('hin',homeIn());{const ac=$('actionCard'),st=$('stack');if(homeIn()&&!UI.sr1){UI.sr1=1;setStack(false);}if(homeIn()){if(ac.parentElement===st){st.before(ac);ac.classList.remove('scard');}ac.classList.add('open');$('histMore').textContent='Calendar';}else if(ac.parentElement!==st){st.prepend(ac);ac.classList.add('scard');}}document.body.classList.toggle('plan-open',!!UI.plan);document.body.classList.toggle('itot',itot());document.body.classList.toggle('solo',userMods().length<2);document.body.classList.toggle('insl',homeIn()&&!ov&&!insView);document.body.classList.toggle('insd',homeIn()&&!ov&&!!insView);renderInsList();document.body.classList.toggle('totchart',!!UI.totChart);$('overCard').hidden=!(ov||itot());$('ovCoach').hidden=true;renderOverview();renderQuotes();renderFriends();
   // Consistency (Training only): weeks in a row on plan
   $('consCard').hidden=mod!=='training';
   if(mod==='training'){const w=trainWeeks();$('consView').textContent=w.total?w.streak+(w.streak===1?' week':' weeks'):'–';
@@ -2516,6 +2744,8 @@ function renderSum(){
 
 // ---------- events ----------
 document.addEventListener('click',e=>{
+  if(e.target.closest('[data-coachtog]')){UI.coach=!UI.coach;saveUI();renderCoach();return;}
+  const cca=e.target.closest('[data-coach]');if(cca){cca.classList.add('on');setTimeout(()=>toggleItem(todayIso,cca.dataset.coach),350);return;}
   const lb=e.target.closest('[data-linebig]');if(lb){const k=lb.dataset.linebig||'lineBig';UI[k]=!UI[k];saveUI();if(k==='lineBig')renderOverview();else renderTrend();return;}
   const trb=e.target.closest('[data-trk]');if(trb){const k=trb.dataset.trk;
     if(actView==='week'){weekStart=parse(k);const t=new Date(weekStart);t.setDate(t.getDate()+3);monthStart=new Date(t.getFullYear(),t.getMonth(),1);year=t.getFullYear();}
