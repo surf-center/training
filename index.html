@@ -1519,6 +1519,34 @@ html body.itot .chart-tog{width:32px!important;height:32px!important}
 .cc-gl+.cc-gl{margin-top:3px!important}
 .ov-coach .cc-more{margin-top:2px;padding:6px 10px;font-size:11px}
 .ov-coach .cc-det{padding:0 6px 10px}.ov-coach .cc-det p{font-size:12px}
+/* Coach v6 (06-12): minimal, foldable */
+#ovCoach.ov-coach{padding:14px 16px!important}
+.c6-h{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;width:100%;padding:0;background:none;border:0;font:inherit;text-align:left;color:var(--text);cursor:pointer}
+.c6-t{font-size:14.5px;font-weight:800;line-height:1.3}
+.c6-i{width:16px;height:16px;margin-top:1.5px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.c6-c{width:16px;height:16px;margin-top:1.5px;fill:none;stroke:var(--muted);stroke-width:2;transition:transform .2s}
+.ov-coach.open .c6-c{transform:rotate(180deg)}
+.c6-l{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:8px;font-size:13px;font-weight:600;line-height:1.3;color:var(--muted)}
+.c6-l .c6-i{width:14px;height:14px;margin:1px 1px 0}
+.c6-b,.c6-x{padding-left:26px;animation:ccIn .2s ease}
+.c6-rs{display:grid;gap:6px;margin-top:10px}
+.c6-r{display:grid;grid-template-columns:62px 1fr auto;gap:8px;align-items:center;font-size:11.5px;color:var(--muted);font-weight:600}
+.c6-r span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c6-r b{font-weight:700;min-width:28px;text-align:right}
+.c6-d{display:grid;grid-template-columns:repeat(14,1fr);gap:2px}
+.c6-d i{aspect-ratio:1;max-width:7px;border-radius:50%;border:1.2px solid var(--muted2)}
+.c6-d i.on{background:var(--text);border-color:var(--text)}
+.c6-as{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.c6-a{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px 0 8px;border-radius:14px;border:1.2px solid var(--text);background:none;color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.c6-a i{width:11px;height:11px;border-radius:50%;border:1.2px solid currentColor}
+.c6-a.on{background:var(--text);color:var(--surface)}
+.c6-n{font-size:12px;font-weight:700;color:var(--text)}
+.ov-coach.open .c6-l{margin-top:10px}.ov-coach.open .c6-l+.c6-l{margin-top:4px}
+.c6-x{margin-top:10px}
+.c6-x p{margin:0;font-size:12px;line-height:1.4;color:var(--muted)}
+.c6-p{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin-top:8px;font-size:10.5px;font-weight:700;color:var(--muted)}
+.c6-p i{height:3px;border-radius:2px;background:var(--border);overflow:hidden}.c6-p b{display:block;height:100%;background:var(--text)}
+.c6-m{margin-top:6px!important;font-size:10.5px!important}
 </style>
 </head>
 <body>
@@ -2244,28 +2272,23 @@ function coachMsg(){const D=coachData(),W=D.w,F=D.f,Sl=D.s,T=D.t,L=D.L,k1=v=>(v>
   else if(F||Sl){head='Next level: one extra snack a day.';why='Everything is ticked. More fuel, more growth.';note='One extra snack';}
   return {head,why,rows,acts,note:note,W,status,mine,well:coachWell(D,won),learn:L.ready?(mine?`From ${L.weeks} weeks of your own data`:''):`Learning your patterns · ${Math.min(L.weeks,C_NEED)}/${C_NEED} weeks`};}
 const COACH_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>';
+// Coach v6 (06-12): folded = one line to improve (→) + one line that goes well (✓); open = dots, today's tick, the rest
 function renderCoach(){const el=$('ovCoach');if(!el)return;
   const show=homeIn()&&ov&&!ovDay&&!itot()&&homeDay===todayIso;if(!show){el.hidden=true;return;}
   const c=coachMsg();if(!c.head){el.hidden=true;return;}
   const open=!!UI.coach;el.classList.toggle('open',open);
-  const ic=t=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${t?'M12 19V5M6 11l6-6 6 6':'M6 12.5l4 4 8-9'}"/></svg>`;
-  const rows=c.rows.map(r=>`<div class="cc-row"><span class="cc-rl">${r.lbl}</span><span class="cc-dots">${r.days.map(x=>`<i class="${x?'on':''}"></i>`).join('')}</span><b>${r.n}/${r.d}</b></div>`).join('');
-  const acts=c.acts.length?c.acts.map(g=>`<button type="button" class="cc-act" data-coach="${g.it}"><span class="cc-box"></span>${g.lbl}</button>`).join(''):c.note?`<span class="cc-note">${c.note}</span>`:'';
-  const done=!c.acts.length&&c.rows.length&&!c.note; // today's part is already ticked
+  const P={imp:'M5 12h13M13 7l5 5-5 5',ok:'M6 12.5l4 4 8-9',up:'M12 19V5M6 11l6-6 6 6'},sv=t=>`<svg class="c6-i ${t}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[t]}"/></svg>`;
+  const ups=c.well.filter(w=>w.up).slice(0,2).map(w=>[sv('up'),w.t]),st=c.well.filter(w=>!w.up).map(w=>w.t).slice(0,3),lc=x=>x.toLowerCase();
+  if(st.length)ups.push([sv('ok'),st.length>1?st[0]+(st.length>2?', '+st.slice(1,-1).map(lc).join(', '):'')+' and '+lc(st[st.length-1]):st[0]]);
+  const good=ups.map(([i,t])=>`<div class="c6-l ok">${i}<span>${t}</span></div>`);
+  const rows=c.rows.map(r=>`<div class="c6-r"><span>${r.lbl}</span><span class="c6-d">${r.days.map(x=>`<i class="${x?'on':''}"></i>`).join('')}</span><b>${r.n}/${r.d}</b></div>`).join('');
+  const acts=c.acts.map(g=>`<button type="button" class="c6-a" data-coach="${g.it}"><i></i>${g.lbl}</button>`).join('')||(c.note?`<span class="c6-n">${c.note}</span>`:'');
   let bar='';if(c.W&&c.W.need&&!c.W.done){const r=Math.max(0,Math.min(1,c.W.pace/c.W.need)),f=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1);
-    bar=`<div class="cc-pace"><span>${f(c.W.pace)}</span><i><b style="width:${Math.round(r*100)}%"></b></i><span>${f(c.W.need)} kg/wk</span></div>`;}
-  // two clear blocks: − improve (grey, black arrow) and + going well (outlined, check); ↑ = better than before, ✓ = steady
-  const mk=t=>`<span class="cc-mk ${t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${t==='imp'?'M5 12h13M13 7l5 5-5 5':'M6 12.5l4 4 8-9'}"/></svg></span>`;
-  const ups=c.well.filter(w=>w.up).slice(0,2),st=c.well.filter(w=>!w.up).map(w=>w.t).slice(0,3),lc=x=>x.toLowerCase();
-  const good=ups.map(w=>`<div class="cc-gl">${ic(true)}<span>${w.t}</span></div>`).join('')
-    +(st.length?`<div class="cc-gl">${ic(false)}<span>${st.length>1?st[0]+(st.length>2?', '+st.slice(1,-1).map(lc).join(', '):'')+' and '+lc(st[st.length-1]):st[0]}: on point</span></div>`:'');
-  el.innerHTML=`<div class="cc-top"><span class="cc-tag">1% better today</span>${c.status?`<span class="cc-stat${c.W&&c.W.behind?' bh':''}">${c.status}</span>`:''}</div>`
-    +`<div class="cc-sec imp"><div class="cc-hd">${mk('imp')}<div class="cc-head">${c.head}</div></div>`
-    +(rows?`<div class="cc-rows">${rows}</div>`:'')
-    +(acts||done?`<div class="cc-acts"><span class="cc-now">${c.note&&/lights/i.test(c.note)?'Tonight':'Today'}</span>${done?`<span class="cc-note">Done today ✓</span>`:acts}</div>`:'')+`</div>`
-    +(good?`<div class="cc-sec ok"><div class="cc-lbl">${mk('ok')}Going well</div>${good}</div>`:'')
-    +`<button type="button" class="cc-more" data-coachtog aria-expanded="${open}">${open?'Less':'Why'}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`
-    +(open?`<div class="cc-det">${c.why?`<p>${c.why}</p>`:''}${bar}${c.learn?`<div class="cc-learn">${c.learn}</div>`:''}</div>`:'');
+    bar=`<div class="c6-p"><span>${f(c.W.pace)}</span><i><b style="width:${Math.round(r*100)}%"></b></i><span>${f(c.W.need)} kg/wk</span></div>`;}
+  el.innerHTML=`<button type="button" class="c6-h" data-coachtog aria-expanded="${open}">${sv('imp')}<span class="c6-t">${c.head}</span><svg class="c6-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`
+    +(open?`<div class="c6-b">${rows?`<div class="c6-rs">${rows}</div>`:''}${acts?`<div class="c6-as">${acts}</div>`:''}</div>`:'')
+    +(good.length?(open?good.join(''):good[0]):'')
+    +(open?`<div class="c6-x">${c.why?`<p>${c.why}${c.status?` · ${c.status.toLowerCase()}`:''}</p>`:''}${bar}${c.learn?`<p class="c6-m">${c.learn}</p>`:''}</div>`:'');
   el.hidden=false;}
 function renderHome(){$('homeIn').hidden=true;if((!ov&&!itot())||!hLast)return;const {sc,P,K}=hLast,o=null,el=$('ovRows');renderSheet();
   el.innerHTML=userMods().map(m=>hRow(m,sc[m],P,K,m===o)).join('');
