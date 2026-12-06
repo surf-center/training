@@ -1547,6 +1547,8 @@ html body.itot .chart-tog{width:32px!important;height:32px!important}
 .c6-p{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin-top:8px;font-size:10.5px;font-weight:700;color:var(--muted)}
 .c6-p i{height:3px;border-radius:2px;background:var(--border);overflow:hidden}.c6-p b{display:block;height:100%;background:var(--text)}
 .c6-m{margin-top:6px!important;font-size:10.5px!important}
+.ov-coach.open .c6-h+.c6-l{margin-top:10px}
+.c6-l.dn{color:var(--text)}
 </style>
 </head>
 <body>
@@ -2277,16 +2279,16 @@ function renderCoach(){const el=$('ovCoach');if(!el)return;
   const show=homeIn()&&ov&&!ovDay&&!itot()&&homeDay===todayIso;if(!show){el.hidden=true;return;}
   const c=coachMsg();if(!c.head){el.hidden=true;return;}
   const open=!!UI.coach;el.classList.toggle('open',open);
-  const P={imp:'M5 12h13M13 7l5 5-5 5',ok:'M6 12.5l4 4 8-9',up:'M12 19V5M6 11l6-6 6 6'},sv=t=>`<svg class="c6-i ${t}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[t]}"/></svg>`;
+  const P={imp:'M5 12h13M13 7l5 5-5 5',ok:'M6 12.5l4 4 8-9',up:'M12 19V5M6 11l6-6 6 6',dn:'M12 5v14M6 13l6 6 6-6'},sv=t=>`<svg class="c6-i ${t}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[t]}"/></svg>`;
   const ups=c.well.filter(w=>w.up).slice(0,2).map(w=>[sv('up'),w.t]),st=c.well.filter(w=>!w.up).map(w=>w.t).slice(0,3),lc=x=>x.toLowerCase();
   if(st.length)ups.push([sv('ok'),st.length>1?st[0]+(st.length>2?', '+st.slice(1,-1).map(lc).join(', '):'')+' and '+lc(st[st.length-1]):st[0]]);
   const good=ups.map(([i,t])=>`<div class="c6-l ok">${i}<span>${t}</span></div>`);
-  const rows=c.rows.map(r=>`<div class="c6-r"><span>${r.lbl}</span><span class="c6-d">${r.days.map(x=>`<i class="${x?'on':''}"></i>`).join('')}</span><b>${r.n}/${r.d}</b></div>`).join('');
-  const acts=c.acts.map(g=>`<button type="button" class="c6-a" data-coach="${g.it}"><i></i>${g.lbl}</button>`).join('')||(c.note?`<span class="c6-n">${c.note}</span>`:'');
+  // − side mirrors the + side: ↓ lines (ticking stays on Today, no double input)
+  const rows=c.rows.map(r=>`<div class="c6-l dn">${sv('dn')}<span>${r.lbl} ${r.n}/${r.d}</span></div>`).join('')+(c.note?`<div class="c6-l dn">${sv('imp')}<span>${c.note}</span></div>`:'');
   let bar='';if(c.W&&c.W.need&&!c.W.done){const r=Math.max(0,Math.min(1,c.W.pace/c.W.need)),f=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1);
     bar=`<div class="c6-p"><span>${f(c.W.pace)}</span><i><b style="width:${Math.round(r*100)}%"></b></i><span>${f(c.W.need)} kg/wk</span></div>`;}
   el.innerHTML=`<button type="button" class="c6-h" data-coachtog aria-expanded="${open}">${sv('imp')}<span class="c6-t">${c.head}</span><svg class="c6-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`
-    +(open?`<div class="c6-b">${rows?`<div class="c6-rs">${rows}</div>`:''}${acts?`<div class="c6-as">${acts}</div>`:''}</div>`:'')
+    +(open?rows:'')
     +(good.length?(open?good.join(''):good[0]):'')
     +(open?`<div class="c6-x">${c.why?`<p>${c.why}${c.status?` · ${c.status.toLowerCase()}`:''}</p>`:''}${bar}${c.learn?`<p class="c6-m">${c.learn}</p>`:''}</div>`:'');
   el.hidden=false;}
