@@ -3220,7 +3220,7 @@ const STACK_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" w
 $('stackBtn').innerHTML=STACK_SVG; // 20-12: Stack button in the header, next to Boost
 function renderAbout(){$('fsIc').innerHTML=STACK_SVG;$('fsT').textContent='Stack';$('fsSc').innerHTML='<i>Small actions, stacked daily</i>';
   const bar=(l,w)=>`<div class="ab-r"><span class="ab-l">${l}</span><i class="ab-b"><b style="width:${w}%"></b></i></div>`;
-  $('fsB').innerHTML=`<div class="ab-x"><p>Three bars. Fill each a little every day. Stack good days.</p>
+  $('fsB').innerHTML=`<div class="ab-x"><p>Three bars. Fill as much as you can, every day. Stack good days.</p>
   ${bar('Training',88)}${bar('Nutrition',62)}${bar('Sleep',40)}
   <p class="ab-m">Three bars, one stack. Small actions compound into momentum.</p></div>
   <button type="button" class="bq-why" data-bm="intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Watch the why</button>`;} // 20-12: the intro lives here now, not under Boost
