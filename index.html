@@ -2102,7 +2102,7 @@ function checksHTML(d){const M=MODS[mod];let h='';
   return h;}
 // ---------- scores (0-100): what you did vs what your plan asks, per module and in total ----------
 // A day's value: Training 1 if trained; Food = share of ticks done (water counts as one, up to the goal); Sleep = share of ticks.
-const WEIGHT={training:40,food:30,sleep:30};
+const WEIGHT={training:30,food:40,sleep:30}; // 20-12: nutrition weighs most (weight goal)
 // the basics make 100 (Food: water, breakfast, lunch, dinner); bonus actions add +5 each on top
 function frac(m,d){const M=MODS[m];
   if(m==='training')return has(d,'Training')?1:0;
@@ -2168,6 +2168,11 @@ function trainWeeks(){const st=startOf('training');if(!st||!pwOf('training'))ret
 function asFriend(f,fn){const keep=S;S={settings:{daysPerWeek:String(f.plan||''),goalStart:f.goalStart||null},actions:(f.trained||[]).map(d=>({date:d,action:'Training'})),weight:[],modules:['training'],friends:[]};try{return fn();}finally{S=keep;}}
 function trainStats(p){const [a,b]=period(p,todayIso,'training'),[cc,g,c]=startOf('training')?trainCount(a,b):[0,0,0],w=trainWeeks();
   return {c,g,pct:g?Math.round(100*cc/g):0,streak:w.streak,best:w.best,on:w.on,total:w.total};}
+// 20-12: a day's training score = on schedule this week (Mon..k): done vs planned so far (rounded down); a rest day within the plan = 100
+function trainOnSchedule(k){const pw=pwOf('training');if(!pw)return null;let st=startOf('training');if(!st||k<st)return null;
+  const mon=iso(mondayOf(parse(k))),idx=Math.round((parse(k)-parse(mon))/864e5)+1,exp=Math.floor(pw*idx/7);
+  let c=0;for(let d=mon;d<=k;d=addD(d,1))if(has(d,'Training'))c++;
+  return exp<=0?100:Math.min(100,Math.round(100*c/exp));}
 function totalScore(sc){let w=0,t=0;Object.entries(sc).forEach(([m,v])=>{const p=planPct(m,v);if(p!=null){w+=WEIGHT[m];t+=WEIGHT[m]*p;}});return w?Math.round(t/w):null;}
 // period [a,b] for day/week/month/year containing date k (training's 'day' uses the week so far: rest days aren't failures)
 function period(p,k,m){const d=parse(k);
@@ -2177,7 +2182,7 @@ function period(p,k,m){const d=parse(k);
   return [d.getFullYear()+'-01-01',d.getFullYear()+'-12-31'];}
 const prevKey=(p,k)=>{const d=parse(k);if(p==='day')d.setDate(d.getDate()-1);else if(p==='week')d.setDate(d.getDate()-7);else if(p==='month')d.setMonth(d.getMonth()-1,Math.min(d.getDate(),28));else d.setFullYear(d.getFullYear()-1);return iso(d);};
 // Day: training done = 100, a rest day leaves training out of the total (not a failure)
-function scoresAt(p,k){const sc={};userMods().forEach(m=>{if(p==='day'&&m==='training'){if(startOf(m)&&has(k,'Training'))sc[m]=100;return;}const [a,b]=period(p,k,m);sc[m]=modScore(m,a,b);});return sc;}
+function scoresAt(p,k){const sc={};userMods().forEach(m=>{if(p==='day'&&m==='training'){if(startOf(m))sc[m]=trainOnSchedule(k);return;}const [a,b]=period(p,k,m);sc[m]=modScore(m,a,b);});return sc;}
 // what holds a module back in the period: its weakest action
 function weakest(m,a,b){const M=MODS[m],st=startOf(m);if(!st)return 'Not started yet';
   const from=a>st?a:st,to=b<todayIso?b:todayIso;if(from>to)return '';
