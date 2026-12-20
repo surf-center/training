@@ -1168,6 +1168,10 @@ dialog.full,.fsheet{scrollbar-width:none}dialog.full::-webkit-scrollbar,.fsheet:
 .bst-o{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:22px 20px;border-radius:18px;background:var(--surface2);-webkit-tap-highlight-color:transparent}
 .bst-o b{font-size:22px;font-weight:900;letter-spacing:-.4px;color:var(--text)}.bst-o span{font-size:13px;font-weight:600;color:var(--muted)}
 .bst-o:active{transform:scale(.98)}
+.bq{margin:-8px -6px 0}.bq .q-slide{min-height:230px;padding:20px 8px 12px}.bq .q-slide p{font-size:27px}.bq .q-dots{padding:2px 0 14px}
+.bq-none{margin:4px 0 16px;color:var(--muted);font-size:14px;font-weight:600;text-align:center}
+.bq-why{all:unset;cursor:pointer;display:flex;align-items:center;gap:7px;width:max-content;margin:2px auto 0;padding:9px 16px;border-radius:999px;background:var(--surface2);color:var(--muted);font-size:13px;font-weight:800;-webkit-tap-highlight-color:transparent}
+.bq-why svg{width:12px;height:12px;fill:currentColor}.bq-why:active{transform:scale(.97)}
 dialog.full{width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;margin:0!important;border-radius:0!important;border:none!important;background:var(--bg);padding:calc(18px + env(safe-area-inset-top)) max(20px,calc(50vw - 300px)) calc(20px + env(safe-area-inset-bottom))!important;animation:sheetUp .3s cubic-bezier(.2,.8,.2,1)}
 dialog.full h3{font-size:26px!important;margin:4px 0 14px!important}
 dialog.full #dlgForm .set-sec{background:var(--surface);border-radius:18px;padding:16px!important;margin-bottom:12px}
@@ -2334,7 +2338,14 @@ function renderSheet(){if(!sheetMod)return;$('fsIc').classList.toggle('rnd',shee
   if(sheetMod==='about'){renderAbout();return;}
   if(sheetMod==='coach'){renderCoachSheet();return;}
   if(sheetMod==='boost'){const Q=(S.quotes||[]).length;$('fsIc').innerHTML='<svg viewBox="0 0 24 24"><path d="M13.2 2.8 5.6 13.2h6l-1.2 8 7.6-10.4h-6z"/></svg>';$('fsT').textContent='Boost';$('fsSc').innerHTML='<i>A quick lift</i>';
-    $('fsB').innerHTML=`<div class="bst">${Q?`<button type="button" class="bst-o" data-bm="quotes"><b>Quotes</b></button>`:''}<button type="button" class="bst-o" data-bm="intro"><b>Why</b></button></div>`;return;}
+    // 20-12: the quotes straight away (swipe, a fresh order each time), the intro video behind a small button underneath
+    const QQ=(S.quotes||[]).filter(Boolean).map(q=>[Math.random(),q]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    $('fsB').innerHTML=(QQ.length?`<div class="bq"><div class="q-track" id="bqTrack">${QQ.map(q=>`<div class="q-slide"><p>${esc(q)}</p></div>`).join('')}</div>${QQ.length>1?`<div class="q-dots" id="bqDots">${QQ.map((_,i)=>`<button type="button" aria-label="Quote ${i+1}" data-bq="${i}"${i?'':' class="on"'}></button>`).join('')}</div>`:''}</div>`:'<p class="bq-none">No quotes yet. Add them in Settings.</p>')
+      +'<button type="button" class="bq-why" data-bm="intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Watch the why</button>';
+    const t=$('bqTrack'),dots=$('bqDots');
+    if(t&&dots){t.onscroll=()=>{const i=Math.round(t.scrollLeft/t.clientWidth);dots.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i));};
+      dots.onclick=e=>{const b=e.target.closest('[data-bq]');if(b)t.scrollTo({left:+b.dataset.bq*t.clientWidth,behavior:'smooth'});};}
+    return;}
   const m=sheetMod,keep=mod;mod=m;
   try{const v=dayVal(m,homeDay);$('fsIc').innerHTML=`<svg viewBox="0 0 24 24">${MODS[m].icon}</svg>`;$('fsT').textContent=MODS[m].label;
     if(m==='training'){const mon=iso(mondayOf(new Date())),n=[...Array(7)].filter((_,i)=>has(addD(mon,i),'Training')).length,pw=pwOf('training'),on=has(homeDay,'Training');
@@ -2983,7 +2994,7 @@ document.addEventListener('click',e=>{
   const io=e.target.closest('[data-insopen]');if(io){openIns(io.dataset.insopen);return;}
   if(e.target.closest('#ibX')){closeIns();return;}
   if(e.target.closest('#fsX')){closeSheet();return;}
-  const fsb=e.target.closest('#fsB');if(fsb&&sheetMod){const m=sheetMod,was=hDone(m);setTimeout(()=>{if(!was&&hDone(m))setTimeout(()=>{if(sheetMod===m)closeSheet();},800);},0);}
+  const fsb=e.target.closest('#fsB');if(fsb&&MODS[sheetMod]){ /* only habit sheets close themselves when done (not Boost, coach or about) */const m=sheetMod,was=hDone(m);setTimeout(()=>{if(!was&&hDone(m))setTimeout(()=>{if(sheetMod===m)closeSheet();},800);},0);}
   const hh0=e.target.closest('[data-hblk]');if(hh0&&ov&&homeIn()){openSheet(hh0.dataset.hblk);return;}
   const hh=e.target.closest('[data-hblk]');if(hh&&itot()){insView=hh.dataset.hblk;insTot=false;try{localStorage.setItem('training.instot','0')}catch(x){}mod=hh.dataset.hblk;try{localStorage.setItem('training.mod',mod)}catch(x){}render();scrollTo({top:0,behavior:'smooth'});return;}
   if(hh){const m=hh.dataset.hblk;hSel={day:todayIso,m:hOpen()===m?null:m};renderHome();return;}
