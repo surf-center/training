@@ -3200,11 +3200,11 @@ function openSettings(){if(!auth)return askLogin();
 // 20-12: small Stack logo at the bottom of Settings; tap = what Stack means, with the bars of the logo
 const STACK_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="3" rx="1.5" class="tk"/><rect x="4" y="6" width="13" height="3" rx="1.5"/><rect x="4" y="10.5" width="16" height="3" rx="1.5" class="tk"/><rect x="4" y="10.5" width="9.5" height="3" rx="1.5"/><rect x="4" y="15" width="16" height="3" rx="1.5" class="tk"/><rect x="4" y="15" width="11" height="3" rx="1.5"/></svg>';
 $('stackBtn').innerHTML=STACK_SVG; // 20-12: Stack button in the header, next to Boost
-function renderAbout(){$('fsIc').innerHTML=STACK_SVG;$('fsT').textContent='Stack';$('fsSc').innerHTML='<i>Small habits, stacked daily</i>';
+function renderAbout(){$('fsIc').innerHTML=STACK_SVG;$('fsT').textContent='Stack';$('fsSc').innerHTML='<i>Small actions, stacked daily</i>';
   const bar=(l,w)=>`<div class="ab-r"><span class="ab-l">${l}</span><i class="ab-b"><b style="width:${w}%"></b></i></div>`;
   $('fsB').innerHTML=`<div class="ab-x"><p>Three bars. Fill each a little every day.<br>Stack good days up.</p>
   ${bar('Training',88)}${bar('Nutrition',62)}${bar('Sleep',40)}
-  <p class="ab-m">Three bars, one stack.</p></div>
+  <p class="ab-m">Three bars, one stack. Small actions compound into momentum.</p></div>
   <button type="button" class="bq-why" data-bm="intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Watch the why</button>`;} // 20-12: the intro lives here now, not under Boost
 // list with rows (×) and an add field with a plus: what you add shows straight away
 function setRow(n,it,ml,isNew){return `<div class="set-f${isNew?' new':''}"><input name="${n}" maxlength="${ml}" value="${esc(it.v)}">${it.st?`<span class="${it.ok?'ok':''}">${it.st}</span>`:''}<button type="button" class="set-rm" data-rm aria-label="Remove">×</button></div>`;}
@@ -3393,7 +3393,7 @@ function playIntro(force){
 // log in once per device: name + password from the sheet's Users tab -> token kept on this device
 function askLogin(msg){const dlg=$('dlg'),f=$('dlgForm');if(dlg.open)return;
   // own login form: Enter logs in (the generic dialog would treat Enter as Cancel), stays open while logging in
-  f.innerHTML=`<div class="lg"><img src="icons/icon-192.png?v=stack" alt=""><h3>Stack</h3><p class="lg-why">Small habits, stacked daily.</p>
+  f.innerHTML=`<div class="lg"><img src="icons/icon-192.png?v=stack" alt=""><h3>Stack</h3><p class="lg-why">Small actions, stacked daily.</p>
     <label>Name</label><input name="name" maxlength="30" autocomplete="username" autocapitalize="words" autocorrect="off" spellcheck="false" value="${auth?auth.name:(ls.get('training.lastName','')||'')}">
     <label>Password</label><input name="pw" type="password" maxlength="40" autocomplete="current-password">
     <p class="lerr" style="color:var(--warn);font-weight:600;min-height:1.2em;margin:10px 0 0">${msg||''}</p>
