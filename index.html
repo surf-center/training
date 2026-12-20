@@ -1523,7 +1523,7 @@ html body.itot .chart-tog{width:32px!important;height:32px!important}
 /* Coach v6 (06-12): minimal, foldable */
 #ovCoach.ov-coach{padding:14px 16px!important}
 .c6-h{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;width:100%;padding:0;background:none;border:0;font:inherit;text-align:left;color:var(--text);cursor:pointer}
-.c6-t{font-size:14.5px;font-weight:800;line-height:1.3}
+.c6-t{font-size:14.5px;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .c6-i{width:16px;height:16px;margin-top:1.5px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .c6-c{width:16px;height:16px;margin-top:1.5px;fill:none;stroke:var(--muted);stroke-width:2;transition:transform .2s}
 .ov-coach.open .c6-c{transform:rotate(180deg)}
@@ -2344,19 +2344,19 @@ function coachMsg(){const D=coachData(),W=D.w,F=D.f,Sl=D.s,T=D.t,L=D.L,k1=v=>(v>
   let head='',why='',rows=[],acts=[],note='',mine=false,status='';
   if(W)status=W.done?'Goal reached':W.behind?'Behind pace':'On track';
   const stick=won&&W&&W.behind&&!lv&&!fuelGap&&!sleepGap;
-  if(lv){mine=true;head=`${lv.lbl} is your lever. You're missing it.`;
+  if(lv){mine=true;head=`${lv.lbl} is your lever.`;
     why=`Your weeks with ${lv.lbl.toLowerCase()}: ${k1(lv.eff)} kg/wk faster growth.`;
     if(lv.k==='sleep'){rows=[sleepRow()];note='Lights out by 23:00';}else{rows=[foodRow(lv.c)];acts=tick(lv.c);}}
   else if(fuelGap&&(!sleepGap||F.top[0].w>=4)){const g=F.top.slice(0,2);
-    head=`${g[0].lbl} is holding you back.`; // only the biggest gap; the others show when opened
+    head=`${g[0].lbl} holds you back.`; // only the biggest gap; the others show when opened
     why=g[0].it==='Water'?`Water drives training and recovery${xOn().includes('Creatine')?', and creatine needs it':''}. Drink between meals, not with them.`
       :hard?`You trained ${T.c}× last week. Missed meals cost growth.`:'Missed meals are missed growth.';
     rows=g.map(foodRow);g.forEach(x=>acts.push(...tick(x)));}
-  else if(sleepGap){head=`Sleep is holding you back.`;why='Muscle grows while you sleep.';rows=[sleepRow()];note='Lights out by 23:00';}
-  else if(stick){mine=true;head=`Keep ${won.lbl.toLowerCase()} going. The scale follows.`;why=`Your weeks with ${won.lbl.toLowerCase()}: ${k1(won.eff)} kg/wk. Give it 1–2 weeks.`;rows=[foodRow(won.c)];acts=tick(won.c);}
-  else if(W&&W.behind&&F&&F.solid){head='Habits done. Portions too small.';why=hard?`You trained ${T.c}× last week: eat for it.`:'The ticks are there, the amount is not.';note='One extra handful each meal';}
-  else if(F&&F.gaps.some(g=>g.miss>=1)){const g=F.gaps[0];head=`${g.lbl}: not every day yet.`;why='Close to perfect. Finish the job.';rows=[foodRow(g)];acts=tick(g);}
-  else if(F||Sl){head='Next level: one extra snack a day.';why='Everything is ticked. More fuel, more growth.';note='One extra snack';}
+  else if(sleepGap){head=`Sleep holds you back.`;why='Muscle grows while you sleep.';rows=[sleepRow()];note='Lights out by 23:00';}
+  else if(stick){mine=true;head=`Keep ${won.lbl.toLowerCase()} going.`;why=`Your weeks with ${won.lbl.toLowerCase()}: ${k1(won.eff)} kg/wk. Give it 1–2 weeks.`;rows=[foodRow(won.c)];acts=tick(won.c);}
+  else if(W&&W.behind&&F&&F.solid){head='Portions too small.';why=hard?`You trained ${T.c}× last week: eat for it.`:'The ticks are there, the amount is not.';note='One extra handful each meal';}
+  else if(F&&F.gaps.some(g=>g.miss>=1)){const g=F.gaps[0];head=`${g.lbl}: not daily yet.`;why='Close to perfect. Finish the job.';rows=[foodRow(g)];acts=tick(g);}
+  else if(F||Sl){head='Next: one extra snack a day.';why='Everything is ticked. More fuel, more growth.';note='One extra snack';}
   return {head,why,rows,acts,note:note,W,status,mine,well:coachWell(D,won),learn:L.ready?(mine?`From ${L.weeks} weeks of your own data`:''):`Learning your patterns · ${Math.min(L.weeks,C_NEED)}/${C_NEED} weeks`};}
 const COACH_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>';
 // Coach v6 (06-12): folded = one line to improve (→) + one line that goes well (✓); open = dots, today's tick, the rest
@@ -2383,7 +2383,9 @@ function renderCoach(){const el=$('ovCoach');if(!el)return;
     +(open?rows:'')
     +(open&&good.length?good.join(''):'')
     +(open?`<div class="c6-x">${c.why?`<p>${c.why}${c.status?` · ${c.status.toLowerCase()}`:''}</p>`:''}${bar}${c.learn?`<p class="c6-m">${c.learn}</p>`:''}</div>`:'');
-  el.hidden=false;}
+  el.hidden=false;
+  // coach headline stays on one line: shrink the font until it fits (min 12px)
+  const t=el.querySelector('.c6-t');if(t){t.style.fontSize='';let f=parseFloat(getComputedStyle(t).fontSize);while(t.scrollWidth>t.clientWidth+1&&f>12){f-=.5;t.style.fontSize=f+'px';}}}
 function renderHome(){$('homeIn').hidden=true;if((!ov&&!itot())||!hLast)return;const {sc,P,K}=hLast,o=null,el=$('ovRows');renderSheet();
   el.innerHTML=userMods().map(m=>hRow(m,sc[m],P,K,m===o)).join('');
   // no replay of the fade-in when only the content of the open block changed
