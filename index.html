@@ -32,6 +32,7 @@
 /* dark: ticked Nutrition boxes soft blue with a check, open ones quiet grey */
 :root[data-theme="dark"] .pill{background:var(--surface2);color:var(--muted)}:root[data-theme="dark"] .pill.on{background:var(--accent-soft);color:var(--accent)}:root[data-theme="dark"] .pill.on span::before{content:"✓";margin-right:7px}
 :root[data-theme="dark"]{color-scheme:dark}
+.themebtn[hidden]{display:none!important}
 .themebtn{border:none;background:var(--surface);color:var(--text2);width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.06);flex:none}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -1558,7 +1559,7 @@ html body.itot .chart-tog{width:32px!important;height:32px!important}
 .xblocks.n1{grid-template-columns:1fr}.xblocks.n1 .xb{height:auto;padding:12px 14px;border-radius:13px}.xblocks.n1 .xb{justify-content:flex-start;gap:12px}.xblocks.n1 .xb span{flex:1;font-size:15px}.xblocks.n1 .xb.on .mrow-i{stroke:var(--text)}.xblocks.n1 .xb i{width:24px;height:24px;box-shadow:inset 0 0 0 1.8px var(--muted2)}.xblocks.n1 .xb i svg{width:14px;height:14px}
 /* 4: coach header gets a tile like the rows above; lines below line up with the text */
 .c6-h{align-items:center;gap:12px}.c6-h .c6-c{margin-top:0}
-.c6-tile{width:30px;height:30px;border-radius:10px;background:var(--surface2);display:grid;place-items:center}.c6-tile .c6-i{margin:0}
+.c6-tile{width:30px;height:30px;border-radius:10px;background:var(--surface2);display:grid;place-items:center}.c6-tile .c6-i{margin:0}.c6-tile .c6-i.coach{width:18px;height:18px;stroke-width:2.1}
 .ov-coach .c6-l{grid-template-columns:30px 1fr;gap:12px}.ov-coach .c6-l .c6-i{justify-self:center}
 .ov-coach .c6-b,.ov-coach .c6-x{padding-left:42px}
 @media (min-width:381px){.c6-tile{width:34px;height:34px;border-radius:11px}.ov-coach .c6-l{grid-template-columns:34px 1fr}.ov-coach .c6-b,.ov-coach .c6-x{padding-left:46px}}
@@ -1615,7 +1616,7 @@ body.hin.ov .ov-delta .dp{font-weight:500}
 <body>
 <div class="wrap">
   <header>
-    <div class="hdr-me"><button type="button" class="me-av" id="meAv" hidden aria-label="Profile photo"></button><div>
+    <div class="hdr-me"><button type="button" class="me-av" id="meAv" hidden aria-label="Settings"></button><div>
       <div class="hello" id="hello" hidden></div>
       <h1><button class="who" id="who" title="Account">Core</button><span class="live" id="live" hidden role="status" aria-label="Sync status"></span></h1>
       <div class="sync" hidden><span class="dot" id="dot"></span><span id="syncText">Local</span></div>
@@ -1651,7 +1652,6 @@ body.hin.ov .ov-delta .dp{font-weight:500}
 
   <!-- Coach (06-12): own small card under Today, icon + one line; tap = why + action -->
   <div class="card ov-coach" id="ovCoach" hidden></div>
-  <div class="card ov-wk" id="ovWkRow" hidden></div>
 
   <!-- Friends (part of the Score tab): training only (days, plan, consistency); 1v1 with one friend, a ranking with more -->
   <div class="card" id="friendCard" hidden>
@@ -1783,7 +1783,7 @@ function pickPhoto(){const i=document.createElement('input');i.type='file';i.acc
       setPhoto(d);}catch(e){setSync('err','Could not read that photo');}};
   i.click();}
 function setPhoto(d){S.photo=d;showWho();if($('setAv'))$('setAv').innerHTML=avHTML(auth.name,d);const rm=$('setAvRm');if(rm)rm.hidden=!d;save({type:'photo',photo:d});}
-function showWho(){const a=$('meAv');a.hidden=!auth;if(auth)a.innerHTML=avHTML(auth.name,S&&S.photo);const w=$('who');w.textContent=auth?auth.name:'Log in';w.classList.toggle('out',!auth);const g=$('hello');g.hidden=!auth;g.textContent=auth?greet():'';$('live').hidden=!auth;}
+function showWho(){const a=$('meAv');a.hidden=!auth;$('setBtn').hidden=!!auth;if(auth)a.innerHTML=avHTML(auth.name,S&&S.photo);const w=$('who');w.textContent=auth?auth.name:'Log in';w.classList.toggle('out',!auth);const g=$('hello');g.hidden=!auth;g.textContent=auth?greet():'';$('live').hidden=!auth;}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&auth)$('hello').textContent=greet();});
 function logout(){auth=null;try{localStorage.removeItem(LS_AUTH)}catch(e){}S={settings:{},weight:[],actions:[]};showWho();render();}
 
@@ -2209,7 +2209,7 @@ function renderOverview(){$('homeIn').hidden=true;if(!ov&&!itot())return;
   const dTxt=(v,pv)=>v==null||pv==null?'':`<span class="dl ${v-pv>=0?'up':'dn'}">${v-pv>=0?'+':''}${v-pv}</span>`;
   $('ovRows').classList.remove('compact');$('ovNote').hidden=true;
   hLast={sc,P,K};renderHome();
-  renderCoach();renderWkRow();
+  renderCoach(); // week row removed 20-12: Insights already shows the week, nicer
   document.body.classList.toggle('pastend',homeDay<=addD(todayIso,-6));
   // trend: total per week, last 12 weeks
   const wk=[];for(let i=11;i>=0;i--){const k=addD(iso(mondayOf(new Date())),-7*i);wk.push(totalScore(scoresAt('week',k)));}
@@ -2348,7 +2348,7 @@ function coachMsg(){const D=coachData(),W=D.w,F=D.f,Sl=D.s,T=D.t,L=D.L,k1=v=>(v>
     why=`Your weeks with ${lv.lbl.toLowerCase()}: ${k1(lv.eff)} kg/wk faster growth.`;
     if(lv.k==='sleep'){rows=[sleepRow()];note='Lights out by 23:00';}else{rows=[foodRow(lv.c)];acts=tick(lv.c);}}
   else if(fuelGap&&(!sleepGap||F.top[0].w>=4)){const g=F.top.slice(0,2);
-    head=g.length>1?`${g[0].lbl} and ${g[1].lbl.toLowerCase()} are holding you back.`:`${g[0].lbl} is holding you back.`;
+    head=`${g[0].lbl} is holding you back.`; // only the biggest gap; the others show when opened
     why=g[0].it==='Water'?`Water drives training and recovery${xOn().includes('Creatine')?', and creatine needs it':''}. Drink between meals, not with them.`
       :hard?`You trained ${T.c}× last week. Missed meals cost growth.`:'Missed meals are missed growth.';
     rows=g.map(foodRow);g.forEach(x=>acts.push(...tick(x)));}
@@ -2371,7 +2371,7 @@ function renderCoach(){const el=$('ovCoach');if(!el)return;
   const show=homeIn()&&ov&&!ovDay&&!itot()&&homeDay===todayIso;if(!show){el.hidden=true;return;}
   const c=coachMsg();if(!c.head){el.hidden=true;return;}
   const open=!!UI.coach;el.classList.toggle('open',open);
-  const P={imp:'M5 12h13M13 7l5 5-5 5',ok:'M6 12.5l4 4 8-9',up:'M12 19V5M6 11l6-6 6 6',dn:'M12 5v14M6 13l6 6 6-6'},sv=t=>`<svg class="c6-i ${t}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[t]}"/></svg>`;
+  const P={coach:'M12 4.2a3.6 3.6 0 1 1 0 7.2a3.6 3.6 0 1 1 0-7.2zM4.8 20.2a7.2 7.2 0 0 1 14.4 0',imp:'M5 12h13M13 7l5 5-5 5',ok:'M6 12.5l4 4 8-9',up:'M12 19V5M6 11l6-6 6 6',dn:'M12 5v14M6 13l6 6 6-6'},sv=t=>`<svg class="c6-i ${t}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[t]}"/></svg>`;
   const ups=c.well.filter(w=>w.up).slice(0,2).map(w=>[sv('up'),w.t]),st=c.well.filter(w=>!w.up).map(w=>w.t).slice(0,3),lc=x=>x.toLowerCase();
   if(st.length)ups.push([sv('ok'),st.length>1?st[0]+(st.length>2?', '+st.slice(1,-1).map(lc).join(', '):'')+' and '+lc(st[st.length-1]):st[0]]);
   const good=ups.map(([i,t])=>`<div class="c6-l ok">${i}<span>${t}</span></div>`);
@@ -2379,9 +2379,9 @@ function renderCoach(){const el=$('ovCoach');if(!el)return;
   const rows=c.rows.map(r=>`<div class="c6-l dn">${sv('dn')}<span>${r.lbl} ${r.n}/${r.d}</span></div>`).join('')+(c.note?`<div class="c6-l dn">${sv('imp')}<span>${c.note}</span></div>`:'');
   let bar='';if(c.W&&c.W.need&&!c.W.done){const r=Math.max(0,Math.min(1,c.W.pace/c.W.need)),f=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1);
     bar=`<div class="c6-p"><span>${f(c.W.pace)}</span><i><b style="width:${Math.round(r*100)}%"></b></i><span>${f(c.W.need)} kg/wk</span></div>`;}
-  el.innerHTML=`<button type="button" class="c6-h" data-coachtog aria-expanded="${open}"><span class="c6-tile">${sv('imp')}</span><span class="c6-t">${c.head}</span><svg class="c6-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`
+  el.innerHTML=`<button type="button" class="c6-h" data-coachtog aria-expanded="${open}"><span class="c6-tile">${sv('coach')}</span><span class="c6-t">${c.head}</span><svg class="c6-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`
     +(open?rows:'')
-    +(good.length?(open?good.join(''):good[0]):'')
+    +(open&&good.length?good.join(''):'')
     +(open?`<div class="c6-x">${c.why?`<p>${c.why}${c.status?` · ${c.status.toLowerCase()}`:''}</p>`:''}${bar}${c.learn?`<p class="c6-m">${c.learn}</p>`:''}</div>`:'');
   el.hidden=false;}
 function renderHome(){$('homeIn').hidden=true;if((!ov&&!itot())||!hLast)return;const {sc,P,K}=hLast,o=null,el=$('ovRows');renderSheet();
@@ -3255,7 +3255,8 @@ function askLogin(msg){const dlg=$('dlg'),f=$('dlgForm');if(dlg.open)return;
       btn.disabled=false;btn.textContent='Log in';setSync('err','Not logged in');f.pw.select();}};
   dlg.onclose=()=>{f.onsubmit=null;};
   dlg.returnValue='';dlg.showModal();setTimeout(()=>(f.name.value?f.pw:f.name).focus(),50);}
-$('meAv').onclick=()=>{if(auth)pickPhoto();};
+// tap your photo = Settings (photo, reminders, appearance…); the gear only shows when logged out
+$('meAv').onclick=()=>{if(auth)$('setBtn').click();};
 $('who').onclick=()=>{if(!auth)return askLogin();
   dialog(`<h3>${auth.name}</h3><p>Logged in on this device. Log out to switch to another person.</p>`,()=>{logout();askLogin();},'Log out');};
 // old single-PIN setup: clean up
