@@ -3161,13 +3161,17 @@ function wireRem(){const cn=$('coachName');if(cn)cn.onchange=()=>{const v=cn.val
   document.querySelectorAll('[data-rem]').forEach(i=>i.onchange=()=>{if(S.push)setReminders(true,remRead());});
   $('remAll').onclick=async()=>{const st=$('remSt'),b=$('remAll');b.disabled=true;
     // iPhone hides notifications while the app is open: count down, lock your phone, then the server sends all 6
+    // start sending right away: the server needs ~10 s, so the examples land after the countdown, on a locked phone.
+    // Locking suspends the app and cuts its own request ("Load failed"), while the server still sends: say so instead of an error.
+    const send=(async()=>{const a=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'pushex',name:auth.name,token:auth.token})}).then(r=>r.json());
+      if(!a.ok)throw new Error(a.error||'Error');
+      return fetch(PUSH_URL+'/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:auth.name,token:auth.token})}).then(r=>r.json());})();
+    send.catch(()=>{});
     try{for(let n=5;n>0;n--){st.textContent='Lock your phone now… '+n;await new Promise(r=>setTimeout(r,1000));}
       st.textContent='Sending…';
-      const a=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'pushex',name:auth.name,token:auth.token})}).then(r=>r.json());
-      if(!a.ok)throw new Error(a.error||'Error');
-      const j=await fetch(PUSH_URL+'/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:auth.name,token:auth.token})}).then(r=>r.json());
-      st.textContent=j.ok?'Sent 6 examples.':'Not sent ('+(j.result||[]).join(', ')+')';}
-    catch(e){st.textContent='Not sent: '+e.message;}finally{b.disabled=false;}};
+      const j=await send;
+      st.textContent=j.ok?'Sent '+(j.result||[]).length+' examples.':'Not sent ('+(j.result||[]).join(', ')+')';}
+    catch(e){st.textContent=e instanceof TypeError?'Sent. Check your lock screen.':'Not sent: '+e.message;}finally{b.disabled=false;}};
   $('remTest').onclick=async()=>{const st=$('remSt');st.textContent='Sending…';
     try{const r=await fetch(PUSH_URL+'/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:auth.name,token:auth.token})});const j=await r.json();
       st.textContent=j.ok?'Sent. Check your lock screen.':'Not sent ('+(j.result||[]).join(', ')+')';}catch(e){st.textContent='Not sent';}};}
