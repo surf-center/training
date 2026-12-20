@@ -1897,7 +1897,11 @@ function refresh(force){
       // a save started meanwhile (or user switched): its answer is newer, drop this one
       if(gen!==saveGen||saving||auth!==a)return;
       setData(j);lastSync=Date.now();setSync('ok','Connected to Google');
-    }catch(e){setSync('err','Sheet unreachable: '+e.message);if(/log in/i.test(e.message)){logout();setTimeout(askLogin,300);}}
+    }catch(e){setSync('err','Sheet unreachable: '+e.message);
+      // 20-12: a single 'Please log in' can be a server hiccup: check once more after 4 s with the same token before logging out
+      if(/log in/i.test(e.message)&&auth===a){setTimeout(async()=>{if(auth!==a)return;try{const r2=await fetch(API_URL+'?name='+encodeURIComponent(a.name)+'&token='+encodeURIComponent(a.token),{cache:'no-store'});const j2=await r2.json();
+        if(j2.ok){if(auth===a){setData(j2);lastSync=Date.now();setSync('ok','Connected to Google');render();}return;}
+        if(/log in/i.test(j2.error||'')&&auth===a){logout();setTimeout(()=>askLogin('Your login has expired. Please log in again.'),300);}}catch(e3){}},4000);}}
     finally{refreshing=null;}
     render();
   })();
