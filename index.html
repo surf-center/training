@@ -1032,6 +1032,7 @@ body.has-tabbar .wrap{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
 
 /* ===== bolder pass: heavier type, bigger numbers, filled surfaces ===== */
 header h1{font-size:30px!important;letter-spacing:-.7px}
+header h1{font-size:24px!important;letter-spacing:-.4px!important}header .me-av{width:40px!important;height:40px!important}
 @media (max-width:600px){header h1{font-size:28px!important}}
 #todayCard>.label{padding:20px 22px}
 #todayCard>.label .ttl{font-size:20px;font-weight:900;letter-spacing:-.4px}
@@ -1597,7 +1598,7 @@ html body.itot .chart-tog{width:32px!important;height:32px!important}
 .cs-h{font-size:20px;font-weight:800;margin:0 0 4px;line-height:1.25}.cs-why{margin:0 0 6px;color:var(--muted);font-weight:500;font-size:14px}
 .cs h4{margin:24px 0 10px;font-size:15px;font-weight:800;letter-spacing:0;text-transform:none;color:var(--text)}
 .cs-r{padding:12px 0;border-top:1px solid var(--border)}.cs-r:first-of-type{border-top:0;padding-top:0}
-.cs-t{display:flex;align-items:center;gap:8px;font-size:15px}.cs-t b{font-weight:800}.cs-t span{margin-left:auto;font-weight:700}.cs-t em{font-style:normal;font-weight:500;color:var(--muted)}
+.cs-t{display:flex;align-items:center;gap:8px;font-size:15px}.cs-t b{font-weight:800}.cs-t span{margin-left:auto;font-weight:600;font-size:13.5px;color:var(--muted)}.cs-t em{font-style:normal;font-weight:500;color:var(--muted)}
 .cs-bd{width:22px;height:22px;border-radius:50%;background:var(--surface2);display:inline-grid;place-items:center;flex:none;margin-left:0!important}.cs-bd .c6-i{width:13px;height:13px;margin:0}
 .cs-y{margin:3px 0 0 0;font-size:13px;color:var(--muted);font-weight:500}
 .cs-g{display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px;align-items:center;margin:10px 0 0 0;justify-items:center}
@@ -1862,7 +1863,8 @@ function pickPhoto(){const i=document.createElement('input');i.type='file';i.acc
   i.click();}
 function setPhoto(d){S.photo=d;showWho();if($('setAv'))$('setAv').innerHTML=meAvHTML(d);const rm=$('setAvRm');if(rm)rm.hidden=!d;save({type:'photo',photo:d});}
 function showWho(){const a=$('meAv'),ph=!!(S&&S.photo);a.hidden=!auth||!ph;$('setBtn').hidden=!!auth&&ph; // 20-12: no photo = no profile circle; the gear opens Settings
-  if(auth)a.innerHTML=meAvHTML(S&&S.photo);const w=$('who');w.textContent=auth?auth.name:'Log in';w.classList.toggle('out',!auth);const g=$('hello');g.hidden=!auth;g.textContent=auth?greet():'';$('live').hidden=!auth;}
+  if(auth)a.innerHTML=meAvHTML(S&&S.photo);const w=$('who');w.textContent=auth?auth.name:'Log in';w.classList.toggle('out',!auth);const g=$('hello');g.hidden=true; // 20-12: no greeting, calmer header
+  g.textContent=auth?greet():'';$('live').hidden=!auth;}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&auth)$('hello').textContent=greet();});
 function logout(){auth=null;try{localStorage.removeItem(LS_AUTH)}catch(e){}S={settings:{},weight:[],actions:[]};showWho();render();}
 
@@ -2435,7 +2437,7 @@ function coachMsg(){const D=coachData(),W=D.w,F=D.f,Sl=D.s,T=D.t,L=D.L,k1=v=>(v>
   const fuelGap=F&&F.top.length&&F.top[0].w>=2.5,sleepGap=Sl&&(Sl.bad||Sl.rate>=.4);
   const foodRow=g=>({lbl:g.lbl,days:F.ds.map(d=>cDone(d,g.it)),n:g.n,d:F.days,prev:g.prev,now:g.now,ds:F.ds,why:g.it==='Water'?'Water drives training and recovery.':EXTRAS.includes(g.it)?'An extra: nice on top of the basics.':'Every missed meal is missed growth.'}),sleepRow=()=>({lbl:'Good sleep',days:Sl.ds.map(d=>rateOf(d)>=4),n:Sl.good,d:Sl.ds.length,prev:Sl.prev,now:Sl.now,ds:Sl.ds,why:'Muscle grows while you sleep.'});
   const tick=g=>!has(todayIso,g.it)?[g]:[];
-  const TR=D.tr,trainGap=TR&&(TR.rate>=.5||(TR.month===0&&TR.mday>=5)),trainRow=()=>({lbl:'Training',days:TR.ds.map(d=>has(d,'Training')),n:TR.n,d:TR.need,prev:TR.prev,now:TR.now,ds:TR.ds,why:''});
+  const TR=D.tr,trainGap=TR&&(TR.rate>=.5||(TR.month===0&&TR.mday>=5)),trainRow=()=>({lbl:'Training',plan:TR.plan,days:TR.ds.map(d=>has(d,'Training')),n:TR.n,d:TR.need,prev:TR.prev,now:TR.now,ds:TR.ds,why:''});
   let head='',why='',rows=[],acts=[],note='',mine=false,status='';
   if(W)status=W.done?'Goal reached':W.behind?'Behind pace':'On track';
   const stick=won&&W&&W.behind&&!lv&&!fuelGap&&!sleepGap;
@@ -2504,7 +2506,9 @@ function renderCoachSheet(){const c=coachMsg();if(!c.head){closeSheet();return;}
     const d=r.days||[],ds=r.ds||[],on={};ds.forEach((k,i)=>on[k]=d[i]);
     // 20-12: weeks always Monday to Sunday: last week + this week; today and later stay empty
     const m0=iso(mondayOf(parse(addD(todayIso,-7)))),cal=[...Array(14)].map((_,i)=>{const k=addD(m0,i);return k in on?(on[k]?'on':'off'):'na';});
-    return `<div class="cs-r"><div class="cs-t"><b>${r.lbl}</b><span class="cs-bd">${sv(trd(r))}</span><span>${r.n}/${r.d}</span></div>
+    const nOn=cal.filter(x=>x==='on').length,nAll=cal.filter(x=>x!=='na').length,wk=cal.slice(7).filter(x=>x==='on').length;
+    const cnt=r.plan?`${wk+(has(todayIso,'Training')?1:0)} of ${r.plan} this week`:`${nOn} of ${nAll} days`; // 20-12: the count covers exactly the dots shown
+    return `<div class="cs-r"><div class="cs-t"><b>${r.lbl}</b><span class="cs-bd">${sv(trd(r))}</span><span>${cnt}</span></div>
       ${r.why?`<p class="cs-y">${r.why}</p>`:''}
       ${d.length?`<div class="cs-g">${cal.map(x=>`<i class="${x}"></i>`).join('')}</div>`:''}</div>`;}).join('');
   const well=c.well.filter(w=>!c.rows.some(r=>w.t.startsWith(r.lbl)));
