@@ -2376,13 +2376,14 @@ function renderCoach(){const el=$('ovCoach');if(!el)return;
   if(st.length)ups.push([sv('ok'),st.length>1?st[0]+(st.length>2?', '+st.slice(1,-1).map(lc).join(', '):'')+' and '+lc(st[st.length-1]):st[0]]);
   const good=ups.map(([i,t])=>`<div class="c6-l ok">${i}<span>${t}</span></div>`);
   // − side mirrors the + side: ↓ lines (ticking stays on Today, no double input)
-  const rows=c.rows.map(r=>`<div class="c6-l dn">${sv('dn')}<span>${r.lbl} ${r.n}/${r.d}</span></div>`).join('')+(c.note?`<div class="c6-l dn">${sv('imp')}<span>${c.note}</span></div>`:'');
+  // 20-12: coach shows only the headline, the facts (↓) and what goes well (✓): no why, no action line, no weight (weight lives in Progress)
+  const rows=c.rows.map(r=>`<div class="c6-l dn">${sv('dn')}<span>${r.lbl} ${r.n}/${r.d}</span></div>`).join('');
   let bar='';if(c.W&&c.W.need&&!c.W.done){const r=Math.max(0,Math.min(1,c.W.pace/c.W.need)),f=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1);
     bar=`<div class="c6-p"><span>${f(c.W.pace)}</span><i><b style="width:${Math.round(r*100)}%"></b></i><span>${f(c.W.need)} kg/wk</span></div>`;}
   el.innerHTML=`<button type="button" class="c6-h" data-coachtog aria-expanded="${open}"><span class="c6-tile">${sv('coach')}</span><span class="c6-t">${c.head}</span><svg class="c6-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`
     +(open?rows:'')
     +(open&&good.length?good.join(''):'')
-    +(open?`<div class="c6-x">${c.why?`<p>${c.why}${c.status?` · ${c.status.toLowerCase()}`:''}</p>`:''}${bar}${c.learn?`<p class="c6-m">${c.learn}</p>`:''}</div>`:'');
+    +(open&&c.learn?`<div class="c6-x"><p class="c6-m">${c.learn}</p></div>`:'');
   el.hidden=false;
   // coach headline stays on one line: shrink the font until it fits (min 12px)
   const t=el.querySelector('.c6-t');if(t){t.style.fontSize='';let f=parseFloat(getComputedStyle(t).fontSize);while(t.scrollWidth>t.clientWidth+1&&f>12){f-=.5;t.style.fontSize=f+'px';}}}
