@@ -1840,7 +1840,7 @@ let auth=ls.get(LS_AUTH,null);
 const LS_DATA=()=>'training.data.'+(auth?auth.name.toLowerCase():'');
 let S={settings:{},weight:[],actions:[],modules:['training'],friends:[],boosts:{received:[],sent:[]}};
 const remote=()=>!!(auth&&auth.token);
-const setData=j=>{S={photo:j.photo||'',push:j.push||null,settings:j.settings||{},weight:j.weight||[],actions:j.actions||[],modules:j.modules||['training'],quotes:j.quotes||[],friends:j.friends||[],friendList:j.friendList||[],boosts:j.boosts||{received:[],sent:[]}};ls.set(LS_DATA(),S);};
+const setData=j=>{S={photo:j.photo||'',push:j.push||null,settings:j.settings||{},weight:j.weight||[],actions:j.actions||[],modules:j.modules||['training'],quotes:j.quotes||[],friends:j.friends||[],friendList:j.friendList||[],boosts:j.boosts||{received:[],sent:[]}};ls.set(LS_DATA(),S);showWho();}; // 20-12: header follows the loaded photo (circle only with a photo)
 // a short greeting above the name, by time of day
 const greet=()=>{const h=new Date().getHours();return h>=5&&h<12?'Good morning':h>=12&&h<18?'Good afternoon':h>=18&&h<23?'Good evening':'Good night';};
 // profile photo: round, initial when there is none
@@ -1876,7 +1876,7 @@ let syncT=0;function setSync(state,text){const L=document.getElementById('live')
 async function load(){
   showWho();
   if(!remote()){setSync('','Not logged in');render();setTimeout(askLogin,300);return;}
-  S=ls.get(LS_DATA(),S);render();setSync('busy','Loading…');
+  S=ls.get(LS_DATA(),S);showWho();render();setSync('busy','Loading…');
   await refresh(true);
 }
 // Fetch fresh data from the sheet. Used at start and whenever the app comes back to the front
@@ -3206,7 +3206,7 @@ const STACK_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" w
 $('stackBtn').innerHTML=STACK_SVG; // 20-12: Stack button in the header, next to Boost
 function renderAbout(){$('fsIc').innerHTML=STACK_SVG;$('fsT').textContent='Stack';$('fsSc').innerHTML='<i>Small actions, stacked daily</i>';
   const bar=(l,w)=>`<div class="ab-r"><span class="ab-l">${l}</span><i class="ab-b"><b style="width:${w}%"></b></i></div>`;
-  $('fsB').innerHTML=`<div class="ab-x"><p>Three bars. Fill each a little every day.<br>Stack good days.</p>
+  $('fsB').innerHTML=`<div class="ab-x"><p>Three bars. Fill each a little every day. Stack good days.</p>
   ${bar('Training',88)}${bar('Nutrition',62)}${bar('Sleep',40)}
   <p class="ab-m">Three bars, one stack. Small actions compound into momentum.</p></div>
   <button type="button" class="bq-why" data-bm="intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Watch the why</button>`;} // 20-12: the intro lives here now, not under Boost
