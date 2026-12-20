@@ -1,6 +1,6 @@
 {
-  "name": "Core",
-  "short_name": "Core",
+  "name": "Base",
+  "short_name": "Base",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
