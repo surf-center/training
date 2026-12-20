@@ -2102,7 +2102,7 @@ function checksHTML(d){const M=MODS[mod];let h='';
   return h;}
 // ---------- scores (0-100): what you did vs what your plan asks, per module and in total ----------
 // A day's value: Training 1 if trained; Food = share of ticks done (water counts as one, up to the goal); Sleep = share of ticks.
-const WEIGHT={training:30,food:40,sleep:30}; // 20-12: nutrition weighs most (weight goal)
+const WEIGHT={training:25,food:50,sleep:25}; // 20-12: nutrition weighs most (weight goal)
 // the basics make 100 (Food: water, breakfast, lunch, dinner); bonus actions add +5 each on top
 function frac(m,d){const M=MODS[m];
   if(m==='training')return has(d,'Training')?1:0;
