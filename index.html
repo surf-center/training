@@ -1032,7 +1032,7 @@ body.has-tabbar .wrap{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
 
 /* ===== bolder pass: heavier type, bigger numbers, filled surfaces ===== */
 header h1{font-size:30px!important;letter-spacing:-.7px}
-header h1{font-size:24px!important;letter-spacing:-.4px!important}header .me-av{width:40px!important;height:40px!important}
+header h1{font-size:24px!important;letter-spacing:-.4px!important}header h1,header h1 .who{font-weight:700!important}header .me-av{width:40px!important;height:40px!important}
 @media (max-width:600px){header h1{font-size:28px!important}}
 #todayCard>.label{padding:20px 22px}
 #todayCard>.label .ttl{font-size:20px;font-weight:900;letter-spacing:-.4px}
@@ -2447,7 +2447,7 @@ function coachMsg(){const D=coachData(),W=D.w,F=D.f,Sl=D.s,T=D.t,L=D.L,k1=v=>(v>
   if(W)status=W.done?'Goal reached':W.behind?'Behind pace':'On track';
   const stick=won&&W&&W.behind&&!lv&&!fuelGap&&!sleepGap;
   if(trainGap){head='Training holds you back.'; // 20-12: training is the base: below half your plan (or none yet this month) comes first
-    why=TR.month===0?`No training yet this month. Your plan is ${TR.plan}× a week.`:`${TR.n}× in the last 2 weeks. Your plan is ${TR.plan}× a week.`;
+    why=TR.month===0?`No training yet this month. Your plan is ${TR.plan}× a week.`:(()=>{const m0=iso(mondayOf(new Date())),cnt=(a,b)=>{let c=0;for(let d=a;d<=b;d=addD(d,1))if(has(d,'Training'))c++;return c;},tw=cnt(m0,todayIso),lw=cnt(addD(m0,-7),addD(m0,-1));return `${tw}× this week, ${lw}× last week. Your plan is ${TR.plan}× a week.`;})(); // 20-12: same days as the dots (last week + this week)
     rows=[trainRow()];if(F&&F.top.length)rows.push(...F.top.slice(0,2).map(foodRow));else if(sleepGap)rows.push(sleepRow());}
   else if(lv){mine=true;head=`${lv.lbl} is your lever.`;
     why=`Your weeks with ${lv.lbl.toLowerCase()}: ${k1(lv.eff)} kg/wk faster growth.`;
