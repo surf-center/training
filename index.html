@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Health</title>
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=bars">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=bars">
+<title>Stack</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=stack">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=stack">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f4f5f8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Health">
+<meta name="apple-mobile-web-app-title" content="Stack">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1647,7 +1647,7 @@ body.hin .stack[aria-expanded="true"] .stk-sum .stk-chev{transform:rotate(-135de
   <header>
     <div class="hdr-me"><button type="button" class="me-av" id="meAv" hidden aria-label="Settings"></button><div>
       <div class="hello" id="hello" hidden></div>
-      <h1><button class="who" id="who" title="Account">Health</button><span class="live" id="live" hidden role="status" aria-label="Sync status"></span></h1>
+      <h1><button class="who" id="who" title="Account">Stack</button><span class="live" id="live" hidden role="status" aria-label="Sync status"></span></h1>
       <div class="sync" hidden><span class="dot" id="dot"></span><span id="syncText">Local</span></div>
     </div></div>
     <div class="hdr-right">
@@ -3035,7 +3035,7 @@ async function pushSub(){const reg=await navigator.serviceWorker.register('sw.js
   let s=await reg.pushManager.getSubscription();if(!s)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:unb64u(VAPID_PUBLIC)});return s.toJSON();}
 // on: ask permission first (iOS only asks right after a tap), then subscribe and store; off: unsubscribe and forget
 async function setReminders(on,rem){const st=$('remSt');
-  try{if(on){if(Notification.permission!=='granted'){const p=await Notification.requestPermission();if(p!=='granted')throw new Error('Notifications are off for Health in iOS Settings');}
+  try{if(on){if(Notification.permission!=='granted'){const p=await Notification.requestPermission();if(p!=='granted')throw new Error('Notifications are off for Stack in iOS Settings');}
       const sub=await pushSub();S.push={rem,endpoint:sub.endpoint};save({type:'push',sub,rem});}
     else{const reg=await navigator.serviceWorker.getRegistration();const s=reg&&await reg.pushManager.getSubscription();if(s)await s.unsubscribe();S.push=null;save({type:'push',sub:null});}
     if(st)st.textContent='';}
@@ -3045,7 +3045,7 @@ function remPaint(){const on=!!S.push,r=$('remRows'),b=$('remTest'),a=$('remAll'
 // your coach's name signs every reminder (title of the notification); default Juno
 const COACH_DEF='Juno',coachName=()=>String((S.settings||{}).coachName||'').trim()||COACH_DEF;
 function coachNameHTML(){return `<div class="rem-r rem-name"><span><b>Coach name</b><i>On reminders</i></span><input type="text" id="coachName" maxlength="14" autocomplete="off" placeholder="${COACH_DEF}" aria-label="Coach name" value="${esc((S.settings||{}).coachName||'')}"></div>`;}
-function remHTML(){if(!pushOk())return '<p class="rem-hint">Add Health to your Home Screen (Share, then Add to Home Screen) and open it from there to get reminders.</p>';
+function remHTML(){if(!pushOk())return '<p class="rem-hint">Add Stack to your Home Screen (Share, then Add to Home Screen) and open it from there to get reminders.</p>';
   const v=remVals();
   return `${coachNameHTML()}<div class="rem-on"><span>Remind me</span><input type="checkbox" id="remOn" aria-label="Remind me"${S.push?' checked':''}></div>
     <p class="rem-hint">Only when you're behind: a meal not ticked by its time, a bottle behind on water, last night not rated, or your training week at risk. At most 6 a day.</p>
@@ -3288,7 +3288,7 @@ function playIntro(force){
 // log in once per device: name + password from the sheet's Users tab -> token kept on this device
 function askLogin(msg){const dlg=$('dlg'),f=$('dlgForm');if(dlg.open)return;
   // own login form: Enter logs in (the generic dialog would treat Enter as Cancel), stays open while logging in
-  f.innerHTML=`<div class="lg"><img src="icons/icon-192.png" alt=""><h3>Health</h3><p>Log in once on this device. You stay logged in.</p>
+  f.innerHTML=`<div class="lg"><img src="icons/icon-192.png?v=stack" alt=""><h3>Stack</h3><p>Log in once on this device. You stay logged in.</p>
     <label>Name</label><input name="name" maxlength="30" autocomplete="username" autocapitalize="words" autocorrect="off" spellcheck="false" value="${auth?auth.name:(ls.get('training.lastName','')||'')}">
     <label>Password</label><input name="pw" type="password" maxlength="40" autocomplete="current-password">
     <p class="lerr" style="color:var(--warn);font-weight:600;min-height:1.2em;margin:10px 0 0">${msg||''}</p>
