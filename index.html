@@ -3192,7 +3192,7 @@ function renderAbout(){$('fsIc').innerHTML=STACK_SVG;$('fsT').textContent='Stack
   const bar=(l,w,d)=>`<div class="ab-r"><span class="ab-l">${l}</span><i class="ab-b"><b style="width:${w}%"></b></i><span class="ab-d">${d}</span></div>`;
   $('fsB').innerHTML=`<div class="ab-x"><p>Three bars, three habits. Fill each one a little every day. Stack those days up, and that is progress.</p>
   ${bar('Training',88,'Move your body')}${bar('Nutrition',62,'Eat well, drink enough')}${bar('Sleep',40,'Rest and recover')}
-  <p class="ab-f">Your coach tells you which bar needs you most.</p></div>
+  <p class="ab-f">Your coach points to the weakest bar.</p></div>
   <button type="button" class="bq-why" data-bm="intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Watch the why</button>`;} // 20-12: the intro lives here now, not under Boost
 // list with rows (×) and an add field with a plus: what you add shows straight away
 function setRow(n,it,ml,isNew){return `<div class="set-f${isNew?' new':''}"><input name="${n}" maxlength="${ml}" value="${esc(it.v)}">${it.st?`<span class="${it.ok?'ok':''}">${it.st}</span>`:''}<button type="button" class="set-rm" data-rm aria-label="Remove">×</button></div>`;}
