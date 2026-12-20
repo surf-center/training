@@ -37,6 +37,8 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{accent-color:#2563eb;color-scheme:light}
+/* 20-12: no iOS rubber-band: on short pages (Insights) the whole app, menu included, moved along */
+html,body{overscroll-behavior-y:none}.fsheet,dialog{overscroll-behavior:contain}
 ::selection{background:var(--accent-soft);color:var(--text)}
 :focus{outline:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -1604,7 +1606,7 @@ html body.itot .chart-tog{width:32px!important;height:32px!important}
 .cs-y{margin:3px 0 0 0;font-size:13px;color:var(--muted);font-weight:500}
 .cs-g{display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px;align-items:center;margin:10px 0 0 0;justify-items:center}
 .cs-g>span{justify-self:start;font-size:11.5px;font-weight:600;color:var(--muted)}.cs-g>b{font-size:11px;font-weight:700;color:var(--muted)}
-.cs-g i.na{visibility:hidden}.cs-g i,.cs-d{width:11px;height:11px;border-radius:50%;background:var(--border);display:inline-block}.cs-g i.on,.cs-d.on{background:var(--text)}
+.cs-g i.na{visibility:hidden}.cs-g i,.cs-d{width:11px;height:11px;border-radius:50%;background:var(--border);display:inline-block}.cs-g i.on,.cs-d.on{background:var(--text)}.cs-g i.td{visibility:visible;background:transparent;box-shadow:inset 0 0 0 2px var(--accent)}.cs-g i.td.on{background:var(--accent);box-shadow:none}
 .cs-w{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;padding:4px 0}
 .cs-tip{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--surface2);font-size:13.5px;font-weight:600}
 .cs-lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:22px 0 0;font-size:12px;font-weight:500;color:var(--muted)}.cs-lg span{display:inline-flex;align-items:center;gap:4px}.cs-lg .c6-i{width:13px;height:13px}
@@ -2520,16 +2522,16 @@ function renderCoachSheet(){const c=coachMsg();if(!c.head){closeSheet();return;}
   const pts=c.rows.map((r,ri)=>{if(ri===0&&c.why)r={...r,why:''}; // the headline already says why
     const d=r.days||[],ds=r.ds||[],on={};ds.forEach((k,i)=>on[k]=d[i]);
     // 20-12: weeks always Monday to Sunday: last week + this week; today and later stay empty
-    const m0=iso(mondayOf(parse(addD(todayIso,-7)))),cal=[...Array(14)].map((_,i)=>{const k=addD(m0,i);return k in on?(on[k]?'on':'off'):'na';});
+    const m0=iso(mondayOf(parse(addD(todayIso,-7)))),cal=[...Array(14)].map((_,i)=>{const k=addD(m0,i);return k in on?(on[k]?'on':'off'):(k===todayIso&&r.plan&&has(k,'Training')?'on':'na');});
     const nOn=cal.filter(x=>x==='on').length,nAll=cal.filter(x=>x!=='na').length,wk=cal.slice(7).filter(x=>x==='on').length;
-    const cnt=r.plan?`${wk+(has(todayIso,'Training')?1:0)} of ${r.plan} this week`:`${nOn} of ${nAll} days`; // 20-12: the count covers exactly the dots shown
+    const cnt=r.plan?`${wk} of ${r.plan} this week`:`${nOn} of ${nAll} days`; // 20-12: the count covers exactly the dots shown
     return `<div class="cs-r"><div class="cs-t"><b>${r.lbl}</b><span class="cs-bd">${sv(trd(r))}</span><span>${cnt}</span></div>
       ${r.why?`<p class="cs-y">${r.why}</p>`:''}
-      ${d.length?`<div class="cs-g">${cal.map(x=>`<i class="${x}"></i>`).join('')}</div>`:''}</div>`;}).join('');
+      ${d.length?`<div class="cs-g">${cal.map((x,i)=>`<i class="${x}${addD(m0,i)===todayIso?' td':''}"></i>`).join('')}</div>`:''}</div>`;}).join('');
   const well=c.well.filter(w=>!c.rows.some(r=>w.t.startsWith(r.lbl)));
   const good=[...well.filter(w=>w.up).slice(0,3).map(w=>`<div class="cs-w"><span>${w.t}</span><span class="cs-bd">${sv('up')}</span></div>`),...well.filter(w=>!w.up).slice(0,5).map(w=>`<div class="cs-w"><span>${w.t}</span><span class="cs-bd">${sv('pl')}</span></div>`)].join('');
   $('fsB').innerHTML=`<div class="cs"><h3 class="cs-h">${c.head}</h3>${c.why?`<p class="cs-why">${c.why}</p>`:''}
-    ${pts?`<h4>Needs attention</h4>${pts}`:''}${c.note?`<p class="cs-tip">Tip: ${c.note}</p>`:''}
+    ${pts?`<h4>Needs attention</h4>${pts}`:''}
     ${good?`<h4>On track</h4>${good}`:''}</div>`;} // 20-12: no legend, no week labels, no (was …)
 function renderHome(){$('homeIn').hidden=true;if((!ov&&!itot())||!hLast)return;const {sc,P,K}=hLast,o=null,el=$('ovRows');renderSheet();
   el.innerHTML=userMods().map(m=>hRow(m,sc[m],P,K,m===o)).join('');
