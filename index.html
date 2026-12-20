@@ -1614,6 +1614,15 @@ body.hin.ov .ov-delta .dp{font-weight:500}
 body.hin.ov .ov-delta .ov-day{display:flex;flex-direction:column;align-items:flex-end;gap:2px;line-height:1.15}
 body.hin.ov .ov-delta .ov-day b{font-size:15px;font-weight:700;color:var(--text);letter-spacing:-.2px}
 body.hin.ov .ov-delta .ov-day i{font-style:normal;font-size:12.5px;font-weight:500;color:var(--muted)}
+/* 20-12: folded stack = a quiet text line, no card; open = normal card with a small header */
+body.hin .stack[aria-expanded="false"]{margin-bottom:18px}
+body.hin .stack[aria-expanded="false"] #planCard{background:transparent!important;box-shadow:none!important;border:0!important;padding:4px 0!important}
+body.hin .stk-sum{justify-content:center!important;align-items:center;gap:7px!important;padding-bottom:0}
+body.hin .stk-sum .stk-l{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
+body.hin .stack[aria-expanded="true"] .stk-sum{justify-content:space-between!important}
+body.hin .stack[aria-expanded="true"] .stk-sum .stk-l{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+body.hin .stk-sum .stk-chev{position:static!important;margin:0!important;width:7px;height:7px;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
+body.hin .stack[aria-expanded="true"] .stk-sum .stk-chev{transform:rotate(-135deg) translate(-2px,0)}
 </style>
 </head>
 <body>
@@ -2473,9 +2482,8 @@ function trendBars(P,k,m){const keys=[k];for(let i=1;i<12;i++)keys.unshift(prevK
   return barsHTML(keys,vals,P==='month'?'Last 12 weeks':'Last 12 months',lbl,'trendBig');}
 // folded stack (Insights): just the key numbers of the cards inside
 function renderStkSum(){const el=$('stkSum');if(!el)return;const t=id=>($(id)?.textContent||'–').trim()||'–',W=weights(),cells=[];
-  if(mod==='training'){cells.push(['Plan',t('planView').replace(' / week','/wk')],['Streak',t('consView')]);}
-  else cells.push(['Target',t('planView')],[t('dlTtl'),t('dlCount')]);
-  el.innerHTML=cells.map(([l,v])=>`<span><i>${esc(l)}</i><b>${esc(v)}</b></span>`).join('')+'<em class="stk-chev" aria-hidden="true"></em>';}
+  // 20-12: no numbers in the folded title any more: plan and streak show once the stack is open
+  el.innerHTML=`<span class="stk-l">${mod==='training'?'Plan & goal':'Target & streak'}</span><em class="stk-chev" aria-hidden="true"></em>`;}
 // module switch: glassy tab bar (only when a person has more than one module)
 const pairOn=()=>{const U=userMods();return U.includes('food')&&U.includes('sleep');};
 function renderPair(){const pc=$('pairCard'),ps=$('pairSeg'),on=pairOn()&&!ov&&(mod==='food'||mod==='sleep');pc.hidden=!on;
@@ -3088,7 +3096,9 @@ function placeProgress(){
   // Progress always lives in the stack: collapsed pile on phones, a column of 4 on laptops
   const pc=$('progCard'),st=$('stack'),ac=$('actionCard');
   // Calendar: on laptops a card of its own under Today (always open); on phones the top of the folded stack
-  if(ac.parentElement!==st){st.prepend(ac);ac.classList.add('scard');ac.classList.toggle('open',st.getAttribute('aria-expanded')==='true');}
+  // 20-12: with the Home layout the calendar is its own card above the stack and always open (folding the stack never hides it)
+  if(homeIn()){if(ac.parentElement===st){st.before(ac);ac.classList.remove('scard');}ac.classList.add('open');}
+  else if(ac.parentElement!==st){st.prepend(ac);ac.classList.add('scard');ac.classList.toggle('open',st.getAttribute('aria-expanded')==='true');}
   $('histMore').textContent=histLbl(st.getAttribute('aria-expanded')==='true');
   if(pc.parentElement!==st){st.insertBefore(pc,$('stackLess'));pc.classList.add('scard');}
   $('stackN').textContent='+'+(st.querySelectorAll('.scard').length-1);
