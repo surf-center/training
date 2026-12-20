@@ -2410,7 +2410,7 @@ function coachMsg(){const D=coachData(),W=D.w,F=D.f,Sl=D.s,T=D.t,L=D.L,k1=v=>(v>
   else if(W&&W.behind&&F&&F.solid){head='Portions too small.';why=hard?`You trained ${T.c}× last week: eat for it.`:'The ticks are there, the amount is not.';note='One extra handful each meal';}
   else if(F&&F.gaps.some(g=>g.miss>=1)){const g=F.gaps[0];head=`${g.lbl}: not daily yet.`;why='Close to perfect. Finish the job.';rows=[foodRow(g)];acts=tick(g);}
   else if(F||Sl){head='Next: one extra snack a day.';why='Everything is ticked. More fuel, more growth.';note='One extra snack';}
-  // 20-12: the runner-up stays visible on the closed card ("Protein comes next."), numbers only when opened
+  // 20-12: the runner-up stays visible on the closed card ("Also watch your protein."), numbers only in the coach screen
   const nx=F&&F.top.find(g=>!rows.some(r=>r.lbl===g.lbl));const next=nx?`${nx.lbl} ${nx.n}/${F.days}`:(sleepGap&&!/sleep/i.test(head)?'Sleep':'');
   return {head,next,why,rows,acts,note:note,W,status,mine,well:coachWell(D,won),learn:L.ready?(mine?`From ${L.weeks} weeks of your own data`:''):`Learning your patterns · ${Math.min(L.weeks,C_NEED)}/${C_NEED} weeks`};}
 const COACH_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>';
@@ -2442,7 +2442,7 @@ function renderCoach(){const el=$('ovCoach');if(!el)return;
   const rows=c.rows.map(r=>`<div class="c6-l dn st">${sv(trd(r))}<span>${r.lbl} ${r.n}/${r.d}${r.prev!=null?` <em>(was ${Math.round(r.prev*r.d)})</em>`:''}</span><span class="c6-s" aria-hidden="true">${(r.days||[]).map(x=>`<i${x?' class="on"':''}></i>`).join('')}</span></div>`).join('');
   let bar='';if(c.W&&c.W.need&&!c.W.done){const r=Math.max(0,Math.min(1,c.W.pace/c.W.need)),f=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1);
     bar=`<div class="c6-p"><span>${f(c.W.pace)}</span><i><b style="width:${Math.round(r*100)}%"></b></i><span>${f(c.W.need)} kg/wk</span></div>`;}
-  el.innerHTML=`<button type="button" class="c6-h" data-coachtog aria-expanded="${open}"><span class="c6-tile mas"><img src="data:image/svg+xml,${MASCOT[mascotOf(c.head)]}" alt=""></span><span class="c6-tt"><span class="c6-t">${c.head}</span>${!open&&(c.next||c.rows[1])?`<span class="c6-n">${(c.rows[1]?c.rows[1].lbl:c.next.replace(/ \d+\/\d+$/,''))} comes next.</span>`:''}</span><svg class="c6-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`
+  el.innerHTML=`<button type="button" class="c6-h" data-coachtog aria-expanded="${open}"><span class="c6-tile mas"><img src="data:image/svg+xml,${MASCOT[mascotOf(c.head)]}" alt=""></span><span class="c6-tt"><span class="c6-t">${c.head}</span>${!open&&(c.next||c.rows[1])?`<span class="c6-n">Also watch your ${(x=>/sleep/i.test(x)?'sleep':x.toLowerCase())(c.rows[1]?c.rows[1].lbl:c.next.replace(/ \d+\/\d+$/,''))}.</span>`:''}</span><svg class="c6-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`
     +(open?rows:'')
     +(open&&good.length?good.join(''):'')
     +(open&&c.learn&&!/^Learning/.test(c.learn)?`<div class="c6-x"><p class="c6-m">${c.learn}</p></div>`:''); // 20-12: no 'Learning your patterns' line
