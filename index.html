@@ -1607,7 +1607,7 @@ body.hin.ov .ov-delta .dp{font-weight:500}
 .rem-r{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface2);border-radius:13px;padding:10px 12px 10px 14px}
 .rem-r span{display:flex;flex-direction:column;gap:1px}.rem-r b{font-size:14px;font-weight:800}.rem-r i{font-style:normal;font-size:12px;font-weight:500;color:var(--muted)}
 .rem-r input{flex:none;width:auto!important;font:700 15px Poppins,sans-serif;color:var(--text);background:var(--surface);border:0;border-radius:10px;padding:6px 8px}
-.rem-f{display:flex;align-items:center;gap:12px;margin-top:10px}
+.rem-f{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px}
 .rem-hint{margin:0 0 10px;font-size:12.5px;font-weight:500;line-height:1.4;color:var(--muted)}
 #dlgForm .rem-on,#dlgForm .rem-r{text-transform:none;letter-spacing:0;margin:0;font-size:15px;color:var(--text)}#dlgForm .rem-on{font-weight:800;margin-bottom:8px}#dlgForm .rem-r{font-weight:500}#dlgForm .rem-r i{text-transform:none;letter-spacing:0}#dlgForm .rem-r input{margin:0}.rem-st{font-size:12px;font-weight:500;color:var(--muted)}
 </style>
@@ -2243,7 +2243,7 @@ function hRow(m,v,P,K,open){
       <b class="ov-v"></b><span class="ctl"><button type="button" class="tr-c${on?' on':''}" data-trtoggle aria-pressed="${on}" aria-label="Trained today">${on?crossSVG(homeDay,false):''}</button></span></div></div>`;}
   const {sum,body}=hBody(m);
   const val=m==='training'&&P==='day'?(has(K,'Training')?`<span class="ov-x">${crossSVG(K,!ovDay)}</span>`:'<span class="ov-box" aria-label="Not yet"></span>'):(v==null?'–':v)+(v!=null?'<i>/ 100</i>':'');
-  return `<div class="hb${open?' open':''}" data-hbody="${m}"><button type="button" class="ov-row" data-hblk="${m}" aria-expanded="${open}"><span class="ov-ic${ov&&homeIn()&&(m==='sleep'?rateOf(homeDay)>=4:hDone(m))?' done':''}"><svg viewBox="0 0 24 24">${MODS[m].icon}</svg></span>
+  return `<div class="hb${open?' open':''}" data-hbody="${m}"><button type="button" class="ov-row" data-hblk="${m}" aria-expanded="${open}"><span class="ov-ic${ov&&homeIn()&&m==='food'&&hDone(m)?' done':''}"><svg viewBox="0 0 24 24">${MODS[m].icon}</svg></span>
     <span class="ov-mid"><span class="ov-n">${MODS[m].label}</span><span class="ov-bar"><i style="width:${planPct(m,v)||0}%"></i></span></span>
     <b class="ov-v">${val}</b><i class="hb-c" aria-hidden="true"></i></button>${open?`<div class="hb-b">${body}</div>`:''}</div>`;}
 let hLastOpen=null,hLast=null;
@@ -2996,16 +2996,21 @@ async function setReminders(on,rem){const st=$('remSt');
     if(st)st.textContent='';}
   catch(e){if(st)st.textContent=e.message;}
   const t=$('remOn');if(t)t.checked=!!S.push;remPaint();}
-function remPaint(){const on=!!S.push,r=$('remRows'),b=$('remTest');if(r)r.classList.toggle('off',!on);if(b)b.hidden=!on;}
+function remPaint(){const on=!!S.push,r=$('remRows'),b=$('remTest'),a=$('remAll');if(r)r.classList.toggle('off',!on);if(b)b.hidden=!on;if(a)a.hidden=!on;}
+// every kind of reminder, shown on this device straight away (same look as the real ones; the texts match remindPick_ in the Apps Script)
+const REM_EX=[['sleep','Good morning','How did you sleep? One tap.','#sleep'],['Breakfast','Breakfast not ticked yet','Ate already? Tap to tick it. Not yet? Something small counts too.','#food'],['water','Water','1 of 2.5 L. One bottle now and you\'re back on track.','#food'],['Lunch','Lunch not ticked yet','Ate already? Tap to tick it.','#food'],['training','Training','2 of 4 this week, 2 days left. Today counts.','#training'],['Dinner','Dinner not ticked yet','Ate already? Tap to tick it.','#food']];
 function remHTML(){if(!pushOk())return '<p class="rem-hint">Add Health to your Home Screen (Share, then Add to Home Screen) and open it from there to get reminders.</p>';
   const v=remVals();
   return `<div class="rem-on"><span>Remind me</span><input type="checkbox" id="remOn" aria-label="Remind me"${S.push?' checked':''}></div>
     <p class="rem-hint">Only when you're behind: a meal not ticked by its time, a bottle behind on water, last night not rated, or your training week at risk. At most 6 a day.</p>
     <div class="rem" id="remRows">${REM.map(([k,l])=>`<div class="rem-r"><span><b>${l}</b></span><input type="time" data-rem="${k}" aria-label="${l}" value="${v[k]}"></div>`).join('')}</div>
-    <div class="rem-f"><button type="button" class="set-play" id="remTest">Send a test</button><span class="rem-st" id="remSt"></span></div>`;}
+    <div class="rem-f"><button type="button" class="set-play" id="remTest">Send a test</button><button type="button" class="set-play" id="remAll">Show examples</button><span class="rem-st" id="remSt"></span></div>`;}
 function wireRem(){const t=$('remOn');if(!t)return;remPaint();
   t.onchange=()=>setReminders(t.checked,remRead());
   document.querySelectorAll('[data-rem]').forEach(i=>i.onchange=()=>{if(S.push)setReminders(true,remRead());});
+  $('remAll').onclick=async()=>{const st=$('remSt');try{const reg=await navigator.serviceWorker.ready;st.textContent='Showing 6 examples…';
+    for(const [k,t,b,u] of REM_EX){await reg.showNotification(t,{body:b,tag:'ex-'+k,icon:'icons/icon-192.png',data:{url:u}});await new Promise(r=>setTimeout(r,1200));}
+    st.textContent='Check your lock screen.';}catch(e){st.textContent='Could not show them';}};
   $('remTest').onclick=async()=>{const st=$('remSt');st.textContent='Sending…';
     try{const r=await fetch(PUSH_URL+'/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:auth.name,token:auth.token})});const j=await r.json();
       st.textContent=j.ok?'Sent. Check your lock screen.':'Not sent ('+(j.result||[]).join(', ')+')';}catch(e){st.textContent='Not sent';}};}
