@@ -3129,6 +3129,10 @@ $('boostMenu').onclick=e=>{const b=e.target.closest('[data-bm]');if(!b)return;$(
 document.addEventListener('click',e=>{if(!e.target.closest('#boostMenu,#boostBtn')&&!$('boostMenu').hidden){$('boostMenu').hidden=true;$('boostBtn').setAttribute('aria-expanded','false');}});
 // ---------- reminders: Web Push via the Cloudflare Worker (push-worker/), decided by the Apps Script ----------
 const PUSH_URL='https://health-reminders.surfcenter.workers.dev',VAPID_PUBLIC='BFBFA3jNM9cuaqK9hqfTQbre1Lib0OemgGxwNjdaaGovf2ZhwKIXSfaKIivWNLPx1ilD9_xMSjeSn8Yi8tbnCkk';
+// 20-12: opening Stack clears the app-icon badge and the Stack notifications that are still waiting, like WhatsApp
+{const clr=()=>{if(document.hidden||!('serviceWorker' in navigator))return;try{navigator.clearAppBadge&&navigator.clearAppBadge().catch(()=>{});
+  navigator.serviceWorker.getRegistration().then(r=>r?r.getNotifications():[]).then(ns=>ns.forEach(n=>n.close())).catch(()=>{});}catch(e){}};
+ document.addEventListener('visibilitychange',clr);clr();}
 const REM=[['start','Day starts','08:00'],['end','Day ends','22:00']];
 const pushOk=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
 const unb64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0));
