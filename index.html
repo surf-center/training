@@ -1589,7 +1589,7 @@ html body.itot .chart-tog{width:32px!important;height:32px!important}
 .me-av,.fr-av,.vs-av{flex:none;border-radius:50%;overflow:hidden;background:var(--surface2);display:grid;place-items:center;color:var(--muted);font-weight:800}
 .me-av{all:unset;box-sizing:border-box;cursor:pointer;width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--border);display:grid;place-items:center;color:var(--muted);font-size:20px;font-weight:800;-webkit-tap-highlight-color:transparent}
 .me-av[hidden]{display:none}
-.me-av .av-sil{width:64%;height:64%;margin-top:22%;fill:var(--muted);opacity:.55}
+.me-av:has(.av-sil){background:linear-gradient(180deg,var(--surface2),var(--surface))}.me-av .av-sil{width:100%;height:100%;display:block;fill:var(--muted);opacity:.42}
 .me-av img,.fr-av img,.vs-av img{width:100%;height:100%;object-fit:cover;display:block}
 .me-av.big{width:64px;height:64px;font-size:24px}
 .set-av{display:flex;align-items:center;gap:14px;justify-content:flex-start}#dlgForm .me-av{padding:0!important;margin:0!important;min-width:0!important;width:64px!important;height:64px!important;border:0!important;flex:none!important;background:var(--surface2)!important}#dlgForm .set-av .set-play{flex:none!important;width:auto!important;margin:0!important}.set-play.muted{color:var(--muted)}
@@ -1790,7 +1790,7 @@ const setData=j=>{S={photo:j.photo||'',push:j.push||null,settings:j.settings||{}
 const greet=()=>{const h=new Date().getHours();return h>=5&&h<12?'Good morning':h>=12&&h<18?'Good afternoon':h>=18&&h<23?'Good evening':'Good night';};
 // profile photo: round, initial when there is none
 // your own avatar without a photo: a neutral silhouette, not your initial (20-12)
-const meAvHTML=photo=>photo?`<img src="${photo}" alt="">`:'<svg class="av-sil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.2"/><path d="M3.6 22.5a8.4 8.4 0 0 1 16.8 0z"/></svg>';
+const meAvHTML=photo=>photo?`<img src="${photo}" alt="">`:'<svg class="av-sil" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15.5" r="7.2"/><path d="M5.5 41c0-9.2 6.5-15 14.5-15s14.5 5.8 14.5 15z"/></svg>';
 const avHTML=(name,photo)=>photo?`<img src="${photo}" alt="">`:`<span>${esc(String(name||'?').trim().charAt(0).toUpperCase())}</span>`;
 // pick a photo, crop the middle square, scale to 192 px and keep it small enough for one Sheet cell
 // iPhone: the file input must sit in the page (a loose one can miss its change event); big/HEIC photos load via createImageBitmap, else an <img>
@@ -2331,7 +2331,7 @@ function coachData(){const mods=userMods(),win=(m,n,off=0)=>{const st=startOf(m)
     out.w={pace,need,gain,behind,done,tw,now};}
   // last 14 days (calmer than one week); 'prev' = the 14 days before, to spot a habit you just built
   if(mods.includes('food')){const ds=win('food',14),pv=win('food',14,14);if(ds.length>=4){const items=Object.keys(FUEL).filter(it=>!EXTRAS.includes(it)||xOn().includes(it));
-    const gaps=items.map(it=>{const n=ds.filter(d=>cDone(d,it)).length,miss=ds.length-n;return {it,k:it,lbl:itemLbl(it),n,miss,rate:miss/ds.length,w:fuelW(it)*miss*7/ds.length,prev:pv.length>=7?pv.filter(d=>cDone(d,it)).length/pv.length:null,now:n/ds.length};}).sort((a,b)=>b.w-a.w||b.miss-a.miss);
+    const gaps=items.map(it=>{const n=ds.filter(d=>cDone(d,it)).length,miss=ds.length-n;return {it,k:it,lbl:itemLbl(it),n,miss,rate:miss/ds.length,w:fuelW(it)*miss*7/ds.length,p:fuelW(it)*miss*7/ds.length*(EXTRAS.includes(it)?.5:1),prev:pv.length>=7?pv.filter(d=>cDone(d,it)).length/pv.length:null,now:n/ds.length};}).sort((a,b)=>b.p-a.p||b.miss-a.miss); // 20-12: basics (meals, water) before extras: an extra counts half
     out.f={ds,days:ds.length,gaps,top:gaps.filter(g=>g.rate>=.28),solid:gaps.every(g=>g.rate<=.15)};}}
   if(mods.includes('sleep')){const ds=win('sleep',14),r=ds.map(rateOf).filter(Boolean),pv=win('sleep',14,14).map(rateOf).filter(Boolean);if(r.length>=4){const av=r.reduce((x,y)=>x+y,0)/r.length,poor=r.filter(v=>v<=2).length,good=r.filter(v=>v>=4).length;
     out.s={ds,av,poor,good,n:r.length,rate:1-good/r.length,bad:av<3.4||poor>=r.length*.3,lbl:RATE[Math.round(av)-1].l,now:good/r.length,prev:pv.length>=7?pv.filter(v=>v>=4).length/pv.length:null};}}
