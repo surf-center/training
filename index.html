@@ -1567,6 +1567,20 @@ html body.itot .chart-tog{width:32px!important;height:32px!important}
 .c6-l.dn{color:var(--text)}
 .c6-l.st,.ov-coach .c6-l.st,.ov-coach.open .c6-l.st{grid-template-columns:30px 1fr auto;align-items:center;text-align:left;padding-left:0}
 .ov-coach .c6-h .c6-n{font-weight:500!important;color:var(--muted)!important}
+/* 20-12: coach full screen */
+.fs-ic .fs-mas{width:100%;height:100%;display:block}
+.cs-h{font-size:20px;font-weight:800;margin:0 0 4px;line-height:1.25}.cs-why{margin:0 0 6px;color:var(--muted);font-weight:500;font-size:14px}
+.cs h4{margin:22px 0 10px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cs-r{padding:12px 0;border-top:1px solid var(--border)}.cs-r:first-of-type{border-top:0;padding-top:0}
+.cs-t{display:flex;align-items:center;gap:8px;font-size:15px}.cs-t b{font-weight:800}.cs-t span{margin-left:auto;font-weight:700}.cs-t em{font-style:normal;font-weight:500;color:var(--muted)}
+.cs-y{margin:3px 0 0 24px;font-size:13px;color:var(--muted);font-weight:500}
+.cs-g{display:grid;grid-template-columns:78px repeat(7,1fr);row-gap:6px;align-items:center;margin:10px 0 0 24px;justify-items:center}
+.cs-g>span{justify-self:start;font-size:11.5px;font-weight:600;color:var(--muted)}.cs-g>b{font-size:11px;font-weight:700;color:var(--muted)}
+.cs-g i,.cs-d{width:11px;height:11px;border-radius:50%;background:var(--border);display:inline-block}.cs-g i.on,.cs-d.on{background:var(--text)}
+.cs-w{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;padding:4px 0}
+.cs-tip{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--surface2);font-size:13.5px;font-weight:600}
+.cs-lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:22px 0 0;font-size:12px;font-weight:500;color:var(--muted)}.cs-lg span{display:inline-flex;align-items:center;gap:4px}.cs-lg .c6-i{width:13px;height:13px}
+.cs .c6-i{flex:none}
 .ov-coach.open .c6-l.st+.c6-l{margin-top:10px}.c6-l em{font-style:normal;font-weight:500;color:var(--muted)}
 .c6-s{display:grid;grid-template-columns:repeat(7,6px);gap:3px}.c6-s i{width:6px;height:6px;border-radius:50%;background:var(--border)}.c6-s i.on{background:var(--text)}
 @media (min-width:381px){.ov-coach .c6-l.st{grid-template-columns:34px 1fr auto}}
@@ -2295,6 +2309,7 @@ let sheetMod=null;
 function openSheet(m){sheetMod=m;renderSheet();const f=$('fsheet');f.hidden=false;document.body.classList.add('fs-open');}
 function closeSheet(){sheetMod=null;const f=$('fsheet');f.hidden=true;document.body.classList.remove('fs-open');}
 function renderSheet(){if(!sheetMod)return;
+  if(sheetMod==='coach'){renderCoachSheet();return;}
   if(sheetMod==='boost'){const Q=(S.quotes||[]).length;$('fsIc').innerHTML='<svg viewBox="0 0 24 24"><path d="M13.2 2.8 5.6 13.2h6l-1.2 8 7.6-10.4h-6z"/></svg>';$('fsT').textContent='Boost';$('fsSc').innerHTML='<i>A quick lift</i>';
     $('fsB').innerHTML=`<div class="bst">${Q?`<button type="button" class="bst-o" data-bm="quotes"><b>Quotes</b></button>`:''}<button type="button" class="bst-o" data-bm="intro"><b>Why</b></button></div>`;return;}
   const m=sheetMod,keep=mod;mod=m;
@@ -2377,7 +2392,7 @@ function coachMsg(){const D=coachData(),W=D.w,F=D.f,Sl=D.s,T=D.t,L=D.L,k1=v=>(v>
   const won=levers.filter(e=>e.c.prev!=null&&e.c.now>=.7&&e.c.prev<=.5).sort((a,b)=>b.eff-a.eff)[0];
   const lv=levers.filter(e=>e.c.rate>=.2).sort((a,b)=>b.eff*b.c.rate-a.eff*a.c.rate)[0];
   const fuelGap=F&&F.top.length&&F.top[0].w>=2.5,sleepGap=Sl&&(Sl.bad||Sl.rate>=.4);
-  const foodRow=g=>({lbl:g.lbl,days:F.ds.map(d=>cDone(d,g.it)),n:g.n,d:F.days,prev:g.prev,now:g.now}),sleepRow=()=>({lbl:'Good sleep',days:Sl.ds.map(d=>rateOf(d)>=4),n:Sl.good,d:Sl.ds.length,prev:Sl.prev,now:Sl.now});
+  const foodRow=g=>({lbl:g.lbl,days:F.ds.map(d=>cDone(d,g.it)),n:g.n,d:F.days,prev:g.prev,now:g.now,ds:F.ds,why:g.it==='Water'?'Water drives training and recovery.':EXTRAS.includes(g.it)?'An extra: nice on top of the basics.':'Every missed meal is missed growth.'}),sleepRow=()=>({lbl:'Good sleep',days:Sl.ds.map(d=>rateOf(d)>=4),n:Sl.good,d:Sl.ds.length,prev:Sl.prev,now:Sl.now,ds:Sl.ds,why:'Muscle grows while you sleep.'});
   const tick=g=>!has(todayIso,g.it)?[g]:[];
   let head='',why='',rows=[],acts=[],note='',mine=false,status='';
   if(W)status=W.done?'Goal reached':W.behind?'Behind pace':'On track';
@@ -2414,7 +2429,7 @@ function renderCoach(){const el=$('ovCoach');if(!el)return;
   if((S.settings||{}).coachOff==='1'){el.hidden=true;return;} // Settings: coach off
   const show=homeIn()&&ov&&!ovDay&&!itot()&&homeDay===todayIso;if(!show){el.hidden=true;return;}
   const c=coachMsg();if(!c.head){el.hidden=true;return;}
-  const open=!!UI.coach;el.classList.toggle('open',open);
+  const open=false;el.classList.remove('open'); // 20-12: the card stays one calm line; tap opens the coach screen (like Nutrition)
   const P={coach:'M12 4.2a3.6 3.6 0 1 1 0 7.2a3.6 3.6 0 1 1 0-7.2zM4.8 20.2a7.2 7.2 0 0 1 14.4 0',imp:'M5 12h13M13 7l5 5-5 5',ok:'M6 12.5l4 4 8-9',up:'M12 19V5M6 11l6-6 6 6',dn:'M12 5v14M6 13l6 6 6-6',mi:'M6.5 12h11',pl:'M12 6.5v11M6.5 12h11'},sv=t=>`<svg class="c6-i ${t}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[t]}"/></svg>`;
   c.well=c.well.filter(w=>!c.rows.some(r=>w.t.startsWith(r.lbl))); // a point in the list above is not repeated below
   const ups=c.well.filter(w=>w.up).slice(0,2).map(w=>[sv('up'),w.t]),st=c.well.filter(w=>!w.up).map(w=>w.t).slice(0,3),lc=x=>x.toLowerCase();
@@ -2427,13 +2442,31 @@ function renderCoach(){const el=$('ovCoach');if(!el)return;
   const rows=c.rows.map(r=>`<div class="c6-l dn st">${sv(trd(r))}<span>${r.lbl} ${r.n}/${r.d}${r.prev!=null?` <em>(was ${Math.round(r.prev*r.d)})</em>`:''}</span><span class="c6-s" aria-hidden="true">${(r.days||[]).map(x=>`<i${x?' class="on"':''}></i>`).join('')}</span></div>`).join('');
   let bar='';if(c.W&&c.W.need&&!c.W.done){const r=Math.max(0,Math.min(1,c.W.pace/c.W.need)),f=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1);
     bar=`<div class="c6-p"><span>${f(c.W.pace)}</span><i><b style="width:${Math.round(r*100)}%"></b></i><span>${f(c.W.need)} kg/wk</span></div>`;}
-  el.innerHTML=`<button type="button" class="c6-h" data-coachtog aria-expanded="${open}"><span class="c6-tile mas"><img src="data:image/svg+xml,${MASCOT[mascotOf(c.head)]}" alt=""></span><span class="c6-tt"><span class="c6-t">${c.head}</span>${!open&&(c.next||c.rows[1])?`<span class="c6-n">${(c.rows[1]?c.rows[1].lbl:c.next.replace(/ \d+\/\d+$/,''))} comes next.</span>`:''}</span><svg class="c6-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`
+  el.innerHTML=`<button type="button" class="c6-h" data-coachtog aria-expanded="${open}"><span class="c6-tile mas"><img src="data:image/svg+xml,${MASCOT[mascotOf(c.head)]}" alt=""></span><span class="c6-tt"><span class="c6-t">${c.head}</span>${!open&&(c.next||c.rows[1])?`<span class="c6-n">${(c.rows[1]?c.rows[1].lbl:c.next.replace(/ \d+\/\d+$/,''))} comes next.</span>`:''}</span><svg class="c6-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`
     +(open?rows:'')
     +(open&&good.length?good.join(''):'')
     +(open&&c.learn&&!/^Learning/.test(c.learn)?`<div class="c6-x"><p class="c6-m">${c.learn}</p></div>`:''); // 20-12: no 'Learning your patterns' line
   el.hidden=false;
   // coach headline stays on one line: shrink the font until it fits (min 12px)
   const t=el.querySelector('.c6-t');if(t){t.style.fontSize='';let f=parseFloat(getComputedStyle(t).fontSize);while(t.scrollWidth>t.clientWidth+1&&f>12){f-=.5;t.style.fontSize=f+'px';}}}
+// 20-12: coach full screen: headline, each point with its trend and the last 2 weeks as dots under weekday letters, what goes well, legend
+function renderCoachSheet(){const c=coachMsg();if(!c.head){closeSheet();return;}
+  const P={up:'M12 19V5M6 11l6-6 6 6',dn:'M12 5v14M6 13l6 6 6-6',mi:'M6.5 12h11',pl:'M12 6.5v11M6.5 12h11'},sv=t=>`<svg class="c6-i ${t}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[t]}"/></svg>`;
+  const trd=r=>r.prev==null||r.now==null?'mi':r.now-r.prev>=.15?'up':r.now-r.prev<=-.15?'dn':'mi';
+  $('fsIc').innerHTML=`<img class="fs-mas" src="data:image/svg+xml,${MASCOT[mascotOf(c.head)]}" alt="">`;$('fsT').textContent=coachName();$('fsSc').innerHTML='<i>Your coach</i>';
+  const dots=a=>a.map(x=>`<i${x?' class="on"':''}></i>`).join('');
+  const pts=c.rows.map((r,ri)=>{if(ri===0&&c.why)r={...r,why:''}; // the headline already says why
+    const d=r.days||[],ds=r.ds||[],wk=ds.slice(-7).map(k=>parse(k).toLocaleDateString(LOC,{weekday:'narrow'}));
+    return `<div class="cs-r"><div class="cs-t">${sv(trd(r))}<b>${r.lbl}</b><span>${r.n}/${r.d}${r.prev!=null?` <em>(was ${Math.round(r.prev*r.d)})</em>`:''}</span></div>
+      ${r.why?`<p class="cs-y">${r.why}</p>`:''}
+      ${d.length===14?`<div class="cs-g"><span></span>${wk.map(l=>`<b>${l}</b>`).join('')}<span>Week before</span>${dots(d.slice(0,7))}<span>Last 7 days</span>${dots(d.slice(7))}</div>`:''}</div>`;}).join('');
+  const well=c.well.filter(w=>!c.rows.some(r=>w.t.startsWith(r.lbl)));
+  const good=[...well.filter(w=>w.up).slice(0,3).map(w=>`<div class="cs-w">${sv('up')}<span>${w.t}</span></div>`),...well.filter(w=>!w.up).slice(0,5).map(w=>`<div class="cs-w">${sv('pl')}<span>${w.t}</span></div>`)].join('');
+  $('fsB').innerHTML=`<div class="cs"><h3 class="cs-h">${c.head}</h3>${c.why?`<p class="cs-why">${c.why}</p>`:''}
+    ${pts?`<h4>To improve</h4>${pts}`:''}${c.note?`<p class="cs-tip">Tip: ${c.note}</p>`:''}
+    ${good?`<h4>Going well</h4>${good}`:''}
+    <p class="cs-lg"><span>${sv('up')} better lately</span><span>${sv('dn')} worse lately</span><span>${sv('mi')} not good for a while</span><span>${sv('pl')} good for a while</span><span><i class="cs-d on"></i> done that day</span></p>
+    ${c.learn&&!/^Learning/.test(c.learn)?`<p class="cs-lg">${c.learn}</p>`:''}</div>`;}
 function renderHome(){$('homeIn').hidden=true;if((!ov&&!itot())||!hLast)return;const {sc,P,K}=hLast,o=null,el=$('ovRows');renderSheet();
   el.innerHTML=userMods().map(m=>hRow(m,sc[m],P,K,m===o)).join('');
   // no replay of the fade-in when only the content of the open block changed
@@ -2911,7 +2944,7 @@ function renderSum(){
 // ---------- events ----------
 document.addEventListener('click',e=>{
   {const w=e.target.closest('[data-wkday]');if(w){setHomeDay(w.dataset.wkday,w.dataset.wkday<homeDay?-1:1);return;}}
-  if(e.target.closest('[data-coachtog]')){UI.coach=!UI.coach;saveUI();renderCoach();return;}
+  if(e.target.closest('[data-coachtog]')){openSheet('coach');return;}
   const cca=e.target.closest('[data-coach]');if(cca){cca.classList.add('on');setTimeout(()=>toggleItem(todayIso,cca.dataset.coach),350);return;}
   const lb=e.target.closest('[data-linebig]');if(lb){const k=lb.dataset.linebig||'lineBig';UI[k]=!UI[k];saveUI();if(k==='lineBig')renderOverview();else renderTrend();return;}
   const trb=e.target.closest('[data-trk]');if(trb){const k=trb.dataset.trk;
