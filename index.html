@@ -3004,8 +3004,6 @@ async function setReminders(on,rem){const st=$('remSt');
   catch(e){if(st)st.textContent=e.message;}
   const t=$('remOn');if(t)t.checked=!!S.push;remPaint();}
 function remPaint(){const on=!!S.push,r=$('remRows'),b=$('remTest'),a=$('remAll');if(r)r.classList.toggle('off',!on);if(b)b.hidden=!on;if(a)a.hidden=!on;}
-// every kind of reminder, shown on this device straight away (same look as the real ones; the texts match remindPick_ in the Apps Script)
-const REM_EX=[['sleep','Good morning','How did you sleep? One tap.','#sleep'],['Breakfast','Breakfast not ticked yet','Ate already? Tap to tick it. Not yet? Something small counts too.','#food'],['water','Water','1 of 2.5 L. One bottle now and you\'re back on track.','#food'],['Lunch','Lunch not ticked yet','Ate already? Tap to tick it.','#food'],['training','Training','2 of 4 this week, 2 days left. Today counts.','#training'],['Dinner','Dinner not ticked yet','Ate already? Tap to tick it.','#food']];
 function remHTML(){if(!pushOk())return '<p class="rem-hint">Add Base to your Home Screen (Share, then Add to Home Screen) and open it from there to get reminders.</p>';
   const v=remVals();
   return `<div class="rem-on"><span>Remind me</span><input type="checkbox" id="remOn" aria-label="Remind me"${S.push?' checked':''}></div>
@@ -3015,9 +3013,15 @@ function remHTML(){if(!pushOk())return '<p class="rem-hint">Add Base to your Hom
 function wireRem(){const t=$('remOn');if(!t)return;remPaint();
   t.onchange=()=>setReminders(t.checked,remRead());
   document.querySelectorAll('[data-rem]').forEach(i=>i.onchange=()=>{if(S.push)setReminders(true,remRead());});
-  $('remAll').onclick=async()=>{const st=$('remSt');try{const reg=await navigator.serviceWorker.ready;st.textContent='Showing 6 examples…';
-    for(const [k,t,b,u] of REM_EX){await reg.showNotification(t,{body:b,tag:'ex-'+k,icon:'icons/icon-192.png',data:{url:u}});await new Promise(r=>setTimeout(r,1200));}
-    st.textContent='Check your lock screen.';}catch(e){st.textContent='Could not show them';}};
+  $('remAll').onclick=async()=>{const st=$('remSt'),b=$('remAll');b.disabled=true;
+    // iPhone hides notifications while the app is open: count down, lock your phone, then the server sends all 6
+    try{for(let n=5;n>0;n--){st.textContent='Lock your phone now… '+n;await new Promise(r=>setTimeout(r,1000));}
+      st.textContent='Sending…';
+      const a=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'pushex',name:auth.name,token:auth.token})}).then(r=>r.json());
+      if(!a.ok)throw new Error(a.error||'Error');
+      const j=await fetch(PUSH_URL+'/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:auth.name,token:auth.token})}).then(r=>r.json());
+      st.textContent=j.ok?'Sent 6 examples.':'Not sent ('+(j.result||[]).join(', ')+')';}
+    catch(e){st.textContent='Not sent: '+e.message;}finally{b.disabled=false;}};
   $('remTest').onclick=async()=>{const st=$('remSt');st.textContent='Sending…';
     try{const r=await fetch(PUSH_URL+'/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:auth.name,token:auth.token})});const j=await r.json();
       st.textContent=j.ok?'Sent. Check your lock screen.':'Not sent ('+(j.result||[]).join(', ')+')';}catch(e){st.textContent='Not sent';}};}
