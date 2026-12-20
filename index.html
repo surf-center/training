@@ -1170,7 +1170,7 @@ dialog.full,.fsheet{scrollbar-width:none}dialog.full::-webkit-scrollbar,.fsheet:
 .bst-o:active{transform:scale(.98)}
 .bq{margin:-8px -6px 0}.bq .q-slide{min-height:230px;padding:20px 8px 12px}.bq .q-slide p{font-size:27px}.bq .q-dots{padding:2px 0 14px}
 .bq-none{margin:4px 0 16px;color:var(--muted);font-size:14px;font-weight:600;text-align:center}
-.bq-why{all:unset;cursor:pointer;display:flex;align-items:center;gap:7px;width:max-content;margin:2px auto 0;padding:9px 16px;border-radius:999px;background:var(--surface2);color:var(--muted);font-size:13px;font-weight:800;-webkit-tap-highlight-color:transparent}
+.bq-why{all:unset;cursor:pointer;display:flex;align-items:center;gap:7px;width:max-content;margin:16px auto 0;padding:9px 16px;border-radius:999px;background:var(--surface2);color:var(--muted);font-size:13px;font-weight:800;-webkit-tap-highlight-color:transparent}
 .bq-why svg{width:12px;height:12px;fill:currentColor}.bq-why:active{transform:scale(.97)}
 dialog.full{width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;margin:0!important;border-radius:0!important;border:none!important;background:var(--bg);padding:calc(18px + env(safe-area-inset-top)) max(20px,calc(50vw - 300px)) calc(20px + env(safe-area-inset-bottom))!important;animation:sheetUp .3s cubic-bezier(.2,.8,.2,1)}
 dialog.full h3{font-size:26px!important;margin:4px 0 14px!important}
@@ -1583,13 +1583,12 @@ html body.itot .chart-tog{width:32px!important;height:32px!important}
 .ov-about button{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:6px 10px;cursor:pointer;font:inherit;color:var(--muted);font-size:13px;font-weight:700}
 .ab-dot{width:34px;height:34px;border-radius:50%;background:var(--surface);box-shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.08);display:grid;place-items:center}
 :root[data-theme="dark"] .ab-dot{box-shadow:none;border:1px solid var(--border)}
-.ab-x p.ab-m{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--border)}
 #coachOn{margin-left:auto}.set-sec .rem-name>span{flex:1;min-width:0}.set-sec .rem-name>span i{white-space:normal!important;overflow:visible!important}.set-sec .rem-name input{width:120px!important;max-width:120px!important;flex:none}.set-sec .cset-m~.rem-on{margin-top:14px}
 .cset-m{display:flex;justify-content:space-between;gap:6px;margin:2px 0 12px}.cset-m span{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0 8px;border-radius:14px;background:var(--surface2)}.cset-m img{width:44px;height:44px}.cset-m i{font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted)}
 .fs-ic.rnd{border-radius:50%!important;background:var(--surface)!important;box-shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.08)!important;color:var(--text)}.fs-ic.rnd svg{width:24px;height:24px;fill:currentColor;stroke:none}.fs-ic.rnd svg .tk{fill:var(--border)}
 .stackbtn svg{width:20px;height:20px;fill:currentColor;stroke:none}.stackbtn svg .tk{fill:var(--border)}
 .ab-x p{margin:0 0 14px;font-size:14px;font-weight:500;line-height:1.45}.ab-x p.ab-f{margin:14px 0 0;color:var(--muted);font-size:13px}
-.ab-r{display:grid;grid-template-columns:76px 1fr;column-gap:10px;row-gap:2px;align-items:center;margin:14px 0}
+.ab-r{display:grid;grid-template-columns:76px 1fr;column-gap:10px;row-gap:2px;align-items:center;margin:10px 0}
 .ab-l{font-size:13px;font-weight:700}.ab-b{height:10px;border-radius:6px;background:var(--border);overflow:hidden;display:block}.ab-b b{display:block;height:100%;border-radius:6px;background:var(--text)}
 .ab-d{grid-column:2;font-size:12px;color:var(--muted);font-weight:500}
 /* 20-12: coach full screen */
@@ -1704,7 +1703,7 @@ body.hin .stack[aria-expanded="true"] .stk-sum .stk-chev{transform:rotate(-135de
       <button class="themebtn" id="playBtn" title="Play intro" aria-label="Play intro"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
       <button class="themebtn" id="themeBtn" title="Light / dark" aria-label="Toggle dark mode" hidden></button>
       <button class="themebtn stackbtn" id="stackBtn" type="button" title="Stack" aria-label="What is Stack?" onclick="openSheet('about')"></button>
-      <button class="themebtn" id="boostBtn" title="Boost" aria-label="Boost: quotes or intro" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 2.8 5.6 13.2h6l-1.2 8 7.6-10.4h-6z"/></svg></button>
+      <button class="themebtn" id="boostBtn" title="Boost" aria-label="Boost: quotes" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 2.8 5.6 13.2h6l-1.2 8 7.6-10.4h-6z"/></svg></button>
       <div class="boost-menu" id="boostMenu" hidden><button type="button" data-bm="quotes">Quotes</button><button type="button" data-bm="intro">Intro</button></div>
       <button class="themebtn" id="setBtn" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
@@ -2339,10 +2338,9 @@ function renderSheet(){if(!sheetMod)return;$('fsIc').classList.toggle('rnd',shee
   if(sheetMod==='about'){renderAbout();return;}
   if(sheetMod==='coach'){renderCoachSheet();return;}
   if(sheetMod==='boost'){const Q=(S.quotes||[]).length;$('fsIc').innerHTML='<svg viewBox="0 0 24 24"><path d="M13.2 2.8 5.6 13.2h6l-1.2 8 7.6-10.4h-6z"/></svg>';$('fsT').textContent='Boost';$('fsSc').innerHTML='<i>A quick lift</i>';
-    // 20-12: the quotes straight away (swipe, a fresh order each time), the intro video behind a small button underneath
+    // 20-12: the quotes straight away (swipe, a fresh order each time); the intro video moved to the Stack sheet
     const QQ=(S.quotes||[]).filter(Boolean).map(q=>[Math.random(),q]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-    $('fsB').innerHTML=(QQ.length?`<div class="bq"><div class="q-track" id="bqTrack">${QQ.map(q=>`<div class="q-slide"><p>${esc(q)}</p></div>`).join('')}</div>${QQ.length>1?`<div class="q-dots" id="bqDots">${QQ.map((_,i)=>`<button type="button" aria-label="Quote ${i+1}" data-bq="${i}"${i?'':' class="on"'}></button>`).join('')}</div>`:''}</div>`:'<p class="bq-none">No quotes yet. Add them in Settings.</p>')
-      +'<button type="button" class="bq-why" data-bm="intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Watch the why</button>';
+    $('fsB').innerHTML=(QQ.length?`<div class="bq"><div class="q-track" id="bqTrack">${QQ.map(q=>`<div class="q-slide"><p>${esc(q)}</p></div>`).join('')}</div>${QQ.length>1?`<div class="q-dots" id="bqDots">${QQ.map((_,i)=>`<button type="button" aria-label="Quote ${i+1}" data-bq="${i}"${i?'':' class="on"'}></button>`).join('')}</div>`:''}</div>`:'<p class="bq-none">No quotes yet. Add them in Settings.</p>');
     const t=$('bqTrack'),dots=$('bqDots');
     if(t&&dots){t.onscroll=()=>{const i=Math.round(t.scrollLeft/t.clientWidth);dots.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i));};
       dots.onclick=e=>{const b=e.target.closest('[data-bq]');if(b)t.scrollTo({left:+b.dataset.bq*t.clientWidth,behavior:'smooth'});};}
@@ -3191,10 +3189,11 @@ function openSettings(){if(!auth)return askLogin();
 const STACK_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="3" rx="1.5" class="tk"/><rect x="4" y="6" width="13" height="3" rx="1.5"/><rect x="4" y="10.5" width="16" height="3" rx="1.5" class="tk"/><rect x="4" y="10.5" width="9.5" height="3" rx="1.5"/><rect x="4" y="15" width="16" height="3" rx="1.5" class="tk"/><rect x="4" y="15" width="11" height="3" rx="1.5"/></svg>';
 $('stackBtn').innerHTML=STACK_SVG; // 20-12: Stack button in the header, next to Boost
 function renderAbout(){$('fsIc').innerHTML=STACK_SVG;$('fsT').textContent='Stack';$('fsSc').innerHTML='<i>Small habits, stacked daily</i>';
-  const bar=(l,w)=>`<div class="ab-r"><span class="ab-l">${l}</span><i class="ab-b"><b style="width:${w}%"></b></i></div>`;
-  $('fsB').innerHTML=`<div class="ab-x"><p>Three bars. Fill each a little every day.<br>Stack good days up.</p>
+  const bar=(l,w,d)=>`<div class="ab-r"><span class="ab-l">${l}</span><i class="ab-b"><b style="width:${w}%"></b></i><span class="ab-d">${d}</span></div>`;
+  $('fsB').innerHTML=`<div class="ab-x"><p>Three bars, three habits. Fill each one a little every day. Stack those days up, and that is progress.</p>
   ${bar('Training',88,'Move your body')}${bar('Nutrition',62,'Eat well, drink enough')}${bar('Sleep',40,'Rest and recover')}
-  <p class="ab-m">Three bars, one stack. Habits stack too: a good day makes the next one easier.</p></div>`;}
+  <p class="ab-f">Your coach tells you which bar needs you most.</p></div>
+  <button type="button" class="bq-why" data-bm="intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Watch the why</button>`;} // 20-12: the intro lives here now, not under Boost
 // list with rows (×) and an add field with a plus: what you add shows straight away
 function setRow(n,it,ml,isNew){return `<div class="set-f${isNew?' new':''}"><input name="${n}" maxlength="${ml}" value="${esc(it.v)}">${it.st?`<span class="${it.ok?'ok':''}">${it.st}</span>`:''}<button type="button" class="set-rm" data-rm aria-label="Remove">×</button></div>`;}
 function setList(n,items,ph,ml){return `<div class="set-list" data-list="${n}" data-ml="${ml}">${items.map(it=>setRow(n,it,ml)).join('')}
