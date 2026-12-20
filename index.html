@@ -649,6 +649,10 @@ body.ov #actionCard,body.ov #todayCard,body.ov .stack,body.ov #progCard{display:
 .dc{position:relative}.dc .dpc{display:none}
 .dgrid.wk .dc .dpc{display:block;position:absolute;left:0;right:0;top:calc(100% + 4px);text-align:center;font-style:normal;font-size:11px;font-weight:700;color:var(--text)}
 .dgrid.wk .dc .dpc.td{color:var(--accent)}
+/* 20-12: a good night (4+, what the coach counts) gets a small check badge bottom-right of its smiley */
+.cday.rated .gn{position:absolute;right:-3px;bottom:-3px;width:15px;height:15px;border-radius:50%;background:var(--text);box-shadow:0 0 0 2px var(--surface);display:grid;place-items:center}
+.cday.rated.today .gn{background:var(--accent)}
+.cday.rated .gn svg{width:11px;height:11px;stroke:var(--surface)!important;stroke-width:3.2!important;fill:none}
 .dgrid.wk{margin-bottom:22px}
 #monthView .month:has(.smwrap){display:block}
 .smwrap{display:flex;justify-content:center;padding:10px 0 4px}
@@ -1322,6 +1326,8 @@ body.plan-open .plan-tog .hb-c{transform:rotate(180deg)}
 .tr-c{border:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;display:inline-block;width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 2.5px var(--border);background:var(--surface);vertical-align:middle}
 .tr-c .xm{left:-6px;top:-6px;width:50px;height:50px}.tr-c .xm path{stroke:var(--text)!important}
 .tr-c.on{background:var(--surface)}
+/* 20-12: Today's training cross like the calendar, a bit smaller */
+.tr-c{width:30px;height:30px}.tr-c .xm{left:-4.5px;top:-4.5px;width:39px;height:39px}
 .hb-none{visibility:hidden}
 .hb-tr .ov-row{cursor:default}
 .ctl{width:38px;flex:none;display:flex;justify-content:center;align-items:center}
@@ -1531,6 +1537,7 @@ html body.itot .chart-tog{width:32px!important;height:32px!important}
 /* Coach v6 (06-12): minimal, foldable */
 #ovCoach.ov-coach{padding:14px 16px!important}
 .c6-h{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;width:100%;padding:0;background:none;border:0;font:inherit;text-align:left;color:var(--text);cursor:pointer}
+.c6-tt{display:flex;flex-direction:column;min-width:0;gap:1px}.c6-n{font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .c6-t{font-size:14.5px;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .c6-i{width:16px;height:16px;margin-top:1.5px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .c6-c{width:16px;height:16px;margin-top:1.5px;fill:none;stroke:var(--muted);stroke-width:2;transition:transform .2s}
@@ -2373,7 +2380,7 @@ function coachMsg(){const D=coachData(),W=D.w,F=D.f,Sl=D.s,T=D.t,L=D.L,k1=v=>(v>
   if(lv){mine=true;head=`${lv.lbl} is your lever.`;
     why=`Your weeks with ${lv.lbl.toLowerCase()}: ${k1(lv.eff)} kg/wk faster growth.`;
     if(lv.k==='sleep'){rows=[sleepRow()];note='Lights out by 23:00';}else{rows=[foodRow(lv.c)];acts=tick(lv.c);}}
-  else if(fuelGap&&(!sleepGap||F.top[0].w>=4)){const g=F.top.slice(0,2);
+  else if(fuelGap&&(!sleepGap||F.top[0].w>=4)){const g=F.top.slice(0,3);
     head=`${g[0].lbl} holds you back.`; // only the biggest gap; the others show when opened
     why=g[0].it==='Water'?`Water drives training and recovery${xOn().includes('Creatine')?', and creatine needs it':''}. Drink between meals, not with them.`
       :hard?`You trained ${T.c}× last week. Missed meals cost growth.`:'Missed meals are missed growth.';
@@ -2383,7 +2390,9 @@ function coachMsg(){const D=coachData(),W=D.w,F=D.f,Sl=D.s,T=D.t,L=D.L,k1=v=>(v>
   else if(W&&W.behind&&F&&F.solid){head='Portions too small.';why=hard?`You trained ${T.c}× last week: eat for it.`:'The ticks are there, the amount is not.';note='One extra handful each meal';}
   else if(F&&F.gaps.some(g=>g.miss>=1)){const g=F.gaps[0];head=`${g.lbl}: not daily yet.`;why='Close to perfect. Finish the job.';rows=[foodRow(g)];acts=tick(g);}
   else if(F||Sl){head='Next: one extra snack a day.';why='Everything is ticked. More fuel, more growth.';note='One extra snack';}
-  return {head,why,rows,acts,note:note,W,status,mine,well:coachWell(D,won),learn:L.ready?(mine?`From ${L.weeks} weeks of your own data`:''):`Learning your patterns · ${Math.min(L.weeks,C_NEED)}/${C_NEED} weeks`};}
+  // 20-12: the runner-up stays visible on the closed card ("Next: Protein 4/14")
+  const nx=F&&F.top.find(g=>!rows.some(r=>r.lbl===g.lbl));const next=nx?`${nx.lbl} ${nx.n}/${F.days}`:(sleepGap&&!/sleep/i.test(head)?'Sleep':'');
+  return {head,next,why,rows,acts,note:note,W,status,mine,well:coachWell(D,won),learn:L.ready?(mine?`From ${L.weeks} weeks of your own data`:''):`Learning your patterns · ${Math.min(L.weeks,C_NEED)}/${C_NEED} weeks`};}
 const COACH_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>';
 // Coach v6 (06-12): folded = one line to improve (→) + one line that goes well (✓); open = dots, today's tick, the rest
 // 5: this week on Today: day score per day as a small ring; tap a day of the last 7 to look at it
@@ -2409,7 +2418,7 @@ function renderCoach(){const el=$('ovCoach');if(!el)return;
   const rows=c.rows.map(r=>`<div class="c6-l dn">${sv('dn')}<span>${r.lbl} ${r.n}/${r.d}</span></div>`).join('');
   let bar='';if(c.W&&c.W.need&&!c.W.done){const r=Math.max(0,Math.min(1,c.W.pace/c.W.need)),f=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1);
     bar=`<div class="c6-p"><span>${f(c.W.pace)}</span><i><b style="width:${Math.round(r*100)}%"></b></i><span>${f(c.W.need)} kg/wk</span></div>`;}
-  el.innerHTML=`<button type="button" class="c6-h" data-coachtog aria-expanded="${open}"><span class="c6-tile mas"><img src="data:image/svg+xml,${MASCOT[mascotOf(c.head)]}" alt=""></span><span class="c6-t">${c.head}</span><svg class="c6-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`
+  el.innerHTML=`<button type="button" class="c6-h" data-coachtog aria-expanded="${open}"><span class="c6-tile mas"><img src="data:image/svg+xml,${MASCOT[mascotOf(c.head)]}" alt=""></span><span class="c6-tt"><span class="c6-t">${c.head}</span>${!open&&(c.next||c.rows[1])?`<span class="c6-n">Next: ${c.rows[1]?c.rows[1].lbl+' '+c.rows[1].n+'/'+c.rows[1].d:c.next}</span>`:''}</span><svg class="c6-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`
     +(open?rows:'')
     +(open&&good.length?good.join(''):'')
     +(open&&c.learn?`<div class="c6-x"><p class="c6-m">${c.learn}</p></div>`:'');
@@ -2680,7 +2689,7 @@ function renderProcess(){
 // Food/Sleep: a partly done day shows a blue progress ring (and % in the week view); the cross only comes at 100%
 function dayBtn(k,T,cls=''){const d=parse(k).getDate();
   // Sleep: the night's smiley sits in the circle, its score underneath (blue today, black before)
-  if(MODS[mod].rating){const r=rateOf(k);if(r)return `<div class="dc"><button class="cday rated${k===todayIso?' today':''}${cls}" data-wd="${k}" title="${fmtD(k)} · ${RATE[r-1].l}" aria-label="${fmtD(k)}: ${RATE[r-1].l}">${face(r-1)}</button><i class="dpc${k===todayIso?' td':''}">${r*20}</i></div>`;}
+  if(MODS[mod].rating){const r=rateOf(k);if(r)return `<div class="dc"><button class="cday rated${k===todayIso?' today':''}${cls}" data-wd="${k}" title="${fmtD(k)} · ${RATE[r-1].l}" aria-label="${fmtD(k)}: ${RATE[r-1].l}">${face(r-1)}${r>=4?'<span class="gn" aria-label="Good night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg></span>':''}</button><i class="dpc${k===todayIso?' td':''}">${r*20}</i></div>`;}
   // Nutrition: no cross at 100%, just a closed ring with 100%
   const on=T.has(k)&&mod!=='food';
   const f=!on&&mod!=='training'&&k<=todayIso?Math.min(1,dayVal(mod,k)/100):0,pc=Math.round(f*100),full=on&&mod!=='training';
