@@ -1,6 +1,6 @@
 {
-  "name": "Base",
-  "short_name": "Base",
+  "name": "Health",
+  "short_name": "Health",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
