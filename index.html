@@ -1583,12 +1583,13 @@ html body.itot .chart-tog{width:32px!important;height:32px!important}
 .ov-about button{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:6px 10px;cursor:pointer;font:inherit;color:var(--muted);font-size:13px;font-weight:700}
 .ab-dot{width:34px;height:34px;border-radius:50%;background:var(--surface);box-shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.08);display:grid;place-items:center}
 :root[data-theme="dark"] .ab-dot{box-shadow:none;border:1px solid var(--border)}
+.ab-x p.ab-m{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--border)}
 #coachOn{margin-left:auto}.set-sec .rem-name>span{flex:1;min-width:0}.set-sec .rem-name>span i{white-space:normal!important;overflow:visible!important}.set-sec .rem-name input{width:120px!important;max-width:120px!important;flex:none}.set-sec .cset-m~.rem-on{margin-top:14px}
 .cset-m{display:flex;justify-content:space-between;gap:6px;margin:2px 0 12px}.cset-m span{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0 8px;border-radius:14px;background:var(--surface2)}.cset-m img{width:44px;height:44px}.cset-m i{font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted)}
 .fs-ic.rnd{border-radius:50%!important;background:var(--surface)!important;box-shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.08)!important;color:var(--text)}.fs-ic.rnd svg{width:24px;height:24px;fill:currentColor;stroke:none}.fs-ic.rnd svg .tk{fill:var(--border)}
 .stackbtn svg{width:20px;height:20px;fill:currentColor;stroke:none}.stackbtn svg .tk{fill:var(--border)}
 .ab-x p{margin:0 0 14px;font-size:14px;font-weight:500;line-height:1.45}.ab-x p.ab-f{margin:14px 0 0;color:var(--muted);font-size:13px}
-.ab-r{display:grid;grid-template-columns:76px 1fr;column-gap:10px;row-gap:2px;align-items:center;margin:10px 0}
+.ab-r{display:grid;grid-template-columns:76px 1fr;column-gap:10px;row-gap:2px;align-items:center;margin:14px 0}
 .ab-l{font-size:13px;font-weight:700}.ab-b{height:10px;border-radius:6px;background:var(--border);overflow:hidden;display:block}.ab-b b{display:block;height:100%;border-radius:6px;background:var(--text)}
 .ab-d{grid-column:2;font-size:12px;color:var(--muted);font-weight:500}
 /* 20-12: coach full screen */
@@ -3190,10 +3191,10 @@ function openSettings(){if(!auth)return askLogin();
 const STACK_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="3" rx="1.5" class="tk"/><rect x="4" y="6" width="13" height="3" rx="1.5"/><rect x="4" y="10.5" width="16" height="3" rx="1.5" class="tk"/><rect x="4" y="10.5" width="9.5" height="3" rx="1.5"/><rect x="4" y="15" width="16" height="3" rx="1.5" class="tk"/><rect x="4" y="15" width="11" height="3" rx="1.5"/></svg>';
 $('stackBtn').innerHTML=STACK_SVG; // 20-12: Stack button in the header, next to Boost
 function renderAbout(){$('fsIc').innerHTML=STACK_SVG;$('fsT').textContent='Stack';$('fsSc').innerHTML='<i>Small habits, stacked daily</i>';
-  const bar=(l,w,d)=>`<div class="ab-r"><span class="ab-l">${l}</span><i class="ab-b"><b style="width:${w}%"></b></i><span class="ab-d">${d}</span></div>`;
-  $('fsB').innerHTML=`<div class="ab-x"><p>Three bars, three habits. Fill each one a little every day. Stack those days up, and that is progress.</p>
+  const bar=(l,w)=>`<div class="ab-r"><span class="ab-l">${l}</span><i class="ab-b"><b style="width:${w}%"></b></i></div>`;
+  $('fsB').innerHTML=`<div class="ab-x"><p>Three bars. Fill each a little every day.<br>Stack good days up.</p>
   ${bar('Training',88,'Move your body')}${bar('Nutrition',62,'Eat well, drink enough')}${bar('Sleep',40,'Rest and recover')}
-  <p class="ab-f">Your coach tells you which bar needs you most.</p></div>`;}
+  <p class="ab-m">Three bars, one stack. Habits stack too: a good day makes the next one easier.</p></div>`;}
 // list with rows (×) and an add field with a plus: what you add shows straight away
 function setRow(n,it,ml,isNew){return `<div class="set-f${isNew?' new':''}"><input name="${n}" maxlength="${ml}" value="${esc(it.v)}">${it.st?`<span class="${it.ok?'ok':''}">${it.st}</span>`:''}<button type="button" class="set-rm" data-rm aria-label="Remove">×</button></div>`;}
 function setList(n,items,ph,ml){return `<div class="set-list" data-list="${n}" data-ml="${ml}">${items.map(it=>setRow(n,it,ml)).join('')}
