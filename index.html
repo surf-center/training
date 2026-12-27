@@ -1807,6 +1807,7 @@ body.hin .stack[aria-expanded="true"] .stk-sum .stk-chev{transform:rotate(-135de
 .ov-bar.sg{display:flex;gap:3px;background:none}.ov-bar.sg i{position:static;flex:1;width:auto;height:100%;border-radius:9px;background:var(--surface2)}.ov-bar.sg i.f{background:var(--text)}
 .dgrid.wk .dc:has(.rated) .dpc,.dgrid.wk:has(.rated) .dpc{display:none!important}.dgrid.wk:has(.rated){margin-bottom:6px}.cg em{display:none}
 .hb-tr .ov-row{cursor:pointer}body.ov #ovRows .hb-tr .ov-v{display:block}
+.sw-st{display:flex!important;flex-direction:row!important;align-items:center;gap:4px;flex:none!important}.sw-st b{min-width:48px;text-align:center;font-size:16px!important;font-weight:800;color:var(--text)}.sw-st button{all:unset;box-sizing:border-box;width:36px;height:36px;border-radius:50%;background:var(--surface);color:var(--text);text-align:center;font:700 20px/36px var(--font);cursor:pointer;-webkit-tap-highlight-color:transparent}.sw-st button:disabled{opacity:.3}.sw-st button:focus-visible{outline:2px solid var(--accent)}
 </style>
 </head>
 <body>
@@ -2231,7 +2232,9 @@ function checksHTML(d){const M=MODS[mod];let h='';
   return h;}
 // ---------- scores (0-100): what you did vs what your plan asks, per module and in total ----------
 // A day's value: Training 1 if trained; Food = share of ticks done (water counts as one, up to the goal); Sleep = share of ticks.
-const WEIGHT={training:35,food:50,sleep:15}; // 27-12: food and training drive the goal, sleep is a self-rating (was 25/50/25)
+// 27-12: how much each part counts in the total; yours to set under Settings > Score. Saved as "t35f50s15" (a Sheet would turn 10/10/80 into a date)
+const W_DEF='t35f50s15',wParse=v=>{const x=/^t(\d+)f(\d+)s(\d+)$/.exec(String(v||'')),a=x&&x.slice(1).map(Number);return a&&a[0]+a[1]+a[2]===100&&Math.min(...a)>=10?a:[35,50,15];};
+const scW=()=>wParse(S&&S.settings&&S.settings.scoreW),WEIGHT={get training(){return scW()[0]},get food(){return scW()[1]},get sleep(){return scW()[2]}};
 // the basics make 100 (Food: water, breakfast, lunch, dinner); bonus actions add +5 each on top
 function frac(m,d){const M=MODS[m];
   if(m==='training')return has(d,'Training')?1:0;
@@ -3484,6 +3487,7 @@ function openSettings(){if(!auth)return askLogin();
       <div class="rem-r"><span><b>Training</b><i>Days a week</i></span><input type="number" inputmode="numeric" name="t_training" min="1" max="7" aria-label="Training days a week" value="${pwOf('training')}"></div>
       ${['food','sleep'].filter(m=>userMods().includes(m)).map(m=>`<div class="rem-r"><span><b>${MODS[m].label}</b><i>Score</i></span><input type="number" inputmode="numeric" name="t_${m}" min="30" max="100" aria-label="${MODS[m].label} target" value="${targetOf(m)}"></div>`).join('')}
       ${userMods().length>1?`<div class="rem-r"><span><b>Total</b><i>Automatic</i></span><b class="t-tot" id="tTot">${autoTotal()}</b></div>`:''}</div>`)}
+    ${gMods().length===3?sec('Share of total score',`<input type="hidden" name="scoreW" value="t${WEIGHT.training}f${WEIGHT.food}s${WEIGHT.sleep}"><div class="rem">${gMods().map((m,i)=>`<div class="rem-r"><span><b>${MODS[m].label}</b></span><span class="sw-st"><button type="button" data-sw="${i}" data-d="-5" aria-label="${MODS[m].label} counts less">−</button><b aria-live="polite">${WEIGHT[m]}%</b><button type="button" data-sw="${i}" data-d="5" aria-label="${MODS[m].label} counts more">+</button></span></div>`).join('')}</div>`,'How much each part counts in your total. Always adds up to 100%.','<button type="button" class="set-play muted" id="swReset">Reset</button>'):''}
     ${sec('Water goal',`<input type="range" class="set-range" name="waterL" min="1" max="2.5" step="0.5" value="${wGoal()/2}"><div class="set-scale"><span>1 L</span><span>2.5 L</span></div>`,'',`<b class="set-wv" id="setWv">${L(wGoal()*500)} L</b>`)}
     ${sec('Nutrition extras',`<div class="set-x">${EXTRAS.map(a=>`<input name="x_${a}" maxlength="${X_MAX}" placeholder="Off" value="${esc(xLbl(a))}">`).join('')}</div>`,'Name them yourself. Leave empty to switch off.')}
     ${sec('Friends',setList('f',FL.map(f=>({v:f.name,st:f.mutual?'Friends':'Waiting',ok:f.mutual})),'Add a friend',30),'You see each other once you both add each other.')}
@@ -3495,13 +3499,18 @@ function openSettings(){if(!auth)return askLogin();
     const set={};if(+f.waterL.value!==wGoal()/2)set.waterL=f.waterL.value;EXTRAS.forEach(a=>{const v=f['x_'+a].value.trim().slice(0,X_MAX);if(v!==xLbl(a))set['x_'+a]=v;});
     const num=(el,lo,hi)=>{const n=el?parseInt(el.value,10):NaN;return n?Math.min(hi,Math.max(lo,n)):null;},tw=num(f.t_training,1,7); // targets
     if(tw&&tw!==pwOf('training'))set.daysPerWeek=String(tw);['food','sleep'].forEach(m=>{const n=num(f['t_'+m],30,100);if(n&&n!==targetOf(m))set[MODS[m].target]=String(n);});
+    if(f.scoreW&&f.scoreW.value!==`t${WEIGHT.training}f${WEIGHT.food}s${WEIGHT.sleep}`)set.scoreW=f.scoreW.value;
     Object.assign(S.settings,set);S.modules=mods;S.friendList=fr.map(n=>({name:n,mutual:(S.friendList||[]).some(x=>x.mutual&&x.name.toLowerCase()===n.toLowerCase())}));
     const q=listVals(f,'q').map(x=>x.slice(0,200)).slice(0,20),qCh=q.join('\n')!==(S.quotes||[]).join('\n');
     if(qCh){S.quotes=q;renderQuotes();}
     save(Object.assign({type:'prefs',modules:mods,friends:fr,settings:set},qCh?{quotes:q}:{}));});
   setListWire($('dlgForm'));wireRem();
   const F=$('dlgForm');F.querySelectorAll('[data-seg] button').forEach(b=>b.onclick=()=>{const g=b.parentElement;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));F[g.dataset.seg].value=b.dataset.v;});
-  const tq=()=>{if($('tTot'))$('tTot').textContent=autoTotal({food:F.t_food&&+F.t_food.value,sleep:F.t_sleep&&+F.t_sleep.value});};[F.t_food,F.t_sleep].forEach(i=>{if(i)i.oninput=tq;});
+  const tq=()=>{if(!$('tTot'))return;const k=S.settings.scoreW;if(F.scoreW)S.settings.scoreW=F.scoreW.value;try{$('tTot').textContent=autoTotal({food:F.t_food&&+F.t_food.value,sleep:F.t_sleep&&+F.t_sleep.value});}finally{if(k===undefined)delete S.settings.scoreW;else S.settings.scoreW=k;}};
+  if(F.scoreW){const sw=a=>{F.scoreW.value=`t${a[0]}f${a[1]}s${a[2]}`;F.querySelectorAll('.sw-st').forEach((e,i)=>{e.querySelector('b').textContent=a[i]+'%';const B=e.querySelectorAll('button');B[0].disabled=a[i]<=10;B[1].disabled=a[i]>=80;});$('swReset').hidden=F.scoreW.value===W_DEF;tq();};
+    // what one part gains, the largest other part gives (and the other way round), so it is always 100%
+    F.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{const a=wParse(F.scoreW.value),i=+b.dataset.sw,d=+b.dataset.d,o=[0,1,2].filter(x=>x!==i).sort((x,y)=>a[y]-a[x])[0];if(a[i]+d<10||a[o]-d<10)return;a[i]+=d;a[o]-=d;sw(a);});
+    $('swReset').onclick=()=>sw(wParse(W_DEF));sw(wParse(F.scoreW.value));}[F.t_food,F.t_sleep].forEach(i=>{if(i)i.oninput=tq;});
   F.waterL.oninput=()=>$('setWv').textContent=L(F.waterL.value*1000)+' L';}
 // 20-12: small Stack logo at the bottom of Settings; tap = what Stack means, with the bars of the logo
 const STACK_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="3" rx="1.5" class="tk"/><rect x="4" y="6" width="13" height="3" rx="1.5"/><rect x="4" y="10.5" width="16" height="3" rx="1.5" class="tk"/><rect x="4" y="10.5" width="9.5" height="3" rx="1.5"/><rect x="4" y="15" width="16" height="3" rx="1.5" class="tk"/><rect x="4" y="15" width="11" height="3" rx="1.5"/></svg>';
