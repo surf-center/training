@@ -1260,7 +1260,6 @@ body.itot #ovSeg [data-p="day"]{display:none!important}
 .g-c{margin:0 0 20px;padding:14px;border-radius:16px;background:var(--surface2)}.g-c p{margin:0 0 12px;font-size:13px;font-weight:500;color:var(--muted)}.g-c p b{display:block;font-size:15px;font-weight:800;color:var(--text)}.g-c>div{display:flex;gap:8px}.g-c .g-b{background:var(--surface)!important}.g-c button{height:42px!important}
 .g-u{margin-top:18px;border-top:1px solid var(--border)}.g-sw{position:relative;flex:none;width:46px;height:28px;padding:0;border-radius:99px;background:color-mix(in srgb,var(--text) 16%,var(--surface))}.g-sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--surface);transition:transform .2s}.g-sw.on{background:var(--text)}.g-sw.on::after{transform:translateX(18px)}
 .g-nav{display:flex;gap:8px;margin-top:14px}.g .g-n,.g .g-b{flex:1;height:48px;border-radius:15px;font-size:15px;font-weight:800;background:var(--text);color:var(--surface)}.g .g-b{background:var(--surface2);color:var(--text)}
-.c6-tile.mas{position:relative}.c6-tile.mas img.c6-mini{position:absolute;right:-7px;bottom:-4px;width:20px;height:20px;box-sizing:border-box;padding:1px;border-radius:50%;background:var(--surface);box-shadow:0 0 0 1.5px var(--surface)}
 #dlgForm .rem-r input[name^="t_"]{width:92px!important;text-align:center;-moz-appearance:textfield;appearance:textfield}#dlgForm .rem-r input[name^="t_"]::-webkit-inner-spin-button{display:none}#dlgForm .rem-r input[name="t_total"]::placeholder{color:var(--muted);opacity:1}
 body.itot .ov-top{position:relative}body.itot .ov-stats{display:flex;gap:16px;position:absolute;right:0;top:10px}body.itot .ov-side{flex:1 1 100%!important}
 .ov-stats span{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-size:12px;line-height:1.2;font-weight:500;color:var(--muted)}
@@ -1677,7 +1676,7 @@ html body.itot .chart-tog{width:32px!important;height:32px!important}
 .xblocks.n1{grid-template-columns:1fr}.xblocks.n1 .xb{height:auto;padding:12px 14px;border-radius:13px}.xblocks.n1 .xb{justify-content:flex-start;gap:12px}.xblocks.n1 .xb span{flex:1;font-size:15px}.xblocks.n1 .xb.on .mrow-i{stroke:var(--text)}.xblocks.n1 .xb i{width:24px;height:24px;box-shadow:inset 0 0 0 1.8px var(--muted2)}.xblocks.n1 .xb i svg{width:14px;height:14px}
 /* 4: coach header gets a tile like the rows above; lines below line up with the text */
 .c6-h{align-items:center;gap:12px}.c6-h .c6-c{margin-top:0}
-.c6-tile{width:30px;height:30px;border-radius:10px;background:var(--surface2);display:grid;place-items:center}.c6-tile.mas,.ov-coach .c6-tile.mas{width:40px;height:40px;margin:-4px 0;background:none;border-radius:0}.c6-tile.mas img{width:100%;height:100%;display:block}.c6-tile .c6-i{margin:0}.c6-tile .c6-i.coach{width:18px;height:18px;stroke-width:2.1}
+.c6-tile{width:30px;height:30px;border-radius:10px;background:var(--surface2);display:grid;place-items:center}.c6-tile.mas,.ov-coach .c6-tile.mas{width:54px;height:54px;margin:-8px 0 -8px -4px;background:none;border-radius:0}.c6-tile.mas img{width:100%;height:100%;display:block}.c6-tile .c6-i{margin:0}.c6-tile .c6-i.coach{width:18px;height:18px;stroke-width:2.1}
 .ov-coach .c6-l{grid-template-columns:30px 1fr;gap:12px}.ov-coach .c6-l .c6-i{justify-self:center}
 .ov-coach .c6-b,.ov-coach .c6-x{padding-left:42px}
 @media (min-width:381px){.c6-tile{width:34px;height:34px;border-radius:11px}.ov-coach .c6-l{grid-template-columns:34px 1fr}.ov-coach .c6-b,.ov-coach .c6-x{padding-left:46px}}
@@ -1712,6 +1711,7 @@ body.insl #ovWkRow{display:none!important}
 .ov-num span{font-size:14px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;color:var(--muted)!important}
 .ov-num span:empty{display:none}
 body.hin.ov .ov-delta .dp{font-weight:500}
+.ov-tb{display:none}body.hin.ov .ov-top{flex-wrap:wrap}body.hin.ov .ov-tb{display:block;margin-bottom:8px;flex:0 0 100%;height:8px;border-radius:8px;overflow:hidden;background:color-mix(in srgb,var(--text) 12%,transparent)}.ov-tb i{display:block;height:100%;border-radius:8px;background:var(--text);transition:width .4s cubic-bezier(.2,.8,.2,1)}
 .ov-v i{font-weight:500!important}
 .hello{font-weight:500!important}
 .mrow-l{font-weight:500!important}.mrow.on .mrow-l{font-weight:800!important}
@@ -1777,7 +1777,7 @@ body.hin .stack[aria-expanded="true"] .stk-sum .stk-chev{transform:rotate(-135de
   <div class="card" id="overCard" hidden>
     <div class="label">
       <select id="totSel" class="tot-sel" aria-label="Period"></select><button type="button" class="chart-tog" data-totchart aria-label="Show chart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-7"/></svg></button><div class="seg" id="ovSeg" aria-label="Score period"><button data-p="day">Day</button><button data-p="week">Week</button><button data-p="month">Month</button><button data-p="year">Year</button></div></div>
-    <div class="ov-top"><div id="ovRing"></div><div class="ov-side"><div class="ov-num" id="ovNum"></div><div class="ov-delta" id="ovDelta"></div><div class="ov-ins" id="ovIns"></div><div class="ov-note" id="ovNote"></div></div><div class="ov-stats" id="ovStats"></div></div>
+    <div class="ov-top"><div id="ovRing"></div><div class="ov-side"><div class="ov-num" id="ovNum"></div><div class="ov-delta" id="ovDelta"></div><div class="ov-ins" id="ovIns"></div><div class="ov-note" id="ovNote"></div></div><div class="ov-stats" id="ovStats"></div><div class="ov-tb" id="ovTb" aria-hidden="true"><i></i></div></div>
     <!-- Home 29-11: deze week per dag een rondje met de dagscore; tik = meer inzicht -->
     <div class="ov-rows" id="ovRows"></div>
     <div class="ov-week" id="ovWeek"></div><div class="ov-dd" id="ovDD" hidden></div>
@@ -2399,6 +2399,7 @@ function renderOverview(){$('homeIn').hidden=true;$('ovIns').textContent='';if(!
     const all=hMods().filter(x=>x!=='training').every(hDone),isT=homeDay===todayIso;// 20-12: no comparisons on Today any more, just which day you are looking at
     const dd=parse(homeDay),dn=isT?'Today':homeDay===addD(todayIso,-1)?'Yesterday':dd.toLocaleDateString(LOC,{weekday:'long'});
     $('ovDelta').innerHTML=`<span class="ov-day"><b>${dn}</b><i>${dd.toLocaleDateString(LOC,{weekday:isT?'short':undefined,day:'numeric',month:'short'})}</i></span>`;}
+  $('ovTb').firstElementChild.style.width=(tot||0)+'%'; // Today: same total bar as in Insights
   $('ovNote').textContent=tot==null?'Tick your first actions to get a score.':tot>=90?'Excellent. Keep the chain going.':tot>=70?'Solid. 1% better every day.':tot>=40?'Building. One more action today.':'Start small: one action today.';
   const psc=scoresAt(P,prevKey(P,K));
   const dTxt=(v,pv)=>v==null||pv==null?'':`<span class="dl ${v-pv>=0?'up':'dn'}">${v-pv>=0?'+':''}${v-pv}</span>`;
@@ -2608,7 +2609,7 @@ function renderCoach(){const el=$('ovCoach');if(!el)return;
   let bar='';if(c.W&&c.W.need&&!c.W.done){const r=Math.max(0,Math.min(1,c.W.pace/c.W.need)),f=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1);
     bar=`<div class="c6-p"><span>${f(c.W.pace)}</span><i><b style="width:${Math.round(r*100)}%"></b></i><span>${f(c.W.need)} kg/wk</span></div>`;}
   const nx=c.rows[1]?c.rows[1].lbl:(c.next||'').replace(/ \d+\/\d+$/,''); // 27-12: the second point also gets its mascot, small, as a badge at the bottom right of the big one
-  el.innerHTML=`<button type="button" class="c6-h" data-coachtog aria-expanded="${open}"><span class="c6-tile mas"><img src="data:image/svg+xml,${MASCOT[mascotOf(c.head)]}" alt="">${nx&&mascotOf(nx)!==mascotOf(c.head)?`<img class="c6-mini" src="data:image/svg+xml,${MASCOT[mascotOf(nx)]}" alt="">`:''}</span><span class="c6-tt"><span class="c6-t">${c.head}</span>${!open&&(c.next||c.rows[1])?`<span class="c6-n">Also watch your ${(x=>/sleep/i.test(x)?'sleep':x.toLowerCase())(nx)}.</span>`:''}</span></button>`
+  el.innerHTML=`<button type="button" class="c6-h" data-coachtog aria-expanded="${open}"><span class="c6-tile mas"><img src="data:image/svg+xml,${MASCOT[mascotOf(c.head)]}" alt=""></span><span class="c6-tt"><span class="c6-t">${c.head}</span>${!open&&(c.next||c.rows[1])?`<span class="c6-n">Also watch your ${(x=>/sleep/i.test(x)?'sleep':x.toLowerCase())(nx)}.</span>`:''}</span></button>`
     +(open?rows:'')
     +(open&&good.length?good.join(''):'')
     +(open&&c.learn&&!/^Learning/.test(c.learn)?`<div class="c6-x"><p class="c6-m">${c.learn}</p></div>`:''); // 20-12: no 'Learning your patterns' line
