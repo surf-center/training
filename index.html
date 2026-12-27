@@ -3332,7 +3332,6 @@ function openSettings(){if(!auth)return askLogin();
     ${sec('Water goal',`<input type="range" class="set-range" name="waterL" min="1" max="2.5" step="0.5" value="${wGoal()/2}"><div class="set-scale"><span>1 L</span><span>2.5 L</span></div>`,'',`<b class="set-wv" id="setWv">${L(wGoal()*500)} L</b>`)}
     ${sec('Nutrition extras',`<div class="set-x">${EXTRAS.map(a=>`<input name="x_${a}" maxlength="${X_MAX}" placeholder="Off" value="${esc(xLbl(a))}">`).join('')}</div>`,'Name them yourself. Leave empty to switch off.')}
     ${sec('Friends',setList('f',FL.map(f=>({v:f.name,st:f.mutual?'Friends':'Waiting',ok:f.mutual})),'Add a friend',30),'You see each other once you both add each other.')}
-    ${sec('Goal','<button type="button" class="set-play" onclick="this.closest(\'dialog\').close(\'cancel\');openGoal()">Set or view your goal</button>')}
     ${sec('Quotes',setList('q',(S.quotes||[]).map(q=>({v:q})),'Add a quote',200),'',`${(S.quotes||[]).length?'<button type="button" class="set-play" onclick="this.closest(\'dialog\').close();openQuotes(true)">Show</button>':''}`)}
     ${sec('About','<button type="button" class="set-play" onclick="this.closest(\'dialog\').close(\'cancel\');openSheet(\'about\')">What is Stack?</button>')}`,
   f=>{try{localStorage.setItem('training.themeMode',f.theme.value);localStorage.removeItem('training.themeOverride')}catch(e){}setTheme(wantedTheme());
@@ -3589,6 +3588,7 @@ function playIntro(force){
   // Calm build-up: one stable board, one line at a time; each outcome lands after its term.
   // [term, outcome sentence, negative, formula pieces this line adds at the top]
   const rows=[
+    ['A goal','gives today a direction.',false,[]], // 27-12: opening line, chosen by Jelle
     ['Goal without deadline','Only a dream.',true,[]],
     ['Goal <i>+</i> deadline','You have an objective.',false,['Goal','Deadline']],
     ['Goal <i>+</i> deadline <i>+</i> plan','You have a strategy.',false,['Plan']],
@@ -3605,8 +3605,8 @@ function playIntro(force){
   const parts=[];const step=(fx,gap)=>parts.push({fx,gap});
   R.forEach((r,n)=>{
     step(()=>{R.forEach((x,k)=>x.classList.toggle('past',k<n));r.classList.add('in');},680);   // term
-    step(()=>{r.classList.add('eq');addTop(n);},n===0?1350:1300);                          // outcome + formula grows at the top
-    if(n===0)step(()=>r.classList.add('gone'),450);                                          // fantasy fades out of the way
+    step(()=>{r.classList.add('eq');addTop(n);},n<2?1350:1300);                          // outcome + formula grows at the top
+    if(n<2)step(()=>r.classList.add('gone'),450);                                          // fantasy fades out of the way
   });
   step(()=>B.classList.add('out'),600);
   step(()=>E.classList.add('in'),700);
