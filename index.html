@@ -441,7 +441,7 @@ dialog button.ghost{height:46px;padding:0 18px;border:none;border-radius:14px;ba
 .k6-row.in{opacity:1;transform:none}
 .k6-row.past{opacity:1}
 .k6-row.gone{opacity:0;max-height:0;margin-top:-22px;overflow:hidden}
-.k6-t{font-size:min(30px,6.6vw);font-weight:900;letter-spacing:-.03em;line-height:1.05;color:#fff;text-transform:uppercase}
+.k6-t{font-size:min(32px,7.4vw);font-weight:800;letter-spacing:-.035em;line-height:1.12;color:#fff}
 .k6-t i,.k6-o i{font-style:normal;color:#fff}
 /* blue marker line that sweeps in under 'consistency in action' (works across wrapped lines) */
 .who{all:unset;cursor:pointer;font:inherit;font-weight:900;color:var(--text);padding:0 .08em;margin-left:-.08em;-webkit-tap-highlight-color:transparent;
@@ -746,7 +746,7 @@ body.ov #actionCard,body.ov #todayCard,body.ov .stack,body.ov #progCard{display:
 .k5-word.out{opacity:0;transform:translateY(-38vh) scale(.12);filter:blur(2px);transition:opacity .35s ease,transform .45s cubic-bezier(.6,0,.4,1),filter .3s}
 .k5-end{position:relative;opacity:0;transform:translateY(24px);transition:opacity .4s ease,transform .6s cubic-bezier(.16,1,.3,1)}
 .k5-end.in{opacity:1;transform:none}
-.k5-cta{font-size:min(88px,16.5vw);font-weight:900;letter-spacing:-.045em;line-height:.9;color:#fff;text-transform:uppercase;text-align:left}
+.k5-cta{font-size:min(88px,18vw);font-weight:800;letter-spacing:-.045em;line-height:1;color:#fff;text-align:left}
 .k5-x{position:absolute;left:50%;top:50%;width:min(300px,62vw);height:min(300px,62vw);margin:calc(min(300px,62vw)/-2) 0 0 calc(min(300px,62vw)/-2);overflow:visible;opacity:0;transform:scale(2.2) rotate(-14deg);pointer-events:none}
 .k5-x path{fill:none;stroke:#2563eb;stroke-width:15;stroke-linecap:round;mix-blend-mode:normal}
 .k5-end.stamp .k5-x{opacity:.92;transform:scale(1) rotate(-4deg);transition:transform .32s cubic-bezier(.3,1.6,.5,1),opacity .12s ease}
@@ -1248,6 +1248,8 @@ body.itot #ovSeg [data-p="day"]{display:none!important}
 .gw-t{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}.gw-t::-webkit-scrollbar{display:none}
 .gw-t section{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;padding:16px max(24px,calc(50% - 191px))}
 .gw-t small{font-size:14px;font-weight:700;color:var(--muted);margin-bottom:10px}.gw-t h2{margin:0 0 12px;font-size:40px;line-height:1.08;font-weight:800;letter-spacing:-1.4px}.gw-t p{margin:0;font-size:16px;font-weight:500;color:var(--muted)}
+.gk-b{display:flex;gap:4px;height:72px;margin:0 0 14px;overflow-x:auto;scrollbar-width:none}.gk-b::-webkit-scrollbar{display:none}.gk-b button{all:unset;cursor:pointer;flex:1 0 13px;max-width:28px;height:100%;display:flex;align-items:flex-end;-webkit-tap-highlight-color:transparent}.gk-b i{display:block;width:100%;border-radius:5px;background:color-mix(in srgb,var(--text) 18%,transparent)}.gk-b .on i{background:var(--text)}.gk-b button:focus-visible i{outline:2px solid var(--accent);outline-offset:2px}
+.gk-h{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 14px;font-size:16px;font-weight:800}.gk-a{margin:0 0 16px}.g .gk-g{margin:0 0 18px;font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-1px}.g .gk-g i{display:block;margin-top:4px;font-style:normal;font-size:14px;font-weight:600;letter-spacing:0;color:var(--muted)}.g .gk+.g-c{margin-top:20px}.gk-h span{font-size:13px;font-weight:600;color:var(--muted)}.gk-h span b{font-size:20px;font-weight:800;color:var(--text)}
 .gw-t .g-s{font-size:30px;line-height:1.28;letter-spacing:-.8px;color:var(--text);font-weight:800}.gw-t .g-p{margin:0 0 22px}.gw-t .g-p>div{font-size:17px}.gw-t .g-p>i{height:12px;background:color-mix(in srgb,var(--text) 10%,transparent)}
 .gw-d{display:flex;justify-content:center;gap:6px}.gw-d i{width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--text) 20%,transparent)}.gw-d i.on{background:var(--text)}
 /* 27-12: goal sheet */
@@ -2216,7 +2218,7 @@ function expScore(m,a,b,yr){const st=startOf(m);if(yr&&st&&a<st)a=st;if(m==='tra
 // your Nutrition and Sleep targets and a full training plan (100), weighted like the total score itself
 // one helpful line (27-12): which habit adds most to your total, against its own target. A running period counts at its expected end
 function gainLine(p,k,now){const sc=scoresAt(p,k),g=userMods().filter(m=>sc[m]!=null).map(m=>{const v=now?Math.max(sc[m],expOf(m,p)||0):sc[m],t=m==='training'?100:targetOf(m);return {m,d:Math.round(t-v)};});if(!g.length)return '';
-  const x=g.filter(a=>a.d>0).sort((a,b)=>b.d*WEIGHT[b.m]-a.d*WEIGHT[a.m])[0];return x?`${now?'Most to gain':'Lowest'}: ${MODS[x.m].label}, ${x.d} below target`:'Everything on target';}
+  const x=g.filter(a=>a.d>0).sort((a,b)=>b.d*WEIGHT[b.m]-a.d*WEIGHT[a.m])[0];return x?`${MODS[x.m].label} ${x.d} below target`:'Everything on target';}
 function autoTotal(t={}){const o={};userMods().forEach(m=>{o[m]=m==='training'?100:Math.min(100,t[m]||targetOf(m));});return totalScore(o)||80;}
 function totTarget(){return autoTotal();} // 27-12: always follows from the other targets, no separate number
 // expected score of one part for the running week, month or year (null = nothing to expect)
@@ -3386,11 +3388,26 @@ function goalCheck(){const st=S.settings,from=[gFrom()||'',st.goalCheck||''].sor
   const s=m=>m==='training'?1:5,lo=c.filter(x=>x.n<=1&&x.t-s(x.m)>=(x.m==='training'?1:30)).sort((a,b)=>a.n-b.n)[0],hi=c.filter(x=>x.n>=3&&x.t+s(x.m)<=(x.m==='training'?7:95)).sort((a,b)=>b.n-a.n)[0],x=lo||hi;
   return x?{m:x.m,n:x.n,from:x.t,to:x.t+(lo?-1:1)*s(x.m)}:null;}
 const gWeekNo=W=>gClamp(Math.ceil(Math.round((parse(todayIso)-parse(gFrom()))/864e5)/7),1,W);
-const gVal=(m,mon)=>m==='training'?[...trained()].filter(k=>k>=mon&&k<=addD(mon,6)&&k<=todayIso).length:modScore(m,mon,addD(mon,6))||0;
-function goalRows(mon){const st=S.settings,kg=Number(st.targetKg)||null,now=gKg();
+const gHas=(m,mon)=>{const f=startOf(m);return !!f&&addD(mon,6)>=f;}; // training is counted from the ticks, not with trained(): that one follows the module you opened last
+
+const gVal=(m,mon)=>m==='training'?new Set(S.actions.filter(a=>a.action==='Training'&&a.date>=mon&&a.date<=addD(mon,6)&&a.date<=todayIso).map(a=>a.date)).size:modScore(m,mon,addD(mon,6))||0;
+function goalRows(mon){const st=S.settings,kg=Number(st.targetKg)||null,W=weights().filter(x=>x.kg>0&&x.date<=addD(mon,6)),now=W.length?Math.round(W[W.length-1].kg*10)/10:null;
   const bar=(l,v,t,p)=>`<div class="g-p"><div><b>${l}</b><span>${v} of ${t}</span></div><i><b style="width:${gClamp(p,0,100)}%"></b></i></div>`;
-  return gMods().map(m=>{const t=gTgt(m),v=gVal(m,mon),u=m==='training'?'×':'';return bar(MODS[m].label,v+u,t+u,v/t*100);}).join('')
+  return gMods().filter(m=>gHas(m,mon)).map(m=>{const t=gTgt(m),v=gVal(m,mon),u=m==='training'?'×':'';return bar(MODS[m].label,v+u,t+u,v/t*100);}).join('')
     +(gWeight(gType())&&kg&&now?(k0=>{const p=k0&&k0!==kg?gClamp(Math.round((now-k0)/(kg-k0)*100),0,100):0;return `<div class="g-p"><div><b>Weight</b><span>${fmtKg(now)} of ${fmtKg(kg)} kg</span></div>${p?`<i><b style="width:${p}%"></b></i>`:''}${k0?`<small>Started at ${fmtKg(k0)} kg${p?`, ${p}% of the way`:''}</small>`:''}</div>`;})(gKg0()):'');}
+// 27-12: every week since the start as a small bar (total score); tap one to look back
+const gBase=()=>iso(mondayOf(parse(gFrom()))),gWk=k=>{const a=parse(k),b=parse(addD(k,6)),M=d=>d.toLocaleDateString('en-GB',{month:'short'});return `${a.getDate()}${M(a)===M(b)?'':' '+M(a)}–${b.getDate()} ${M(b)}`;};
+function gWeeks(sel){const cur=iso(mondayOf(new Date())),L=[];for(let k=gBase();k<=cur&&L.length<104;k=addD(k,7))L.push(k);
+  const t=k=>k===cur?'This week':k===addD(cur,-7)?'Last week':gWk(k),sc=k=>totalScore(scoresAt('week',k===cur?todayIso:k)),v=sc(sel);
+  const F=L.filter(k=>k<cur).map(sc).filter(x=>x!=null),all=F.length?Math.round(F.reduce((a,b)=>a+b,0)/F.length):null; // since the start = average of the finished weeks
+  return (all!=null?`<div class="gk-h gk-a"><b>Since start</b><span><b>${all}</b> / 100</span></div>`:'')+(L.length>1?`<div class="gk-b" role="group" aria-label="Weeks since the start">${L.map(k=>{const x=sc(k);return `<button type="button" data-gk="${k}" class="${k===sel?'on':''}" aria-pressed="${k===sel}" aria-label="${t(k)}: ${x==null?'no score':x}"><i style="height:${Math.max(6,gClamp(x||0,0,100))}%"></i></button>`;}).join('')}</div>`:'')
+    +`<div class="gk-h"><b>${t(sel)}</b><span>${v==null?'':`<b>${v}</b> / 100`}</span></div>${goalRows(sel)}`;}
+const gWeeksBox=sel=>`<div class="gk">${gWeeks(sel)}</div>`,gkEnd=()=>document.querySelectorAll('.gk-b').forEach(b=>{b.scrollLeft=b.scrollWidth;});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gk]');if(!b)return;const x=b.closest('.gk'),l=b.parentElement.scrollLeft,k=b.dataset.gk;x.innerHTML=gWeeks(k);x.querySelector('.gk-b').scrollLeft=l;x.querySelector(`[data-gk="${k}"]`).focus({preventScroll:true});});
+// swipe the week itself: right = a week earlier, left = later (not in the slides, there a swipe changes the slide)
+{let x0=null,y0=0;const F=$('fsB');F.addEventListener('touchstart',e=>{const g=e.target.closest('.gk');x0=g&&!e.target.closest('.gk-b')&&e.touches.length===1?e.touches[0].clientX:null;y0=x0==null?0:e.touches[0].clientY;},{passive:true});
+F.addEventListener('touchend',e=>{if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.5)return;
+  const on=F.querySelector('.gk-b .on'),n=on&&(dx>0?on.previousElementSibling:on.nextElementSibling);if(n){n.click();const b=F.querySelector('.gk-b .on');if(b)b.scrollIntoView({block:'nearest',inline:'nearest'});}},{passive:true});}
 // full-screen slides after a tap on the goal notification: your goal, your week, what is next
 function openGoalShow(){const st=S.settings;if(!gFrom())return openGoal();
   const end=st.deadline||addD(gFrom(),56),W=Math.max(1,Math.round((parse(end)-parse(gFrom()))/6048e5)),n=gWeekNo(W),over=todayIso>=end,dow=new Date().getDay();
@@ -3403,10 +3420,10 @@ function openGoalShow(){const st=S.settings;if(!gFrom())return openGoal();
   const btn=over?'<button type="button" class="g-n" data-gw="new">Set a new goal</button>':c?`<button type="button" class="g-b" data-gw="keep">Keep ${c.from}${un}</button><button type="button" class="g-n" data-gw="take">Yes</button>`:'<button type="button" class="g-n" data-gw="close">Done</button>';
   const el=$('gshow');el.innerHTML=`<div class="gw-h"><b>Week ${n}/${W}</b><button type="button" class="fs-x" data-gw="close" aria-label="Close">×</button></div>
     <div class="gw-t" id="gwT"><section><small>Your goal</small>${gSentence({type:gType(),training:M.includes('training')&&gTgt('training'),food:M.includes('food')&&gTgt('food'),sleep:M.includes('sleep')&&gTgt('sleep'),kg,end})}</section>
-    <section><small>${prev?'Last week':'This week'}</small>${goalRows(mon)}</section><section><small>${over?'Finished':c?'4-week check':'Next week'}</small>${last}</section></div>
+    <section>${gWeeksBox(mon)}</section><section><small>${over?'Finished':c?'4-week check':'Next week'}</small>${last}</section></div>
     <div class="gw-f g"><div class="gw-d"><i class="on"></i><i></i><i></i></div><div class="g-nav" id="gwN"></div></div>`;
   let at=-1;const T=$('gwT'),paint=()=>{const i=gClamp(Math.round(T.scrollLeft/(T.clientWidth||1)),0,2);if(i===at)return;at=i;el.querySelectorAll('.gw-d i').forEach((d,k)=>d.classList.toggle('on',k===i));$('gwN').innerHTML=i<2?'<button type="button" class="g-n" data-gw="next">Next</button>':btn;};
-  T.addEventListener('scroll',paint,{passive:true});el.hidden=false;document.body.classList.add('fs-open');T.scrollLeft=0;paint();}
+  T.addEventListener('scroll',paint,{passive:true});el.hidden=false;document.body.classList.add('fs-open');T.scrollLeft=0;paint();gkEnd();}
 function closeGoalShow(){$('gshow').hidden=true;if(!sheetMod)document.body.classList.remove('fs-open');}
 $('gshow').addEventListener('click',e=>{const b=e.target.closest('[data-gw]');if(!b)return;const a=b.dataset.gw,T=$('gwT');
   if(a==='next'){T.scrollBy({left:T.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return;}
@@ -3416,12 +3433,12 @@ function goalAnswer(yes){const c=goalCheck(),o={goalCheck:todayIso};if(c&&yes)o[
 function renderGoal(){if(!GS)GS={view:gFrom()?'goal':'edit',step:1};const st=S.settings,B=$('fsB');$('fsIc').innerHTML=GI;$('fsT').textContent='Your goal';
   if(GS.view==='goal'){const end=st.deadline||addD(gFrom(),56),W=Math.max(1,Math.round((parse(end)-parse(gFrom()))/6048e5)),n=gWeekNo(W),over=todayIso>end;
     $('fsSc').innerHTML=over?'<i>Finished</i>':`<b>Week ${n}</b><i>of ${W}</i>`;const mon=iso(mondayOf(new Date())),kg=Number(st.targetKg)||null;
-    const rows=goalRows(mon);
+    const rows=gWeeksBox(mon);setTimeout(gkEnd,0);
     const c=goalCheck(),un=c&&c.m==='training'?'×':'';
-    B.innerHTML=`<div class="g">${gSentence({type:gType(),training:gMods().includes('training')&&gTgt('training'),food:gMods().includes('food')&&gTgt('food'),sleep:gMods().includes('sleep')&&gTgt('sleep'),kg,end})}
-      ${c&&!over?`<div class="g-c"><p><b>${MODS[c.m].label} from ${c.from}${un} to ${c.to}${un}?</b>You reached it ${c.n} of the last 4 weeks.</p><div><button type="button" class="g-b" data-ga="keep">Keep ${c.from}${un}</button><button type="button" class="g-n" data-ga="take">Yes</button></div></div>`:''}
-      <h4>This week</h4>${rows}
-      <div class="g-r g-u"><span><b>Goal updates</b><i>${S.push?'Sunday evening, once a week':'Turn on Remind me in Settings first'}</i></span><button type="button" class="g-sw${S.push&&st.goalPushOff!=='1'?' on':''}" role="switch" aria-checked="${!!S.push&&st.goalPushOff!=='1'}" aria-label="Goal updates" data-ga="push"${S.push?'':' disabled'}></button></div>
+    // 27-12: progress first (goal line, score since the start, weeks); the suggestion and the switch come after it. The targets themselves stand next to each bar.
+    B.innerHTML=`<div class="g"><h3 class="gk-g">${gWeight(gType())&&kg?`${+kg} kg`:'Stay on target'}<i>${over?'ended':gWeight(gType())&&kg?'by':'until'} ${gDate(end)}</i></h3>${rows}
+      ${c&&!over?`<div class="g-c"><p><b>${MODS[c.m].label} from ${c.from}${un} to ${c.to}${un}?</b>Reached ${c.n} of 4 weeks</p><div><button type="button" class="g-b" data-ga="keep">Keep ${c.from}${un}</button><button type="button" class="g-n" data-ga="take">Yes</button></div></div>`:''}
+      <div class="g-r g-u"><span><b>Goal updates</b><i>${S.push?'Sunday evening':'Needs Remind me in Settings'}</i></span><button type="button" class="g-sw${S.push&&st.goalPushOff!=='1'?' on':''}" role="switch" aria-checked="${!!S.push&&st.goalPushOff!=='1'}" aria-label="Goal updates" data-ga="push"${S.push?'':' disabled'}></button></div>
       <div class="g-nav"><button type="button" class="${over?'g-n':'g-b'}" data-ga="edit">${over?'Set a new goal':'Change goal'}</button></div></div>`;return;}
   if(!GS.type)goalEdit();$('fsSc').innerHTML=`<b>Step ${GS.step}</b><i>of 3</i>`;let h='';
   if(GS.step===1)h=`<h3>Your weight</h3><div class="g-o">${Object.entries(GT).map(([k,l])=>`<button type="button" class="${GS.type===k?'on':''}" data-ga="type" data-k="${k}" aria-pressed="${GS.type===k}">${l}</button>`).join('')}</div>
