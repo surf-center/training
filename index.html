@@ -1805,6 +1805,8 @@ body.hin .stack[aria-expanded="true"] .stk-sum .stk-chev{transform:rotate(-135de
 .tf .rck{width:14px;height:14px;background-size:10px;box-shadow:0 0 0 2px var(--surface)}.tf .rck[style*="100%"]{margin-left:-5px}
 .ov-n:has(.stk-n){white-space:nowrap}.stk-n{display:inline-flex;align-items:center;margin-left:8px;font-size:13px;font-weight:800;letter-spacing:0;vertical-align:-2px}.stk-n svg,.stk-b svg{width:14px;height:14px;flex:none;margin-right:1px}.fl1{fill:var(--fl1,#e5383b)}.fl2{fill:var(--fl2,#ffb057)}.stk-b{display:inline-flex;align-items:center;gap:4px}
 .ov-bar.sg{display:flex;gap:3px;background:none}.ov-bar.sg i{position:static;flex:1;width:auto;height:100%;border-radius:9px;background:var(--surface2)}.ov-bar.sg i.f{background:var(--text)}
+.dgrid.wk .dc:has(.rated) .dpc,.dgrid.wk:has(.rated) .dpc{display:none!important}.dgrid.wk:has(.rated){margin-bottom:6px}.cg em{display:none}
+.hb-tr .ov-row{cursor:pointer}body.ov #ovRows .hb-tr .ov-v{display:block}
 </style>
 </head>
 <body>
@@ -2520,7 +2522,7 @@ function hRow(m,v,P,K,open){
   if(m==='training'&&ov&&homeIn()){const on=has(homeDay,'Training'),mo=iso(mondayOf(parse(homeDay))),pw=pwOf('training'),wn=[...Array(7)].filter((_,i)=>has(addD(mo,i),'Training')).length;
     return `<div class="hb hb-tr" data-hbody="training"><div class="ov-row" data-hblk="training" role="button" tabindex="0"><span class="ov-ic${on||(pw&&wn>=pw)?' done':''}"><svg viewBox="0 0 24 24">${MODS[m].icon}</svg></span>
       <span class="ov-mid"><span class="ov-n">${MODS[m].label}${homeDay===todayIso?streakTag(m):''}</span><span class="ov-bar${pw?' sg':''}"${pw?` role="img" aria-label="${wn} of ${pw} this week"`:''}>${pw?[...Array(pw)].map((_,i)=>`<i class="${i<wn?'f':''}"></i>`).join(''):`<i style="width:${on?100:0}%"></i>`}</span></span>
-      <b class="ov-v"></b><span class="ctl"><button type="button" class="tr-c${on?' on':''}" data-trtoggle aria-pressed="${on}" aria-label="Trained today">${on?crossSVG(homeDay,false):''}</button></span></div></div>`;}
+      <b class="ov-v"></b></div></div>`;}
   const {sum,body}=hBody(m);
   const td=ov&&homeIn(),tg=td&&m!=='training'?targetOf(m):100,val=m==='training'&&P==='day'&&!itot()?(has(K,'Training')?`<span class="ov-x">${crossSVG(K,!ovDay)}</span>`:'<span class="ov-box" aria-label="Not yet"></span>'):(v==null?'–':v)+(v!=null?`<i>/ ${tg}</i>`:'');
   return `<div class="hb${open?' open':''}" data-hbody="${m}"><button type="button" class="ov-row" data-hblk="${m}" aria-expanded="${open}"><span class="ov-ic${(ov&&homeIn()?dayVal(m,homeDay)>=targetOf(m):itot()&&v!=null&&v>=(m==='training'?100:targetOf(m)))?' done':''}"><svg viewBox="0 0 24 24">${MODS[m].icon}</svg></span>
@@ -2874,8 +2876,8 @@ function renderMods(){const U=userMods();if(!U.includes(mod))mod=U[0];
       const t0=new Date(),mo=iso(new Date(t0.getFullYear(),t0.getMonth(),1)),me=iso(new Date(t0.getFullYear(),t0.getMonth()+1,0)),wk0=iso(mondayOf(t0)),tg=tr?100:targetOf(mod);
       const over=(a,b)=>{const [,p,c]=trainCount(a,b);return p?Math.max(100,c/p*100):100;},bar=(l,a,b)=>{const v=a?modScore(mod,a,b):null;return v==null?'':`<div class="tf"><span>${l}</span><i><b${v>=tg?' class="ok"':''} style="width:${v}%"></b>${v>=tg?`<u class="rck" style="left:${tr?Math.min(100,Math.round(1e4/over(a,b))):tg}%"></u>`:tr||tg>=100?'':`<s class="ov-tg" title="Target ${tg}" style="left:${tg}%"></s>`}</i><b>${v}</b></div>`;};
       // your best full week: a record to beat (training has its streak instead)
-      let best='';if(!tr&&startOf(mod)){let bs=null,bw=null;for(let k=iso(mondayOf(parse(startOf(mod))));k<wk0;k=addD(k,7)){if(k<startOf(mod))continue;const x=modScore(mod,k,addD(k,6));if(x!=null&&(bs==null||x>=bs)){bs=x;bw=k;}}if(bw)best=bar('Best week',bw,addD(bw,6));}
-      F.innerHTML=`<div class="fc-r"><span>Target</span><b>${tr?pwOf('training')+' days a week':targetOf(mod)}</b></div><div class="tfs">${bar('Week',wk0,addD(wk0,6))}${bar('Month',mo,me)}${best}</div>`
+      let best='';if(!tr&&startOf(mod)){let bs=null,bw=null;for(let k=iso(mondayOf(parse(startOf(mod))));k<wk0;k=addD(k,7)){if(k<startOf(mod))continue;const x=modScore(mod,k,addD(k,6));if(x!=null&&(bs==null||x>=bs)){bs=x;bw=k;}}if(bw)best=`<div class="fc-r"><span>Best week</span><b>${bs}</b></div>`;}
+      F.innerHTML=`<div class="fc-r"><span>Target</span><b>${tr?pwOf('training')+' days a week':targetOf(mod)}</b></div>${best}`
         +(n=>n?`<div class="fc-r"><span>In a row</span><b class="stk-b">${FLAME}${n} ${n===1?'week':'weeks'}</b></div>`:'')(streakN(mod))
         +'<button type="button" class="fc-b" data-goalopen>Goal</button>';}}
   $('stackN').textContent='+'+(more.length-(lap?1:0));$('stackN').hidden=!lap; // laptop: the pile starts with Goal, so show what is behind it
