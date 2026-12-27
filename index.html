@@ -1244,7 +1244,7 @@ body.itot #ovSeg [data-p="day"]{display:none!important}
 /* 27-12: goal slides, full screen */
 #gshow{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:radial-gradient(120% 80% at 20% 0%,#dbeafe 0%,#f4f5f8 55%,#fff 100%);color:var(--text);padding:calc(16px + env(safe-area-inset-top)) 0 calc(20px + env(safe-area-inset-bottom))}
 #gshow[hidden]{display:none}:root[data-theme="dark"] #gshow{background:radial-gradient(120% 80% at 20% 0%,#1e3a8a 0%,#0b1220 55%,#05080f 100%)}
-.gw-h,.gw-f{width:100%;max-width:430px;margin:0 auto;padding:0 24px}.gw-h{display:flex;align-items:center}.gw-h>b{font-size:20px;font-weight:800;letter-spacing:-.4px}
+.gw-h,.gw-f{width:100%;max-width:430px;margin:0 auto;padding:0 24px}.gw-h{display:flex;align-items:center}.gw-h>b i{display:block;margin-top:1px;font-style:normal;font-size:13px;font-weight:600;letter-spacing:0;color:var(--muted)}.gw-h>b{font-size:20px;font-weight:800;letter-spacing:-.4px}
 .gw-t{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}.gw-t::-webkit-scrollbar{display:none}
 .gw-t section{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;overflow-y:auto;padding:8px max(24px,calc(50% - 191px))}
 .gw-t small{font-size:14px;font-weight:700;color:var(--muted);margin-bottom:10px}.gw-t h2{margin:0 0 12px;font-size:40px;line-height:1.08;font-weight:800;letter-spacing:-1.4px}.gw-t p{margin:0;font-size:16px;font-weight:500;color:var(--muted)}
@@ -3445,7 +3445,7 @@ function openGoalShow(){const st=S.settings;if(!gFrom())return openGoal();
     :c?`<h2>${MODS[c.m].label}<br>from ${c.from}${un} to ${c.to}${un}?</h2><p>You reached it ${c.n} of the last 4 weeks.</p>`
     :w&&w.p<1?`<h2>Focus on<br>${MODS[w.m].label.toLowerCase()}.</h2><p>${tip[w.m]()}</p>`:`<h2>All on<br>target.</h2><p>Same again next week.</p>`;
   const btn=over?'<button type="button" class="g-n" data-gw="new">Set a new goal</button>':c?`<button type="button" class="g-b" data-gw="keep">Keep ${c.from}${un}</button><button type="button" class="g-n" data-gw="take">Yes</button>`:'<button type="button" class="g-n" data-gw="close">Done</button>';
-  const el=$('gshow');el.innerHTML=`<div class="gw-h"><b>Week ${n}/${W}</b><button type="button" class="fs-x" data-gw="close" aria-label="Close">×</button></div>
+  const el=$('gshow');el.innerHTML=`<div class="gw-h"><b>Week review<i>Week ${n} of ${W}</i></b><button type="button" class="fs-x" data-gw="close" aria-label="Close">×</button></div>
     <div class="gw-t" id="gwT"><section><small>Your goal</small>${gSentence({type:gType(),training:M.includes('training')&&gTgt('training'),food:M.includes('food')&&gTgt('food'),sleep:M.includes('sleep')&&gTgt('sleep'),kg,end})}</section>
     <section>${gWeeksBox(mon)}</section><section><small>${over?'Finished':c?'4-week check':'Next week'}</small>${last}</section></div>
     <div class="gw-f g"><div class="gw-d"><i class="on"></i><i></i><i></i></div><div class="g-nav" id="gwN"></div></div>`;
@@ -3570,12 +3570,18 @@ async function shareCal(){
   const title=$('actTtl').textContent,item=mod==='training'?'Training':null,done=d=>item?has(d,item):false;
   let days=[];if(actView==='week'){const a=iso(weekStart);days=[0,1,2,3,4,5,6].map(i=>addD(a,i));}
   else if(actView==='month'){const f=monthStart,n=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();days=Array.from({length:n},(_,i)=>iso(new Date(f.getFullYear(),f.getMonth(),i+1)));}
-  const wk=actView==='week',rows=wk?1:Math.ceil((((monthStart.getDay()+6)%7)+days.length)/7),cell=wk?130:96;
-  const gridH=item&&days.length?(wk?190:rows*cell+20):0,H=400+gridH+30;
+  const yr=actView==='year'&&!!item,wk=actView==='week',rows=wk?1:Math.ceil((((monthStart.getDay()+6)%7)+days.length)/7),cell=wk?130:96;
+  const gridH=yr?810:item&&days.length?(wk?190:rows*cell+20):0,H=400+gridH+30;
   const draw=x=>{
     x.font='900 210px Poppins';x.textAlign='center';x.fillText(big,SH_W/2,230);
-    x.font='700 44px Poppins';x.globalAlpha=.9;x.fillText(sub,SH_W/2,310);x.globalAlpha=1;
+    x.font='700 44px Poppins';x.globalAlpha=.9;x.fillText(sub,SH_W/2,322);x.globalAlpha=1;
     if(!gridH)return;const y0=390;
+    // the whole year: twelve small months, four next to each other; a cross = trained, a dot = not (lighter = still to come)
+    if(yr){for(let m=0;m<12;m++){const c=33,x0=SH_W/2+((m%4)-1.5)*255-3*c,yy=y0+Math.floor(m/4)*275,f=new Date(year,m,1),off=(f.getDay()+6)%7,n=new Date(year,m+1,0).getDate();
+        x.font='800 30px Poppins';x.textAlign='left';x.fillText(f.toLocaleDateString('en-GB',{month:'short'}).slice(0,3),x0-9,yy);
+        for(let i=0;i<n;i++){const k=i+off,d=iso(new Date(year,m,i+1)),cx=x0+(k%7)*c,cy=yy+34+Math.floor(k/7)*c;
+          if(done(d))shX(x,cx,cy,11);else{x.globalAlpha=d<=todayIso?.75:.4;x.beginPath();x.arc(cx,cy,4,0,7);x.fill();x.globalAlpha=1;}}}
+      x.textAlign='center';return;}
     if(wk){const L='MTWTFSS';days.forEach((d,i)=>{const cx=SH_W/2+(i-3)*cell,cy=y0+50;
         if(done(d))shX(x,cx,cy,34);else if(d<=todayIso){x.lineWidth=6;x.beginPath();x.arc(cx,cy,34,0,7);x.stroke();}else{x.beginPath();x.arc(cx,cy,8,0,7);x.fill();}
         x.font='700 34px Poppins';x.globalAlpha=.85;x.fillText(L[i],cx,cy+105);x.globalAlpha=1;});}
