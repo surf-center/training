@@ -2301,11 +2301,11 @@ function trSoFar(p,k){const [a,b]=period(p,k,'training'),st=startOf('training');
   return {c,g,G,run:run||(p==='year'&&todayIso<b)};}
 // the month next to the week: behind = 2+ days short of the plan so far. The step is what still fits at your own pace, never a catch-up marathon
 function trMonth(){const t=trSoFar('month',todayIso);if(!t||t.g-t.c<2)return null;const b=period('month',todayIso,'training')[1],left=Math.round((parse(b)-parse(todayIso))/864e5)+(has(todayIso,'Training')?0:1),need=t.G-t.c,fit=Math.ceil(left*pwOf('training')/7),n=Math.min(need,fit),d=parse(b).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-  return {...t,n,line:`${t.c} of ${t.g} workouts so far`,step:n<=0?'New month tomorrow: a fresh start.':n>=need?`${n} more by ${d} completes your plan.`:`Aim for ${n} more by ${d}.`};}
+  return {...t,n,line:`${t.c} of ${t.g} workouts complete`,step:n<=0?'New month tomorrow: a fresh start.':n>=need?`${n} more by ${d} completes your plan.`:`Aim for ${n} more by ${d}.`};}
 // one helpful line (27-12): which habit adds most to your total, against its own target. A running period counts at its expected end
 function gainLine(p,k,now){const sc=scoresAt(p,k),g=userMods().filter(m=>sc[m]!=null).map(m=>{const v=now?Math.max(sc[m],expOf(m,p)||0):sc[m],t=m==='training'?100:targetOf(m);return {m,d:Math.round(t-v)};});if(!g.length)return '';
   const x=g.filter(a=>a.d>0).sort((a,b)=>b.d*WEIGHT[b.m]-a.d*WEIGHT[a.m])[0];if(!x)return 'Everything on target';
-  if(x.m==='training'){const t=trSoFar(p,k);if(t)return `Training: ${t.c} of ${t.g} workouts${t.run?' so far':''}`;} // days, not points: the number above it is your total
+  if(x.m==='training'){const t=trSoFar(p,k);if(t)return `Training: ${t.c} of ${t.g} complete${t.run?' so far':''}`;} // days, not points: the number above it is your total
   return `${MODS[x.m].label}: ${sc[x.m]}, target ${targetOf(x.m)}`;}
 function autoTotal(t={}){const o={};userMods().forEach(m=>{o[m]=m==='training'?100:Math.min(100,t[m]||targetOf(m));});return totalScore(o)||80;}
 function totTarget(){return autoTotal();} // 27-12: always follows from the other targets, no separate number
@@ -2731,7 +2731,7 @@ function renderCoach(){const el=$('ovCoach');if(!el)return;
 function cnt14(r){const t=r.td==='on'||r.td==='off',win=t?[...(r.ds.length>=14?r.ds.slice(1):r.ds),todayIso]:r.ds;
   if(r.lbl==='Good sleep'){const n=win.filter(d=>rateOf(d)>0).length;return n<win.length/2?`${n} of ${win.length} rated`:`${win.filter(d=>rateOf(d)>=4).length} of ${n} nights`;}
   const n=(r.days||[]).slice(t&&r.ds.length>=14?1:0).filter(Boolean).length+(r.td==='on'?1:0);
-  if(r.plan)return n>=r.d&&r.mo?`${r.mo.c} of ${r.mo.g} this month`:`${n} of ${r.d} workouts`;
+  if(r.plan)return n>=r.d&&r.mo?`${r.mo.c} of ${r.mo.g} this month`:`${n} of ${r.d} complete`;
   return `${n} of ${win.length} days`;}
 function renderCoachSheet(){const c=coachMsg();if(!c.head){closeSheet();return;}
   const P={up:'M12 19V5M6 11l6-6 6 6',dn:'M12 5v14M6 13l6 6 6-6',mi:'M6.5 12h11',pl:'M12 6.5v11M6.5 12h11'},sv=t=>`<svg class="c6-i ${t}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[t]}"/></svg>`;
