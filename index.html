@@ -1727,6 +1727,7 @@ dialog.share #dlgForm{display:flex;flex-direction:column;min-height:100%;padding
 .ov-coach .c6-l{grid-template-columns:30px 1fr;gap:12px}.ov-coach .c6-l .c6-i{justify-self:center}
 .ov-coach .c6-b,.ov-coach .c6-x{padding-left:42px}
 @media (min-width:381px){.c6-tile{width:34px;height:34px;border-radius:11px}.ov-coach .c6-l{grid-template-columns:34px 1fr}.ov-coach .c6-b,.ov-coach .c6-x{padding-left:46px}}
+.cw .cw-m{margin:8px 0 0;font-size:12.5px;line-height:1.35;font-weight:500;color:var(--muted)}
 /* 5: this week row under the coach */
 #ovWkRow.ov-wk{padding:14px 16px 12px!important}
 .wkr-h{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -2264,9 +2265,19 @@ function expScore(m,a,b,yr){const st=startOf(m);if(yr&&st&&a<st)a=st;if(m==='tra
   return Math.round((sum+av*(N-n))/N);}
 // 27-12: the line to beat in the Total chart: reached = black bar, not reached = grey. Your own number (Settings) or automatic:
 // your Nutrition and Sleep targets and a full training plan (100), weighted like the total score itself
+// training in a period: c = days done, g = planned so far (same rule as the score), G = plan of the whole period
+function trSoFar(p,k){const [a,b]=period(p,k,'training'),st=startOf('training');if(!st||b<st||!pwOf('training'))return null;const [,G,c]=trainCount(a,b);let g=G;const run=p==='month'&&todayIso>=a&&todayIso<b;
+  if(run){const s0=iso(mondayOf(parse(st))),f=a>s0?a:s0,y=has(todayIso,'Training')?todayIso:addD(todayIso,-1);g=f>y?0:Math.floor(pwOf('training')*(Math.round((parse(y)-parse(f))/864e5)+1)/7);}
+  else if(p==='year')g=trainCount(a>st?a:st,b<todayIso?b:todayIso)[1];
+  return {c,g,G,run:run||(p==='year'&&todayIso<b)};}
+// the month next to the week: behind = 2+ days short of the plan so far. The step is what still fits at your own pace, never a catch-up marathon
+function trMonth(){const t=trSoFar('month',todayIso);if(!t||t.g-t.c<2)return null;const b=period('month',todayIso,'training')[1],left=Math.round((parse(b)-parse(todayIso))/864e5)+(has(todayIso,'Training')?0:1),need=t.G-t.c,fit=Math.ceil(left*pwOf('training')/7),n=Math.min(need,fit),d=parse(b).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  return {...t,n,line:`${t.c} of ${t.g} planned days so far`,step:n<=0?'New month tomorrow: a fresh start.':n>=need?`${n} more by ${d} completes your plan.`:`Aim for ${n} more by ${d}.`};}
 // one helpful line (27-12): which habit adds most to your total, against its own target. A running period counts at its expected end
 function gainLine(p,k,now){const sc=scoresAt(p,k),g=userMods().filter(m=>sc[m]!=null).map(m=>{const v=now?Math.max(sc[m],expOf(m,p)||0):sc[m],t=m==='training'?100:targetOf(m);return {m,d:Math.round(t-v)};});if(!g.length)return '';
-  const x=g.filter(a=>a.d>0).sort((a,b)=>b.d*WEIGHT[b.m]-a.d*WEIGHT[a.m])[0];return x?`${MODS[x.m].label} ${x.d} below target`:'Everything on target';}
+  const x=g.filter(a=>a.d>0).sort((a,b)=>b.d*WEIGHT[b.m]-a.d*WEIGHT[a.m])[0];if(!x)return 'Everything on target';
+  if(x.m==='training'){const t=trSoFar(p,k);if(t)return `Training: ${t.c} of ${t.g} planned days${t.run?' so far':''}`;} // days, not points: the number above it is your total
+  return `${MODS[x.m].label}: ${sc[x.m]}, target ${targetOf(x.m)}`;}
 function autoTotal(t={}){const o={};userMods().forEach(m=>{o[m]=m==='training'?100:Math.min(100,t[m]||targetOf(m));});return totalScore(o)||80;}
 function totTarget(){return autoTotal();} // 27-12: always follows from the other targets, no separate number
 // expected score of one part for the running week, month or year (null = nothing to expect)
@@ -2598,6 +2609,7 @@ function coachWell(D,won){const F=D.f,Sl=D.s,out=[];
 // − side first (1% better a day): a direct headline, the habit(s) behind it as 14-day dot strips, and what to do today
 // today's food and sleep are in, only training is behind: say that instead of asking for water you already had
 function coachMsg(){const c=coachMsg0();if(c&&c.head&&logOk(todayIso)&&!trOk(todayIso)){c.head='One workout to go.';c.why='Then your day is done.';c.only=1;}return c;}
+const TR0=()=>userMods().includes('training')?trMonth():null;
 function coachMsg0(){const D=coachData(),W=D.w,F=D.f,Sl=D.s,T=D.t,L=D.L,k1=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1);
   const hard=T&&T.plan&&T.c>T.plan;
   const cur=k=>k==='sleep'?Sl:F&&F.gaps.find(g=>g.k===k);
@@ -2607,7 +2619,7 @@ function coachMsg0(){const D=coachData(),W=D.w,F=D.f,Sl=D.s,T=D.t,L=D.L,k1=v=>(v
   const fuelGap=F&&F.top.length&&F.top[0].w>=2.5,sleepGap=Sl&&(Sl.bad||Sl.rate>=.4);
   const foodRow=g=>({lbl:g.lbl,td:cDone(todayIso,g.it)?'on':'na',days:F.ds.map(d=>cDone(d,g.it)),n:g.n,d:F.days,prev:g.prev,now:g.now,ds:F.ds,why:g.it==='Water'?'Water drives training and recovery.':EXTRAS.includes(g.it)?'An extra: nice on top of the basics.':'Every missed meal is missed growth.'}),sleepRow=()=>({lbl:'Good sleep',td:rateOf(todayIso)?(rateOf(todayIso)>=4?'on':'off'):'na',days:Sl.ds.map(d=>rateOf(d)>=4),n:Sl.good,d:Sl.ds.length,prev:Sl.prev,now:Sl.now,ds:Sl.ds,why:'Muscle grows while you sleep.'});
   const tick=g=>!has(todayIso,g.it)?[g]:[];
-  const TR=D.tr,trLate=!trOk(todayIso),trainGap=TR&&trLate&&(TR.rate>=.5||(TR.month===0&&TR.mday>=5)),trainRow=()=>({lbl:'Training',td:has(todayIso,'Training')?'on':'na',plan:TR.plan,days:TR.ds.map(d=>has(d,'Training')),n:TR.n,d:TR.need,prev:TR.prev,now:TR.now,ds:TR.ds,why:''});
+  const TM=TR0(),TR=D.tr,trLate=!trOk(todayIso),trainGap=TR&&trLate&&(TR.rate>=.5||(TR.month===0&&TR.mday>=5)),trainRow=()=>({lbl:'Training',td:has(todayIso,'Training')?'on':'na',plan:TR.plan,days:TR.ds.map(d=>has(d,'Training')),n:TR.n,d:TR.need,prev:TR.prev,now:TR.now,ds:TR.ds,why:'',mo:TM});
   let head='',why='',rows=[],acts=[],note='',mine=false,status='';
   if(W)status=W.done?'Goal reached':W.behind?'Behind pace':'On track';
   const stick=won&&W&&W.behind&&!lv&&!fuelGap&&!sleepGap;
@@ -2627,9 +2639,10 @@ function coachMsg0(){const D=coachData(),W=D.w,F=D.f,Sl=D.s,T=D.t,L=D.L,k1=v=>(v
   else if(W&&W.behind&&F&&F.solid){head='Portions too small.';why=hard?`You trained ${T.c}× last week: eat for it.`:'The ticks are there, the amount is not.';note='One extra handful each meal';}
   else if(F&&F.gaps.some(g=>g.miss>=1)){const g=F.gaps[0];head=`${g.lbl}: not daily yet.`;why='Close to perfect. Finish the job.';rows=[foodRow(g)];acts=tick(g);}
   else if(F||Sl){head='Next: one extra snack a day.';why='Everything is ticked. More fuel, more growth.';note='One extra snack';}
+  if(TM&&TR&&!rows.some(r=>r.lbl==='Training'))rows.splice(Math.min(rows.length,1),0,trainRow());
   // 20-12: the runner-up stays visible on the closed card ("Also watch your protein."), numbers only in the coach screen
   const nx=F&&F.top.find(g=>!rows.some(r=>r.lbl===g.lbl));const next=nx?`${nx.lbl} ${nx.n}/${F.days}`:(sleepGap&&!/sleep/i.test(head)?'Sleep':TR&&trLate&&TR.rate>=.25&&!/train/i.test(head)?'Training':'');
-  return {head,next,why,rows,acts,note:note,W,status,mine,well:coachWell(D,won),learn:L.ready?(mine?`From ${L.weeks} weeks of your own data`:''):`Learning your patterns · ${Math.min(L.weeks,C_NEED)}/${C_NEED} weeks`};}
+  return {tm:TM,head,next,why,rows,acts,note:note,W,status,mine,well:coachWell(D,won),learn:L.ready?(mine?`From ${L.weeks} weeks of your own data`:''):`Learning your patterns · ${Math.min(L.weeks,C_NEED)}/${C_NEED} weeks`};}
 const COACH_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>';
 // Coach v6 (06-12): folded = one line to improve (→) + one line that goes well (✓); open = dots, today's tick, the rest
 // 5: this week on Today: day score per day as a small ring; tap a day of the last 7 to look at it
@@ -2669,7 +2682,7 @@ function renderCoach(){const el=$('ovCoach');if(!el)return;
   let bar='';if(c.W&&c.W.need&&!c.W.done){const r=Math.max(0,Math.min(1,c.W.pace/c.W.need)),f=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1);
     bar=`<div class="c6-p"><span>${f(c.W.pace)}</span><i><b style="width:${Math.round(r*100)}%"></b></i><span>${f(c.W.need)} kg/wk</span></div>`;}
   const nx=c.rows[1]?c.rows[1].lbl:(c.next||'').replace(/ \d+\/\d+$/,''); // 27-12: the second point also gets its mascot, small, as a badge at the bottom right of the big one
-  el.innerHTML=`<button type="button" class="c6-h" data-coachtog aria-expanded="${open}"><span class="c6-tile mas ${mascotOf(c.head)}"><img src="data:image/svg+xml,${MASCOT[mascotOf(c.head)]}" alt=""></span><span class="c6-tt"><span class="c6-t">${run?'Day done.':holdT(c.head)}</span>${run?`<span class="c6-n">${run>1?`${run} days in a row. `:''}See you tomorrow.</span>`:c.only?`<span class="c6-n">${c.why}</span>`:!open&&(c.next||c.rows[1])?`<span class="c6-n">Also watch your ${(x=>/sleep/i.test(x)?'sleep':x.toLowerCase())(nx)}.</span>`:''}</span></button>`
+  el.innerHTML=`<button type="button" class="c6-h" data-coachtog aria-expanded="${open}"><span class="c6-tile mas ${mascotOf(c.head)}"><img src="data:image/svg+xml,${MASCOT[mascotOf(c.head)]}" alt=""></span><span class="c6-tt"><span class="c6-t">${run?'Day done.':holdT(c.head)}</span>${c.tm&&!c.only?`<span class="c6-n">Training this month: ${c.tm.c} of ${c.tm.g}.</span>`:run?`<span class="c6-n">${run>1?`${run} days in a row. `:''}See you tomorrow.</span>`:c.only?`<span class="c6-n">${c.why}</span>`:!open&&(c.next||c.rows[1])?`<span class="c6-n">Also watch your ${(x=>/sleep/i.test(x)?'sleep':x.toLowerCase())(nx)}.</span>`:''}</span></button>`
     +(open?rows:'')
     +(open&&good.length?good.join(''):'')
     +(open&&c.learn&&!/^Learning/.test(c.learn)?`<div class="c6-x"><p class="c6-m">${c.learn}</p></div>`:''); // 20-12: no 'Learning your patterns' line
@@ -2687,7 +2700,7 @@ function renderCoachSheet(){const c=coachMsg();if(!c.head){closeSheet();return;}
     // 20-12: weeks always Monday to Sunday: last week + this week; today fills blue as soon as it is done (27-12: every point, not only Training; a rated poor night = grey)
     const m0=iso(mondayOf(new Date())),cal=[...Array(7)].map((_,i)=>{const k=addD(m0,i);return k in on?(on[k]?'on':'off'):(k===todayIso?r.td||'na':'na');});
     const nOn=cal.filter(x=>x==='on').length,nAll=cal.filter(x=>x!=='na').length;
-    return `<div class="cw"><img src="data:image/svg+xml,${MASCOT[mascotOf(r.lbl)]}" alt=""><div><div class="cw-t"><b>${r.lbl}</b><span>${r.plan?`${nOn} of ${r.plan}`:nAll?`${nOn} of ${nAll} days`:'New week'}</span></div><div class="cw-d">${cal.map((x,i)=>`<i class="${x}${addD(m0,i)===todayIso?' td':''}">${x==='on'?'<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>':''}</i>`).join('')}</div></div></div>`;}).join('');
+    return `<div class="cw"><img src="data:image/svg+xml,${MASCOT[mascotOf(r.lbl)]}" alt=""><div><div class="cw-t"><b>${r.lbl}</b><span>${r.plan?`${nOn} of ${r.plan}`:nAll?`${nOn} of ${nAll} days`:'New week'}</span></div><div class="cw-d">${cal.map((x,i)=>`<i class="${x}${addD(m0,i)===todayIso?' td':''}">${x==='on'?'<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>':''}</i>`).join('')}</div>${r.mo?`<p class="cw-m">This month: ${r.mo.line}. ${r.mo.step}</p>`:''}</div></div>`;}).join('');
   const good=c.well.filter(w=>!c.rows.some(r=>w.t.startsWith(r.lbl))).sort((a,b)=>!!b.up-!!a.up).slice(0,3).map(w=>{const l=w.t.replace(/ \d+.*$/,'');return `<span class="cg"><i><img src="data:image/svg+xml,${MASCOT[mascotOf(l)]}" alt=""><em><svg viewBox="0 0 24 24"><path d="${w.up?P.up:'M6 12.5l4 4 8-9'}"/></svg></em></i>${l}</span>`;}).join('');
   const run=dayRun(),mk=mascotOf(c.head),why=run?`${run>1?`${run} days in a row. `:''}See you tomorrow.`:(c.why||'').split(/(?<=[.!])\s/)[0];
   $('fsB').innerHTML=`<div class="cs2"><div class="ch ${mk}"><img src="data:image/svg+xml,${MASCOT[mk]}" alt=""></div><h3>${run?'Day done.':c.head}</h3>${why?`<p>${why}</p>`:''}
@@ -3161,7 +3174,8 @@ function renderSum(){
   const goal=pw?(actView==='week'?(b>=actStart()?pw:0):Math.round(pw*days(from,b)/7)):0;
   // pace: training counts the whole week; Food/Sleep only from the first tick (a module started mid-week isn't 'behind')
   const exp=pw&&todayIso>=from?Math.min(goal,Math.round(pw*days(actView==='week'&&mod==='training'?a:from,todayIso<b?todayIso:b)/7)):0;
-  const pace=cnt-exp,gp=goal?Math.min(100,Math.round(cnt/goal*100)):0;
+  const tsf=mod==='training'&&actView==='month'&&todayIso>=a&&todayIso<b?trSoFar('month',todayIso):null;
+  const pace=cnt-(tsf?tsf.g:exp),gp=goal?Math.min(100,Math.round(cnt/goal*100)):0;
   const fresh=mod!=='training'&&!cnt&&actStart()===todayIso; // nothing ticked yet: no 'behind' on day one
   const paceTxt=fresh?'':actView==='week'&&goal&&todayIso>=from&&todayIso<=b?(cnt>=goal?'on target':(goal-cnt)+' to go'):goal&&todayIso>=from&&todayIso<=b?(pace>=0&&cnt>=goal?'on target':pace===0?'on pace':Math.abs(pace)+' '+(Math.abs(pace)===1?'day':'days')+' '+(pace>0?'ahead':'behind')):'';
   if(mod!=='training'){ // Food/Sleep: score vs target (partial days and bonus count)
