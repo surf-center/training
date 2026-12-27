@@ -1801,6 +1801,7 @@ body.hin .stack[aria-expanded="true"] .stk-sum .stk-chev{transform:rotate(-135de
 .tr-c{width:26px;height:26px;box-shadow:inset 0 0 0 1.5px var(--muted2)}.tr-c::after{content:"";position:absolute;inset:-10px}.tr-c.on{box-shadow:inset 0 0 0 1.5px var(--border)}.tr-c .xm{left:5px;top:5px;width:16px;height:16px}
 #insRows .ov-bar{overflow:visible}.ov-tg{position:absolute;z-index:3;top:-3px;bottom:-3px;width:2px;margin-left:-1px;border-radius:2px;background:var(--muted)}.ov-tg.ok{top:0;bottom:0;border-radius:0;background:#fff}
 .cs2 p.cw-w{margin:16px 0 0;padding:12px 14px;border-radius:14px;background:var(--surface2);font-size:13.5px;line-height:1.4;font-weight:500;color:var(--muted);text-align:left}.cw-w b{font-weight:700;color:var(--text)}
+.track .tgm{top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--muted)}.track .tgm.ok{top:0;bottom:0;border-radius:0;background:#fff}
 </style>
 </head>
 <body>
@@ -2268,8 +2269,8 @@ function modScore(m,a,b){const st=startOf(m),pw=m==='training'?pwOf(m):7;if(!st|
 function expScore(m,a,b,yr){const st=startOf(m);if(yr&&st&&a<st)a=st;if(m==='training'||!st||todayIso<a||todayIso>b)return null;
   let sum=0,n=0;for(let d=a;d<todayIso;d=addD(d,1)){sum+=dayVal(m,d);n++;}
   const t=dayVal(m,todayIso);if(MODS[m].rating&&rateOf(todayIso)){sum+=t;n++;}
-  if(!n)return null;
-  const N=Math.round((parse(b)-parse(a))/864e5)+1,av=yr?pace28(m):sum/n;if(!MODS[m].rating){sum+=Math.max(t,av);n++;}
+  const av=yr?pace28(m):pace14(m)??(n?sum/n:null);if(av==null)return null;
+  const N=Math.round((parse(b)-parse(a))/864e5)+1;if(!MODS[m].rating){sum+=Math.max(t,av);n++;}
   else if(!rateOf(todayIso)){sum+=av;n++;}
   return Math.round((sum+av*(N-n))/N);}
 // 27-12: the line to beat in the Total chart: reached = black bar, not reached = grey. Your own number (Settings) or automatic:
@@ -2293,12 +2294,13 @@ function totTarget(){return autoTotal();} // 27-12: always follows from the othe
 function expOf(m,p){if(m==='total')return expTotal(p);const [a,b]=period(p,todayIso,'food');return m==='training'?expTrain(a,b,p==='year'):expScore(m,a,b,p==='year');}
 const expBar=(v,ex)=>v!=null&&ex!=null&&ex>v?`<em style="width:${ex}%"></em>`:'';
 // a year is long: its current pace = your last 4 weeks (finished days since the start)
-function pace28(m){const st=startOf(m);let s=0,n=0;for(let d=addD(todayIso,-28);d<todayIso;d=addD(d,1))if(d>=st){s+=m==='training'?(has(d,'Training')?1:0):dayVal(m,d);n++;}return n?s/n:0;}
+const pace14=m=>paceD(m,14),pace28=m=>paceD(m,28)||0;
+function paceD(m,days){const st=startOf(m);let s=0,n=0;for(let d=addD(todayIso,-days);d<todayIso;d=addD(d,1))if(d>=st){s+=m==='training'?(has(d,'Training')?1:0):dayVal(m,d);n++;}return n?s/n:null;}
 // expected training score: sessions done + the days still to come at your pace, against the plan of the whole period
 function expTrain(a,b,yr){let st=startOf('training');if(!st||!pwOf('training')||todayIso<a||todayIso>b)return null;st=iso(mondayOf(parse(st)));if(a<st)a=st;
   const g=trainCount(a,b)[1],on=has(todayIso,'Training');let c=0,n=0;for(let d=a;d<todayIso;d=addD(d,1)){n++;if(has(d,'Training'))c++;}
-  if(on){c++;n++;}if(!n)return null;const N=Math.round((parse(b)-parse(a))/864e5)+1;
-  return Math.min(100,Math.round(100*(c+(yr?pace28('training'):c/n)*(N-n))/g));}
+  if(on){c++;n++;}const pc=yr?pace28('training'):pace14('training')??(n?c/n:null);if(pc==null)return null;const N=Math.round((parse(b)-parse(a))/864e5)+1;
+  return Math.min(100,Math.round(100*(c+pc*(N-n))/g));}
 // expected total for the running week, month or year; null until every part you started has something to go on
 function expTotal(p){const [a,b]=period(p,todayIso,'food'),yr=p==='year',o={};
   for(const m of userMods()){if(!startOf(m)||(m==='training'&&!pwOf(m)))continue;const v=m==='training'?expTrain(a,b,yr):expScore(m,a,b,yr);if(v==null)return null;o[m]=v;}
@@ -2864,7 +2866,7 @@ function renderMods(){const U=userMods();if(!U.includes(mod))mod=U[0];
   { const F=$('facts'),on=homeIn()&&!ov&&!!insView&&insView!=='total';F.hidden=!on||insView==='weight';document.body.classList.toggle('insw',on&&insView==='weight');if(F.parentElement!==$('stack').parentElement||F.previousElementSibling!==$('actionCard'))$('actionCard').after(F);if(on&&mod==='training'&&F.nextElementSibling!==$('progCard'))F.after($('progCard'));document.body.classList.toggle('v2f',on);
     if(on){const tr=mod==='training',w=tr?trainWeeks():daysOnTarget(mod),u=tr?'week':'day',pl=n=>n+' '+u+(n===1?'':'s');
       const t0=new Date(),mo=iso(new Date(t0.getFullYear(),t0.getMonth(),1)),me=iso(new Date(t0.getFullYear(),t0.getMonth()+1,0)),wk0=iso(mondayOf(t0)),tg=tr?100:targetOf(mod);
-      const over=(a,b)=>{const [,p,c]=trainCount(a,b);return p?Math.max(100,c/p*100):100;},bar=(l,a,b)=>{const v=a?modScore(mod,a,b):null;return v==null?'':`<div class="tf"><span>${l}</span><i><b${v>=tg?' class="ok"':''} style="width:${v}%"></b>${v>=tg?`<u class="rck" style="left:${tr?Math.min(100,Math.round(1e4/over(a,b))):tg}%"></u>`:''}</i><b>${v}</b></div>`;};
+      const over=(a,b)=>{const [,p,c]=trainCount(a,b);return p?Math.max(100,c/p*100):100;},bar=(l,a,b)=>{const v=a?modScore(mod,a,b):null;return v==null?'':`<div class="tf"><span>${l}</span><i><b${v>=tg?' class="ok"':''} style="width:${v}%"></b>${v>=tg?`<u class="rck" style="left:${tr?Math.min(100,Math.round(1e4/over(a,b))):tg}%"></u>`:tr||tg>=100?'':`<s class="ov-tg" title="Target ${tg}" style="left:${tg}%"></s>`}</i><b>${v}</b></div>`;};
       // your best full week: a record to beat (training has its streak instead)
       let best='';if(!tr&&startOf(mod)){let bs=null,bw=null;for(let k=iso(mondayOf(parse(startOf(mod))));k<wk0;k=addD(k,7)){if(k<startOf(mod))continue;const x=modScore(mod,k,addD(k,6));if(x!=null&&(bs==null||x>=bs)){bs=x;bw=k;}}if(bw)best=bar('Best week',bw,addD(bw,6));}
       F.innerHTML=`<div class="fc-r"><span>Target</span><b>${tr?pwOf('training')+' days a week':targetOf(mod)}</b></div><div class="tfs">${bar('Week',wk0,addD(wk0,6))}${bar('Month',mo,me)}${best}</div>`
@@ -3206,7 +3208,7 @@ function renderSum(){
     const dl=sc!=null&&prv!=null?`<span class="dl ${sc-prv>=0?'up':'dn'}" title="vs ${pl}">${sc-prv>=0?'+':''}${sc-prv}</span> · `:'';
     const r=sc==null?'':`<span class="psc${sc>=tg?' ok':''}">${sc>=tg?'on target':(tg-sc)+' below target'}</span>`;
     const ex=sc==null?null:expScore(mod,a,b),hasEx=ex!=null&&ex>sc; // blue = where this period ends at your current pace
-    $('actSum').innerHTML=`<div class="calsum">${left}${r}</div><div class="track thin tgt${hasEx?' hasex':''}">${hasEx?`<span class="exd" style="left:${sc}%;width:${ex-sc}%" title="${ex} expected at your current pace"></span>`:''}<i style="width:${sc==null?0:Math.min(100,sc)}%;background:var(--accent)"></i>${sc!=null&&sc>=tg?`<u class="rck" style="left:${tg}%"></u>`:`<b class="tgm" style="left:${tg}%" title="Target ${tg}"></b>`}</div>`;
+    $('actSum').innerHTML=`<div class="calsum">${left}${r}</div><div class="track thin tgt${hasEx?' hasex':''}">${hasEx?`<span class="exd" style="left:${sc}%;width:${ex-sc}%" title="${ex} expected at your current pace"></span>`:''}<i style="width:${sc==null?0:Math.min(100,sc)}%;background:var(--accent)"></i>${sc!=null&&sc>=tg?`<u class="rck" style="left:${tg}%"></u>`:`<b class="tgm${ex>=tg?' ok':''}" style="left:${tg}%" title="Target ${tg}"></b>`}</div>`;
     $('histSum').textContent=sc==null?'':`${label.replace(/^in /,'')} · ${sc} / 100`;return;}
   const tEx=mod==='training'?expTrain(a,b,actView==='year')||0:0; // blue = where you end at your current pace
   $('histSum').textContent=`${label.replace(/^in /,'')} · ${cnt}${goal?' / '+goal:''}`;
