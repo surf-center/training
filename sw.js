@@ -6,7 +6,9 @@ const badge = () => self.registration.getNotifications().then(n => !self.navigat
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data ? e.data.text() : '' }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'Reminder', { body: d.body || '', tag: d.tag || 'stack', icon: 'icons/icon-192.png?v=stack', badge: 'icons/icon-192.png?v=stack', data: { url: d.url || '' } }).then(badge));
+  // 27-12: a test gets its own tag every time: the same tag silently replaces the previous one, without a sound or banner
+  const tag = /^(test$|ex-)/.test(d.tag || '') ? d.tag + '-' + Date.now() : d.tag || 'stack';
+  e.waitUntil(self.registration.showNotification(d.title || 'Reminder', { body: d.body || '', tag, icon: 'icons/icon-192.png?v=stack', badge: 'icons/icon-192.png?v=stack', data: { url: d.url || '' } }).then(badge));
 });
 self.addEventListener('notificationclose', () => badge());
 // tap = open Stack on the right screen (#food, #sleep, #training) or bring it to the front
