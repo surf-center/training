@@ -3547,7 +3547,7 @@ function gsWire(){const S0=S_();const x=document.querySelector('.gs');if(!x)retu
   T.addEventListener('scroll',paint,{passive:true});if(I){I.oninput=()=>{drag=true;go(+I.value,'instant');paint();};I.onchange=()=>{drag=false;I.value=at;};}
   
   gsStep=d=>{const n=gClamp(at+d,0,S.length-1);if(n===at)return;go(n,'instant');paint();
-    const a=(d<0?'fsInL':'fsInR')+' .3s cubic-bezier(.2,.8,.2,1)';x.querySelectorAll('.gs-h,.gs-t').forEach(k=>{k.style.animation='none';void k.offsetWidth;k.style.animation=a;});};
+    const a=(d<0?'fsInL':'fsInR')+' .3s cubic-bezier(.2,.8,.2,1)';[...x.closest('.g').children].forEach(k=>{k.style.animation='none';void k.offsetWidth;k.style.animation=a;});};
   go(S.length-1,'instant');paint();}
 let gsStep=null;function S_(){return S.settings;}
 {let x0=null,y0=0;const F=$('fsB');F.addEventListener('touchstart',e=>{x0=sheetMod==='goal'&&F.querySelector('.gs')&&e.touches.length===1&&!e.target.closest('.gs-r')?e.touches[0].clientX:null;y0=e.touches[0].clientY;},{passive:true});
