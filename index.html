@@ -883,11 +883,6 @@ body.ov #actionCard,body.ov #todayCard,body.ov .stack,body.ov #progCard{display:
 .cur-d.up,.cur-l b.up,.wt em.up{color:var(--good)}.cur-d.dn,.cur-l b.dn,.wt em.dn{color:var(--accent)}
 .cur-l{color:var(--text2)}.cur-l b{font-weight:800}
 .wt em{font-style:normal}
-.wspark{display:block;width:100%;height:56px;margin-top:18px;overflow:visible}
-.wspark polyline{fill:none;stroke:var(--text);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.wspark line.g{stroke:var(--muted2);stroke-width:1.2;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}
-.wspark circle{fill:var(--text)}
-.wspark-l{display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:var(--muted2);margin-top:4px}
 .wtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
 .wt{background:var(--surface2);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .wt span{font-size:11px;font-weight:700;color:var(--muted)}.wt b{font-size:19px;font-weight:800;color:var(--text);letter-spacing:-.3px;font-variant-numeric:tabular-nums}.wt i{font-style:normal;font-size:10.5px;font-weight:600;color:var(--muted2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -897,7 +892,7 @@ body.ov #actionCard,body.ov #todayCard,body.ov .stack,body.ov #progCard{display:
 .wbar-k i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--text)}
 .wbar-k u{position:absolute;top:-4px;width:2px;height:14px;margin-left:-1px;border-radius:1px;background:var(--accent)}
 .wbar-e{display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:var(--muted2)}
-#progCard:has(#pmore[hidden]) .wspark,#progCard:has(#pmore[hidden]) .wspark-l,#progCard:has(#pmore[hidden]) .wtiles,#progCard:has(#pmore[hidden]) .wbar,#progCard:has(#pmore[hidden]) .cur-d{display:none}
+#progCard:has(#pmore[hidden]) .wtiles,#progCard:has(#pmore[hidden]) .wbar,#progCard:has(#pmore[hidden]) .cur-d{display:none}
 #progCard .wnote{margin-top:12px}
 #progCard:has(#pmore[hidden]) .cur-l{display:none}
 
@@ -1217,11 +1212,12 @@ body.insd .wrap{animation:sheetUp .3s cubic-bezier(.2,.8,.2,1)}
 /* 27-12: Total = the result of the three habits, so it stands apart: own soft panel, label, big centred number, full-width bar */
 #insRows .ins-tot{background:var(--surface2);border-radius:20px;margin:8px 0 10px}
 #insRows .ins-tot+.hb{border-top:none}
-#insRows .ins-tot .ov-row{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 20px 42px!important}
+#insRows .ins-ln{position:absolute;left:12px;right:12px;bottom:16px;text-align:center;font-size:12.5px;line-height:1.4;font-weight:500;color:var(--muted)}
+#insRows .ins-tot .ov-row{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 20px 66px!important}
 #insRows .ins-tot .ov-ic{display:none!important}
 #insRows .ins-tot .ov-mid{display:block;flex:none}
 #insRows .ins-tot .ov-n{font-size:14px!important;font-weight:700!important;letter-spacing:0;color:var(--muted)}
-#insRows .ins-tot .ov-bar{position:absolute;left:20px;right:20px;bottom:20px;height:8px!important;background:color-mix(in srgb,var(--text) 12%,transparent)}
+#insRows .ins-tot .ov-bar{position:absolute;left:20px;right:20px;bottom:46px;height:8px!important;background:color-mix(in srgb,var(--text) 12%,transparent)}
 #insRows .ins-tot .ov-v{position:relative;min-width:0;text-align:center;font-size:56px!important;line-height:1;letter-spacing:-2px}
 /* "/ 100" hangs beside the number, so the number itself sits exactly in the middle */
 #insRows .ins-tot .ov-v i{position:absolute;left:100%;bottom:7px;margin-left:7px;font-size:14px;line-height:1;letter-spacing:0;white-space:nowrap}
@@ -1241,9 +1237,32 @@ body.itot #ovSeg [data-p="day"]{display:none!important}
 .tt-b[data-ttk]{cursor:pointer;-webkit-tap-highlight-color:transparent}.tt-b.sel span,.tt-b.sel b{color:var(--text);font-weight:800}
 .ov-bar{position:relative}.ov-bar i{position:relative;z-index:1}.ov-bar em{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--accent)}
 .ov-stats{display:none}
-.c6-mini{width:24px;height:24px;flex:none;align-self:flex-end;margin-left:auto;display:block}
+.ov-ins{margin-top:3px;font-size:12.5px;font-weight:500;color:var(--muted)}.ov-ins:empty{display:none}
+.goalbtn svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* 27-12: goal slides, full screen */
+#gshow{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:radial-gradient(120% 80% at 20% 0%,#dbeafe 0%,#f4f5f8 55%,#fff 100%);color:var(--text);padding:calc(16px + env(safe-area-inset-top)) 0 calc(20px + env(safe-area-inset-bottom))}
+#gshow[hidden]{display:none}:root[data-theme="dark"] #gshow{background:radial-gradient(120% 80% at 20% 0%,#1e3a8a 0%,#0b1220 55%,#05080f 100%)}
+.gw-h,.gw-f{width:100%;max-width:430px;margin:0 auto;padding:0 24px}.gw-h{display:flex;align-items:center}.gw-h>b{font-size:20px;font-weight:800;letter-spacing:-.4px}
+.gw-t{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}.gw-t::-webkit-scrollbar{display:none}
+.gw-t section{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;padding:16px max(24px,calc(50% - 191px))}
+.gw-t small{font-size:14px;font-weight:700;color:var(--muted);margin-bottom:10px}.gw-t h2{margin:0 0 12px;font-size:40px;line-height:1.08;font-weight:800;letter-spacing:-1.4px}.gw-t p{margin:0;font-size:16px;font-weight:500;color:var(--muted)}
+.gw-t .g-s{font-size:30px;line-height:1.28;letter-spacing:-.8px;color:var(--text);font-weight:800}.gw-t .g-p{margin:0 0 22px}.gw-t .g-p>div{font-size:17px}.gw-t .g-p>i{height:12px;background:color-mix(in srgb,var(--text) 10%,transparent)}
+.gw-d{display:flex;justify-content:center;gap:6px}.gw-d i{width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--text) 20%,transparent)}.gw-d i.on{background:var(--text)}
+/* 27-12: goal sheet */
+.g button{font-family:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.g button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.g button:disabled{opacity:.4;cursor:default}
+.g h3{margin:0 0 2px;font-size:19px;font-weight:800;letter-spacing:-.3px}.g h4{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--muted)}.g-m{margin:0 0 14px;font-size:13.5px;font-weight:500;color:var(--muted)}
+.g-o{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.g-o button{min-height:56px;padding:8px;border-radius:15px;background:var(--surface2);font-size:14px;font-weight:700}.g-o button.on{background:var(--text);color:var(--surface)}
+.g-r{display:flex;align-items:center;gap:10px;padding:14px 0}.g-r+.g-r{border-top:1px solid var(--border)}.g-r>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.g-r>span>b{font-size:15.5px;font-weight:800}.g-r i{font-style:normal;font-size:12.5px;font-weight:500;color:var(--muted)}
+.g-st{display:flex;align-items:center;gap:2px}.g-st button{width:38px;height:38px;padding:0;border-radius:50%;background:var(--surface2);font-size:20px;font-weight:600;line-height:1}.g-st b{min-width:66px;text-align:center;font-size:16px;font-weight:800;white-space:nowrap}
+.g-f{font-size:12.5px;font-weight:700}.g-f.r{color:var(--good)}.g-f.a{color:var(--warn)}.g-f.t{color:var(--bad)}
+.g-s{margin:2px 0 20px;font-size:20px;line-height:1.38;font-weight:700;letter-spacing:-.3px}.g-s u{text-decoration:none;color:var(--accent);white-space:nowrap}
+.g-p{margin:0 0 14px}.g-p>div{display:flex;justify-content:space-between;margin-bottom:6px;font-size:14px}.g-p>div b{font-weight:700}.g-p span{font-weight:600;color:var(--muted)}.g-p>i{display:block;height:8px;border-radius:8px;overflow:hidden;background:var(--surface2)}.g-p>i b{display:block;height:100%;border-radius:8px;background:var(--text)}
+.g-c{margin:0 0 20px;padding:14px;border-radius:16px;background:var(--surface2)}.g-c p{margin:0 0 12px;font-size:13px;font-weight:500;color:var(--muted)}.g-c p b{display:block;font-size:15px;font-weight:800;color:var(--text)}.g-c>div{display:flex;gap:8px}.g-c .g-b{background:var(--surface)!important}.g-c button{height:42px!important}
+.g-u{margin-top:18px;border-top:1px solid var(--border)}.g-sw{position:relative;flex:none;width:46px;height:28px;padding:0;border-radius:99px;background:color-mix(in srgb,var(--text) 16%,var(--surface))}.g-sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--surface);transition:transform .2s}.g-sw.on{background:var(--text)}.g-sw.on::after{transform:translateX(18px)}
+.g-nav{display:flex;gap:8px;margin-top:14px}.g .g-n,.g .g-b{flex:1;height:48px;border-radius:15px;font-size:15px;font-weight:800;background:var(--text);color:var(--surface)}.g .g-b{background:var(--surface2);color:var(--text)}
+.c6-tile.mas{position:relative}.c6-tile.mas img.c6-mini{position:absolute;right:-7px;bottom:-4px;width:20px;height:20px;box-sizing:border-box;padding:1px;border-radius:50%;background:var(--surface);box-shadow:0 0 0 1.5px var(--surface)}
 #dlgForm .rem-r input[name^="t_"]{width:92px!important;text-align:center;-moz-appearance:textfield;appearance:textfield}#dlgForm .rem-r input[name^="t_"]::-webkit-inner-spin-button{display:none}#dlgForm .rem-r input[name="t_total"]::placeholder{color:var(--muted);opacity:1}
-body.itot .ov-stats{display:flex;gap:16px;order:2;align-self:flex-start;padding-top:10px;margin-left:auto}body.itot .ov-side{flex:0 1 auto!important}
+body.itot .ov-top{position:relative}body.itot .ov-stats{display:flex;gap:16px;position:absolute;right:0;top:10px}body.itot .ov-side{flex:1 1 100%!important}
 .ov-stats span{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-size:12px;line-height:1.2;font-weight:500;color:var(--muted)}
 .ov-stats b{font-size:20px;line-height:1;font-weight:800;letter-spacing:-.4px;color:var(--text)}.ov-stats .ex b{color:var(--accent)}
 .tt-b span{height:12px;font-size:10px;line-height:12px;font-weight:500;color:var(--muted2)}.tt-b.now span{color:var(--text);font-weight:700}
@@ -1743,7 +1762,7 @@ body.hin .stack[aria-expanded="true"] .stk-sum .stk-chev{transform:rotate(-135de
       <button class="themebtn" id="quoteBtn" title="Quotes" aria-label="Open quotes" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M4 17.5c0-3.6 1.2-7.4 4.6-10.5l1.6 1.4C8.4 10.3 7.6 12 7.5 13.6c1.6 0 2.9 1.3 2.9 2.9S9.1 19.4 7.3 19.4C5.4 19.4 4 18.2 4 17.5zm9.6 0c0-3.6 1.2-7.4 4.6-10.5l1.6 1.4c-1.8 1.9-2.6 3.6-2.7 5.2 1.6 0 2.9 1.3 2.9 2.9s-1.3 2.9-3.1 2.9c-1.9 0-3.3-1.2-3.3-1.9z"/></svg></button>
       <button class="themebtn" id="playBtn" title="Play intro" aria-label="Play intro"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
       <button class="themebtn" id="themeBtn" title="Light / dark" aria-label="Toggle dark mode" hidden></button>
-      <button class="themebtn stackbtn" id="stackBtn" type="button" title="Stack" aria-label="What is Stack?" onclick="openSheet('about')"></button>
+      <button class="themebtn goalbtn" id="goalBtn" type="button" title="Your goal" aria-label="Your goal" onclick="openGoal()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r=".7"/></svg></button>
       <button class="themebtn" id="boostBtn" title="Boost" aria-label="Boost: quotes" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 2.8 5.6 13.2h6l-1.2 8 7.6-10.4h-6z"/></svg></button>
       <div class="boost-menu" id="boostMenu" hidden><button type="button" data-bm="quotes">Quotes</button><button type="button" data-bm="intro">Intro</button></div>
       <button class="themebtn" id="setBtn" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
@@ -1758,7 +1777,7 @@ body.hin .stack[aria-expanded="true"] .stk-sum .stk-chev{transform:rotate(-135de
   <div class="card" id="overCard" hidden>
     <div class="label">
       <select id="totSel" class="tot-sel" aria-label="Period"></select><button type="button" class="chart-tog" data-totchart aria-label="Show chart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-7"/></svg></button><div class="seg" id="ovSeg" aria-label="Score period"><button data-p="day">Day</button><button data-p="week">Week</button><button data-p="month">Month</button><button data-p="year">Year</button></div></div>
-    <div class="ov-top"><div id="ovRing"></div><div class="ov-side"><div class="ov-num" id="ovNum"></div><div class="ov-delta" id="ovDelta"></div><div class="ov-note" id="ovNote"></div></div><div class="ov-stats" id="ovStats"></div></div>
+    <div class="ov-top"><div id="ovRing"></div><div class="ov-side"><div class="ov-num" id="ovNum"></div><div class="ov-delta" id="ovDelta"></div><div class="ov-ins" id="ovIns"></div><div class="ov-note" id="ovNote"></div></div><div class="ov-stats" id="ovStats"></div></div>
     <!-- Home 29-11: deze week per dag een rondje met de dagscore; tik = meer inzicht -->
     <div class="ov-rows" id="ovRows"></div>
     <div class="ov-week" id="ovWeek"></div><div class="ov-dd" id="ovDD" hidden></div>
@@ -1865,6 +1884,7 @@ body.hin .stack[aria-expanded="true"] .stk-sum .stk-chev{transform:rotate(-135de
   <div class="in-dots" id="inDots"></div>
 </div>
 <div class="fsheet" id="fsheet" hidden role="dialog" aria-modal="true"><div class="fs-h"><span class="fs-ic" id="fsIc"></span><span class="fs-tt"><b id="fsT"></b><span class="fs-sc" id="fsSc"></span></span><button type="button" class="fs-x" id="fsX" aria-label="Close">×</button></div><div class="fs-b" id="fsB"></div></div>
+<div id="gshow" hidden role="dialog" aria-modal="true" aria-label="Your goal"></div>
 <dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
 
 <script>
@@ -2193,6 +2213,9 @@ function expScore(m,a,b,yr){const st=startOf(m);if(yr&&st&&a<st)a=st;if(m==='tra
   return Math.round((sum+av*(N-n))/N);}
 // 27-12: the line to beat in the Total chart: reached = black bar, not reached = grey. Your own number (Settings) or automatic:
 // your Nutrition and Sleep targets and a full training plan (100), weighted like the total score itself
+// one helpful line (27-12): which habit adds most to your total, against its own target. A running period counts at its expected end
+function gainLine(p,k,now){const sc=scoresAt(p,k),g=userMods().filter(m=>sc[m]!=null).map(m=>{const v=now?Math.max(sc[m],expOf(m,p)||0):sc[m],t=m==='training'?100:targetOf(m);return {m,d:Math.round(t-v)};});if(!g.length)return '';
+  const x=g.filter(a=>a.d>0).sort((a,b)=>b.d*WEIGHT[b.m]-a.d*WEIGHT[a.m])[0];return x?`${now?'Most to gain':'Lowest'}: ${MODS[x.m].label}, ${x.d} below target`:'Everything on target';}
 function autoTotal(t={}){const o={};userMods().forEach(m=>{o[m]=m==='training'?100:Math.min(100,t[m]||targetOf(m));});return totalScore(o)||80;}
 function totTarget(){const n=parseInt((S.settings||{}).totalTarget,10);return n>=1&&n<=100?n:autoTotal();}
 // expected score of one part for the running week, month or year (null = nothing to expect)
@@ -2343,7 +2366,7 @@ function renderOvWeek(){const W=$('ovWeek'),dd=$('ovDD'),now=new Date();
   else{const y=now.getFullYear(),mo=now.getMonth(),n=new Date(y,mo+1,0).getDate(),lead=(new Date(y,mo,1).getDay()+6)%7;
     W.innerHTML=`<div class="month">${'<div class="dc"></div>'.repeat(lead)}${[...Array(n)].map((_,i)=>ovCell(iso(new Date(y,mo,i+1)))).join('')}</div>`;}
   dd.hidden=true;}
-function renderOverview(){$('homeIn').hidden=true;if(!ov&&!itot())return;
+function renderOverview(){$('homeIn').hidden=true;$('ovIns').textContent='';if(!ov&&!itot())return;
   /* gekozen dag in de kalender neemt de plek van de periode over (hartje, score en balken); geen apart detailkaartje meer */
   if(ovDay&&(ovP==='day'||ovDay>todayIso))ovDay=null;const P=ovDay||(homeIn()&&ov)?'day':ovP,K=ovDay||(itot()&&totK)||(homeIn()&&ov?homeDay:todayIso);
   const sc=scoresAt(P,K),tot=totalScore(sc),prev=totalScore(scoresAt(P,prevKey(P,K)));
@@ -2354,10 +2377,13 @@ function renderOverview(){$('homeIn').hidden=true;if(!ov&&!itot())return;
     if(sub==='month')for(let i=0;i<12;i++)keys.push(iso(new Date(parse(K).getFullYear(),i,1)));else for(let k=pa;k<=pb;k=addD(k,sub==='day'?1:7)){if(sub==='week')k=iso(mondayOf(parse(k)));keys.push(k);}
     const vals=keys.map(k=>k>todayIso?null:totalScore(scoresAt(sub,k))),now=sub==='day'?todayIso:period(sub,todayIso,'food')[0],cur=keys.indexOf(now);
     const L=k=>sub==='day'?parse(k).toLocaleDateString(LOC,{weekday:'narrow'}):sub==='week'?'W'+isoWeek(parse(k)):parse(k).toLocaleDateString(LOC,{month:'narrow'});
-    const done=vals.filter((v,i)=>v!=null&&i!==cur),avg=done.length?Math.round(done.reduce((x,y)=>x+y,0)/done.length):null,live=!totK&&!ovDay,exT=live?expTotal(P):null,exB=cur>=0&&sub!=='day'?expTotal(sub):null;
+    const done=vals.filter((v,i)=>v!=null&&i!==cur),live=!totK&&!ovDay,exT=live?expTotal(P):null,exB=cur>=0&&sub!=='day'?expTotal(sub):null;
     $('ovRing').innerHTML=`<div class="tt" style="--n:${keys.length}">${keys.map((k,i)=>{const v=vals[i],up=i===cur&&v!=null&&exB!=null&&exB>v?exB:null;
       return `<div class="tt-b${k===ovDay?' sel':''}${i===cur?' now':''}${v==null?' none':v>=tgT?' hit':''}"${v==null?'':` data-ttk="${k}" role="button" tabindex="0" aria-label="${sub==='day'?fmtD(k):L(k)}: ${v}"`}><div class="tt-a">${up?`<em style="height:${up}%"></em>`:''}<i style="height:${v==null?0:Math.max(3,v)}%"></i>${v==null?'':`<b style="bottom:${up||Math.max(3,v)}%">${v}</b>`}</div><span>${L(k)}</span></div>`;}).join('')}<u style="--a:${tgT}"><s>${tgT}</s></u></div>`;
-    $('ovStats').innerHTML=ovDay?'':(avg!=null&&done.length>1?`<span><b>${avg}</b>average</span>`:'')+(exT!=null?`<span class="ex"><b>${exT}</b>expected</span>`:'');}
+    // one line of insight: Week/Month = where you gain most, Year = your best month
+    const best=sub==='month'&&done.length>1?Math.max(...done):null;
+    $('ovIns').textContent=ovDay?'':best!=null?`Best month: ${parse(keys[vals.findIndex((v,i)=>v===best&&i!==cur)]).toLocaleDateString(LOC,{month:'long'})}, ${best}`:tot!=null?gainLine(P,K,live):'';
+    $('ovStats').innerHTML=ovDay||Q==='year'?'':(exT!=null?`<span class="ex"><b>${exT}</b>expected</span>`:'');}
   else{const d=scoreLine(P,K,null,'lineBig',true),lb=x=>x===todayIso?'Today':P==='month'?'W'+isoWeek(parse(x)):P==='year'?parse(x).toLocaleDateString(LOC,{month:'short'}):fmtDs(x);$('ovRing').innerHTML=barsHTML(d.keys,d.vals,d.cap,lb,'lineBig');}document.querySelector('.ov-top').classList.toggle('big',!!UI.lineBig);$('ovNum').innerHTML=`<b class="${pop?'pop':''}">${tot==null?'–':tot}</b>${homeIn()&&ov&&tot===100?'<em class="perfect" aria-label="Perfect day"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></em>':''}<span>${homeIn()&&ov&&!ovDay?'':itot()&&!ovDay?(totK?(P==='year'?'in '+K.slice(0,4):P==='week'?'W'+isoWeek(parse(K)):parse(K).toLocaleDateString(LOC,{month:'long'})):'this '+P):'score'}</span>`;$('ovNum').dataset.v=String(tot);$('ovNum').dataset.k=P+K;renderOvWeek();
   const dlt=tot!=null&&prev!=null?tot-prev:null;
   $('ovDelta').innerHTML=ovDay?`<span class="ov-dsel">${parse(ovDay).toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'short'})}<button type="button" class="ov-dx" data-ovclear aria-label="Back">×</button></span>`:dlt==null?'<span class="muted">Your first score</span>':`<b class="${dlt>=0?'up':'dn'}">${dlt>=0?'+':''}${dlt}</b> vs ${lbl}`;
@@ -2427,6 +2453,7 @@ function openSheet(m){sheetMod=m;renderSheet();const f=$('fsheet');f.hidden=fals
 function closeSheet(){sheetMod=null;const f=$('fsheet');f.hidden=true;document.body.classList.remove('fs-open');}
 function renderSheet(){if(!sheetMod)return;$('fsIc').classList.toggle('rnd',sheetMod==='about'); // round Stack icon, like the header button
   if(sheetMod==='about'){renderAbout();return;}
+  if(sheetMod==='goal'){renderGoal();return;}
   if(sheetMod==='coach'){renderCoachSheet();return;}
   if(sheetMod==='boost'){const Q=(S.quotes||[]).length;$('fsIc').innerHTML='<svg viewBox="0 0 24 24"><path d="M13.2 2.8 5.6 13.2h6l-1.2 8 7.6-10.4h-6z"/></svg>';$('fsT').textContent='Boost';$('fsSc').innerHTML='<i>A quick lift</i>';
     // 20-12: the quotes straight away (swipe, a fresh order each time); the intro video moved to the Stack sheet
@@ -2580,8 +2607,8 @@ function renderCoach(){const el=$('ovCoach');if(!el)return;
   const rows=c.rows.map(r=>`<div class="c6-l dn st">${sv(trd(r))}<span>${r.lbl} ${r.n}/${r.d}${r.prev!=null?` <em>(was ${Math.round(r.prev*r.d)})</em>`:''}</span><span class="c6-s" aria-hidden="true">${(r.days||[]).map(x=>`<i${x?' class="on"':''}></i>`).join('')}</span></div>`).join('');
   let bar='';if(c.W&&c.W.need&&!c.W.done){const r=Math.max(0,Math.min(1,c.W.pace/c.W.need)),f=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1);
     bar=`<div class="c6-p"><span>${f(c.W.pace)}</span><i><b style="width:${Math.round(r*100)}%"></b></i><span>${f(c.W.need)} kg/wk</span></div>`;}
-  const nx=c.rows[1]?c.rows[1].lbl:(c.next||'').replace(/ \d+\/\d+$/,''); // 27-12: the second point also gets its mascot, small, bottom right
-  el.innerHTML=`<button type="button" class="c6-h" data-coachtog aria-expanded="${open}"><span class="c6-tile mas"><img src="data:image/svg+xml,${MASCOT[mascotOf(c.head)]}" alt=""></span><span class="c6-tt"><span class="c6-t">${c.head}</span>${!open&&(c.next||c.rows[1])?`<span class="c6-n">Also watch your ${(x=>/sleep/i.test(x)?'sleep':x.toLowerCase())(nx)}.</span>`:''}</span>${nx&&mascotOf(nx)!==mascotOf(c.head)?`<img class="c6-mini" src="data:image/svg+xml,${MASCOT[mascotOf(nx)]}" alt="">`:''}</button>`
+  const nx=c.rows[1]?c.rows[1].lbl:(c.next||'').replace(/ \d+\/\d+$/,''); // 27-12: the second point also gets its mascot, small, as a badge at the bottom right of the big one
+  el.innerHTML=`<button type="button" class="c6-h" data-coachtog aria-expanded="${open}"><span class="c6-tile mas"><img src="data:image/svg+xml,${MASCOT[mascotOf(c.head)]}" alt="">${nx&&mascotOf(nx)!==mascotOf(c.head)?`<img class="c6-mini" src="data:image/svg+xml,${MASCOT[mascotOf(nx)]}" alt="">`:''}</span><span class="c6-tt"><span class="c6-t">${c.head}</span>${!open&&(c.next||c.rows[1])?`<span class="c6-n">Also watch your ${(x=>/sleep/i.test(x)?'sleep':x.toLowerCase())(nx)}.</span>`:''}</span></button>`
     +(open?rows:'')
     +(open&&good.length?good.join(''):'')
     +(open&&c.learn&&!/^Learning/.test(c.learn)?`<div class="c6-x"><p class="c6-m">${c.learn}</p></div>`:''); // 20-12: no 'Learning your patterns' line
@@ -2669,7 +2696,7 @@ const SUM_ICON='<path d="M4 19.5h16M6.5 16V11M12 16V6M17.5 16v-7"/>';
 function insItems(){return (userMods().length>1?[['total','Total',SUM_ICON]]:[]).concat(userMods().map(m=>[m,MODS[m].label,MODS[m].icon]));}
 function insScore(k){const sc=scoresAt(insP,todayIso);if(k==='total')return totalScore(sc);const v=sc[k];return v==null?null:planPct(k,v);}
 function renderInsList(){const L=$('insList'),B=$('insBar');const on=homeIn()&&!ov;L.hidden=!(on&&!insView);B.hidden=!(on&&insView);
-  if(on&&!insView){$('insRows').innerHTML=insItems().map(([k,l,ic])=>{const v=insScore(k),xb=expBar(v,expOf(k,insP));return `<div class="hb${k==='total'?' ins-tot':''}"><div class="ov-row" data-insopen="${k}" role="button" tabindex="0"><span class="ov-ic"><svg viewBox="0 0 24 24">${ic}</svg></span><span class="ov-mid"><span class="ov-n">${l}</span><span class="ov-bar">${xb}<i style="width:${v||0}%"></i></span></span><b class="ov-v">${v==null?'–':v}<i>/ 100</i></b></div></div>`;}).join('');document.querySelectorAll('#insSeg button').forEach(b=>b.classList.toggle('on',b.dataset.insp===insP));}
+  if(on&&!insView){$('insRows').innerHTML=insItems().map(([k,l,ic])=>{const v=insScore(k),xb=expBar(v,expOf(k,insP));return `<div class="hb${k==='total'?' ins-tot':''}"><div class="ov-row" data-insopen="${k}" role="button" tabindex="0"><span class="ov-ic"><svg viewBox="0 0 24 24">${ic}</svg></span><span class="ov-mid"><span class="ov-n">${l}</span><span class="ov-bar">${xb}<i style="width:${v||0}%"></i></span></span><b class="ov-v">${v==null?'–':v}<i>/ 100</i></b>${k==='total'&&v!=null?`<span class="ins-ln">${gainLine(insP,todayIso,true)}</span>`:''}</div></div>`;}).join('');document.querySelectorAll('#insSeg button').forEach(b=>b.classList.toggle('on',b.dataset.insp===insP));}
   if(on&&insView){const it=insItems().find(x=>x[0]===insView)||insItems()[0],yr=it[0]==='total'&&ovP==='year',past=it[0]==='total'&&(ovDay||totK),v=past?totalScore(scoresAt(ovDay?'day':ovP,past)):yr?totalScore(scoresAt('year',todayIso)):insScore(it[0]),when=ovDay?parse(ovDay).toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short'}):past?(ovP==='week'?'in W'+isoWeek(parse(totK)):ovP==='month'?'in '+parse(totK).toLocaleDateString(LOC,{month:'long'}):'in '+totK.slice(0,4)):'this '+(yr?'year':insP);$('ibIc').innerHTML=`<svg viewBox="0 0 24 24">${it[2]}</svg>`;$('ibT').textContent=it[1];$('ibSc').innerHTML=`<b>${v==null?'–':v}</b><i>/ 100 ${when}</i>`;}}
 function openIns(k){insView=k;if(k==='total'){insTot=true;ovP=insP;ovDay=null;totK=null;}else{insTot=false;mod=k;try{localStorage.setItem('training.mod',k)}catch(e){}}if(actView!==insP)setView(insP);render();scrollTo(0,0);}
 function closeIns(){insView=null;insTot=false;if(userMods().includes('training'))mod='training';render();scrollTo(0,0);}
@@ -2928,12 +2955,6 @@ function renderWeight(){
       :tr?`Trend: ${pace}.`:'';
     h+=`<div class="cur"><div class="cur-v">${fmtKg(last)}<span>kg</span>${ch===null||Math.abs(ch)<0.05?'':`<b class="cur-d ${toward(ch)?'up':'dn'}">${ch>0?'+':''}${fmtKg(ch)}</b>`}</div>`
       +`<div class="cur-l">${insight||'Morning weight · '+fmtDs(W[W.length-1].date)}</div></div>`;
-    // quiet sparkline of the last 8 weeks with the goal as a dashed line
-    {const t1=Math.max(parse(W[W.length-1].date).getTime(),parse(todayIso).getTime()),t0=t1-56*864e5,P=W.filter(w=>parse(w.date).getTime()>=t0);
-     if(P.length>=3){const vs=P.map(w=>w.kg);if(tw)vs.push(tw);let lo=Math.min(...vs),hi=Math.max(...vs);if(hi-lo<1){lo-=.5;hi+=.5;}
-       const X=t=>(t-t0)/(t1-t0)*300,Y=v=>4+(hi-v)/(hi-lo)*48;
-       const pts=P.map(w=>X(parse(w.date).getTime()).toFixed(1)+','+Y(w.kg).toFixed(1)).join(' '),lp=P[P.length-1];
-       h+=`<svg class="wspark" viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true">${tw?`<line x1="0" x2="300" y1="${Y(tw)}" y2="${Y(tw)}" class="g"/>`:''}<polyline points="${pts}"/><circle cx="${X(parse(lp.date).getTime())}" cy="${Y(lp.kg)}" r="3.5"/></svg><div class="wspark-l"><span>${fmtDs(iso(new Date(t0)))}</span>${tw?`<span>goal ${fmtKg(tw)}</span>`:''}<span>today</span></div>`;}}
     // three numbers
     const tile=(l,v,sub='')=>`<div class="wt"><span>${l}</span><b>${v}</b>${sub?`<i>${sub}</i>`:''}</div>`;
     const F=W.filter(w=>w.fat!=null),lf=F.length?F[F.length-1]:null;
@@ -3107,6 +3128,7 @@ document.addEventListener('click',e=>{
   const ip=e.target.closest('[data-insp]');if(ip){insP=ip.dataset.insp;try{localStorage.setItem('training.insp',insP)}catch(x){}renderInsList();return;}
   const io=e.target.closest('[data-insopen]');if(io){openIns(io.dataset.insopen);return;}
   if(e.target.closest('#ibX')){closeIns();return;}
+  const ga=e.target.closest('#fsB [data-ga]');if(ga){if(!ga.disabled)goalAct(ga);return;}
   if(e.target.closest('#fsX')){closeSheet();return;}
   const fsb=e.target.closest('#fsB');if(fsb&&MODS[sheetMod]){ /* only habit sheets close themselves when done (not Boost, coach or about) */const m=sheetMod,was=hDone(m);setTimeout(()=>{if(!was&&hDone(m))setTimeout(()=>{if(sheetMod===m)closeSheet();},800);},0);}
   const hh0=e.target.closest('[data-hblk]');if(hh0&&ov&&homeIn()){openSheet(hh0.dataset.hblk);return;}
@@ -3280,7 +3302,8 @@ function wireRem(){const cn=$('coachName');if(cn)cn.onchange=()=>{const v=cn.val
     catch(e){st.textContent=e instanceof TypeError?'Sent. Check your lock screen.':e.message;}finally{B.forEach(x=>x.disabled=false);remPaint();}};
   $('remTest').onclick=()=>run($('remTest'),false);$('remAll').onclick=()=>run($('remAll'),true);}
 // a tapped reminder opens the right screen: ./#food, #sleep or #training (cold start) or a message from sw.js (app already open)
-function openFromPush(h){const m={'#food':'food','#sleep':'sleep','#training':'training'}[h];
+function openFromPush(h){if(h==='#goal'&&auth&&S){if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(sheetMod)closeSheet();openGoalShow();return;}
+  const m={'#food':'food','#sleep':'sleep','#training':'training'}[h];
   if(h&&location.hash)history.replaceState(null,'',location.pathname+location.search);
   if(!m||!auth||!S||(m!=='training'&&!(S.modules||[]).includes(m)))return;
   if(!ov){const t=document.querySelector('.tabbar [data-mod="overview"]');if(t)t.click();}
@@ -3306,7 +3329,9 @@ function openSettings(){if(!auth)return askLogin();
     ${sec('Water goal',`<input type="range" class="set-range" name="waterL" min="1" max="2.5" step="0.5" value="${wGoal()/2}"><div class="set-scale"><span>1 L</span><span>2.5 L</span></div>`,'',`<b class="set-wv" id="setWv">${L(wGoal()*500)} L</b>`)}
     ${sec('Nutrition extras',`<div class="set-x">${EXTRAS.map(a=>`<input name="x_${a}" maxlength="${X_MAX}" placeholder="Off" value="${esc(xLbl(a))}">`).join('')}</div>`,'Name them yourself. Leave empty to switch off.')}
     ${sec('Friends',setList('f',FL.map(f=>({v:f.name,st:f.mutual?'Friends':'Waiting',ok:f.mutual})),'Add a friend',30),'You see each other once you both add each other.')}
-    ${sec('Quotes',setList('q',(S.quotes||[]).map(q=>({v:q})),'Add a quote',200),'',`${(S.quotes||[]).length?'<button type="button" class="set-play" onclick="this.closest(\'dialog\').close();openQuotes(true)">Show</button>':''}`)}`,
+    ${sec('Goal','<button type="button" class="set-play" onclick="this.closest(\'dialog\').close(\'cancel\');openGoal()">Set or view your goal</button>')}
+    ${sec('Quotes',setList('q',(S.quotes||[]).map(q=>({v:q})),'Add a quote',200),'',`${(S.quotes||[]).length?'<button type="button" class="set-play" onclick="this.closest(\'dialog\').close();openQuotes(true)">Show</button>':''}`)}
+    ${sec('About','<button type="button" class="set-play" onclick="this.closest(\'dialog\').close(\'cancel\');openSheet(\'about\')">What is Stack?</button>')}`,
   f=>{try{localStorage.setItem('training.themeMode',f.theme.value);localStorage.removeItem('training.themeOverride')}catch(e){}setTheme(wantedTheme());
     const mods=['training'].concat(f.m_food.checked?['food']:[]).concat(f.m_sleep.checked?['sleep']:[]).concat(['score']); /* Recovery = Nutrition + Sleep samen (29-11) */
     const fr=listVals(f,'f');
@@ -3324,7 +3349,95 @@ function openSettings(){if(!auth)return askLogin();
   F.waterL.oninput=()=>$('setWv').textContent=L(F.waterL.value*1000)+' L';}
 // 20-12: small Stack logo at the bottom of Settings; tap = what Stack means, with the bars of the logo
 const STACK_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="3" rx="1.5" class="tk"/><rect x="4" y="6" width="13" height="3" rx="1.5"/><rect x="4" y="10.5" width="16" height="3" rx="1.5" class="tk"/><rect x="4" y="10.5" width="9.5" height="3" rx="1.5"/><rect x="4" y="15" width="16" height="3" rx="1.5" class="tk"/><rect x="4" y="15" width="11" height="3" rx="1.5"/></svg>';
-$('stackBtn').innerHTML=STACK_SVG; // 20-12: Stack button in the header, next to Boost
+// 27-12: the Stack explanation moved to the bottom of Settings; its place in the header is now your goal
+// ---------- Goal (27-12): what you want, by when, and a target per habit. Writes to the same settings every part already uses:
+// daysPerWeek, foodTarget, sleepTarget, targetKg, deadline. goalStart stays untouched (training history counts from it); goalFrom = when this goal was set.
+const GT={gain:'Gain weight',keep:'Stay at my weight',lose:'Lose weight',fit:'Get fitter'},FIT={r:'Realistic',a:'Ambitious',t:'Too fast'};
+const GI='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r=".7"/></svg>';
+let GS=null;
+const gMods=()=>['training','food','sleep'].filter(m=>userMods().includes(m)),gKg=()=>{const w=weights().filter(x=>x.kg>0);return w.length?Math.round(w[w.length-1].kg*10)/10:null;};
+const gWeight=t=>t==='gain'||t==='lose',gClamp=(v,a,b)=>Math.min(b,Math.max(a,v)),g5=v=>Math.round(v/5)*5;
+const gTgt=m=>m==='training'?pwOf(m):targetOf(m);
+// where you are now: your last 4 weeks (null = no finished day yet)
+function gNow(m){const st=startOf(m);if(!st||st>=todayIso)return null;return m==='training'?Math.round(pace28(m)*70)/10:Math.round(pace28(m));}
+function gSuggest(m,type){const n=gNow(m);if(n==null)return gTgt(m);return m==='training'?gClamp(Math.floor(n+1),1,7):gClamp(g5(n+(m==='food'&&type==='gain'?9:6)),30,95);}
+function openGoal(){if(!auth)return askLogin();const st=S.settings;GS={view:st.goalFrom?'goal':'edit',step:1};if(GS.view==='edit')goalEdit();openSheet('goal');}
+function goalEdit(){const st=S.settings,now=gKg(),tw=Number(st.targetKg)||null,left=st.deadline?Math.ceil((parse(st.deadline)-parse(todayIso))/6048e5):0;
+  const type=st.goalType||(tw&&now?(tw>now+.4?'gain':tw<now-.4?'lose':'keep'):'fit');
+  GS={view:'edit',step:1,type,now,kg:tw&&gWeight(type)?tw:null,weeks:left>=2?gClamp(left,2,52):8,set:!!st.goalFrom,touched:{}};gKgDefault();gMods().forEach(m=>GS[m]=GS.set?gTgt(m):gSuggest(m,type));}
+function gKgDefault(){const n=GS.now||75;if(GS.type==='gain'&&!(GS.kg>n))GS.kg=Math.round((n*1.03)*2)/2;if(GS.type==='lose'&&(!(GS.kg<n)||!GS.kg))GS.kg=Math.round((n*.96)*2)/2;}
+const gEnd=()=>addD(todayIso,GS.weeks*7),gDate=k=>parse(k).toLocaleDateString('en-GB',{day:'numeric',month:'long'});
+// weight: up to 0.5% a week is realistic when gaining, 0.75% when losing; habits: up to 1 day or 10 points above your last 4 weeks
+function gFit(k){if(k==='kg'){if(!GS.now)return '';const p=Math.abs(GS.kg-GS.now)/GS.weeks/GS.now*100,[a,b]=GS.type==='gain'?[.5,.75]:[.75,1];return p<=a?'r':p<=b?'a':'t';}
+  const n=gNow(k);if(n==null)return '';const d=GS[k]-n,[a,b]=k==='training'?[1,2]:[10,20];return d<=a?'r':d<=b?'a':'t';}
+const gTag=(f,x='')=>f?`<span class="g-f ${f}">${FIT[f]}${x}</span>`:'';
+const gStep=(k,v)=>`<div class="g-st"><button type="button" data-ga="step" data-k="${k}" data-d="-1" aria-label="Less">−</button><b>${v}</b><button type="button" data-ga="step" data-k="${k}" data-d="1" aria-label="More">+</button></div>`;
+function gSentence(o){const p=[];if(o.training)p.push(`train <u>${o.training}×</u> a week`);const sc=[o.food?`<u>${o.food}</u> on nutrition`:'',o.sleep?`<u>${o.sleep}</u> on sleep`:''].filter(Boolean);if(sc.length)p.push('score '+sc.join(' and '));
+  const t=p.join(', ');return `<p class="g-s">${t[0].toUpperCase()+t.slice(1)}${gWeight(o.type)&&o.kg?`, to reach <u>${fmtKg(o.kg)} kg</u>`:''} by <u>${gDate(o.end)}</u>.</p>`;}
+// every 4 weeks one proposal: at least 3 of the last 4 weeks reached = a bit up, at most 1 = a bit down
+function goalCheck(){const st=S.settings,from=[st.goalFrom||'',st.goalCheck||''].sort()[1];if(!from)return null;
+  let mon=iso(mondayOf(parse(from)));if(mon<from)mon=addD(mon,7);const tm=iso(mondayOf(new Date())),last=addD(tm,new Date().getDay()===0?-21:-28);if(last<mon)return null; // on Sunday this week counts as done
+  const c=gMods().map(m=>{let n=0;for(let i=0;i<4;i++){const a=addD(last,7*i),b=addD(a,6);if(m==='training'){const [,g,c]=trainCount(a,b);if(g&&c>=g)n++;}else if((modScore(m,a,b)||0)>=gTgt(m))n++;}return {m,n,t:gTgt(m)};});
+  const s=m=>m==='training'?1:5,lo=c.filter(x=>x.n<=1&&x.t-s(x.m)>=(x.m==='training'?1:30)).sort((a,b)=>a.n-b.n)[0],hi=c.filter(x=>x.n>=3&&x.t+s(x.m)<=(x.m==='training'?7:95)).sort((a,b)=>b.n-a.n)[0],x=lo||hi;
+  return x?{m:x.m,n:x.n,from:x.t,to:x.t+(lo?-1:1)*s(x.m)}:null;}
+const gWeekNo=W=>gClamp(Math.ceil(Math.round((parse(todayIso)-parse(S.settings.goalFrom))/864e5)/7),1,W);
+const gVal=(m,mon)=>m==='training'?[...trained()].filter(k=>k>=mon&&k<=addD(mon,6)&&k<=todayIso).length:modScore(m,mon,addD(mon,6))||0;
+function goalRows(mon){const st=S.settings,kg=Number(st.targetKg)||null,now=gKg();
+  const bar=(l,v,t,p)=>`<div class="g-p"><div><b>${l}</b><span>${v} of ${t}</span></div><i><b style="width:${gClamp(p,0,100)}%"></b></i></div>`;
+  return gMods().map(m=>{const t=gTgt(m),v=gVal(m,mon),u=m==='training'?'×':'';return bar(MODS[m].label,v+u,t+u,v/t*100);}).join('')
+    +(gWeight(st.goalType)&&kg&&now?`<div class="g-p"><div><b>Weight</b><span>${fmtKg(now)} → ${fmtKg(kg)} kg</span></div></div>`:'');}
+// full-screen slides after a tap on the goal notification: your goal, your week, what is next
+function openGoalShow(){const st=S.settings;if(!st.goalFrom)return openGoal();
+  const end=st.deadline||addD(st.goalFrom,56),W=Math.max(1,Math.round((parse(end)-parse(st.goalFrom))/6048e5)),n=gWeekNo(W),over=todayIso>=end,dow=new Date().getDay();
+  const prev=!over&&(dow===1||dow===2),mon=addD(iso(mondayOf(new Date())),prev?-7:0),kg=Number(st.targetKg)||null,M=gMods(); // opened on Monday or Tuesday: still about the week that just ended
+  const c=over?null:goalCheck(),un=c&&c.m==='training'?'×':'',w=M.map(m=>({m,p:gVal(m,mon)/gTgt(m)})).sort((a,b)=>a.p-b.p)[0];
+  const tip={training:()=>`Plan your ${gTgt('training')} training days now.`,food:()=>'Tick every meal and finish your water.',sleep:()=>'Go to bed at the same time every night.'};
+  const last=over?`<h2>Your goal<br>ends here.</h2><p>Look back, then pick the next one.</p>`
+    :c?`<h2>${MODS[c.m].label}<br>from ${c.from}${un} to ${c.to}${un}?</h2><p>You reached it ${c.n} of the last 4 weeks.</p>`
+    :w&&w.p<1?`<h2>Focus on<br>${MODS[w.m].label.toLowerCase()}.</h2><p>${tip[w.m]()}</p>`:`<h2>All on<br>target.</h2><p>Same again next week.</p>`;
+  const btn=over?'<button type="button" class="g-n" data-gw="new">Set a new goal</button>':c?`<button type="button" class="g-b" data-gw="keep">Keep ${c.from}${un}</button><button type="button" class="g-n" data-gw="take">Yes</button>`:'<button type="button" class="g-n" data-gw="close">Done</button>';
+  const el=$('gshow');el.innerHTML=`<div class="gw-h"><b>Week ${n}/${W}</b><button type="button" class="fs-x" data-gw="close" aria-label="Close">×</button></div>
+    <div class="gw-t" id="gwT"><section><small>Your goal</small>${gSentence({type:st.goalType,training:M.includes('training')&&gTgt('training'),food:M.includes('food')&&gTgt('food'),sleep:M.includes('sleep')&&gTgt('sleep'),kg,end})}</section>
+    <section><small>${prev?'Last week':'This week'}</small>${goalRows(mon)}</section><section><small>${over?'Finished':c?'4-week check':'Next week'}</small>${last}</section></div>
+    <div class="gw-f g"><div class="gw-d"><i class="on"></i><i></i><i></i></div><div class="g-nav" id="gwN"></div></div>`;
+  let at=-1;const T=$('gwT'),paint=()=>{const i=gClamp(Math.round(T.scrollLeft/(T.clientWidth||1)),0,2);if(i===at)return;at=i;el.querySelectorAll('.gw-d i').forEach((d,k)=>d.classList.toggle('on',k===i));$('gwN').innerHTML=i<2?'<button type="button" class="g-n" data-gw="next">Next</button>':btn;};
+  T.addEventListener('scroll',paint,{passive:true});el.hidden=false;document.body.classList.add('fs-open');T.scrollLeft=0;paint();}
+function closeGoalShow(){$('gshow').hidden=true;if(!sheetMod)document.body.classList.remove('fs-open');}
+$('gshow').addEventListener('click',e=>{const b=e.target.closest('[data-gw]');if(!b)return;const a=b.dataset.gw,T=$('gwT');
+  if(a==='next'){T.scrollBy({left:T.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return;}
+  if(a==='keep'||a==='take')goalAnswer(a==='take');closeGoalShow();if(a==='new'){goalEdit();openSheet('goal');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('gshow').hidden)closeGoalShow();});
+function goalAnswer(yes){const c=goalCheck(),o={goalCheck:todayIso};if(c&&yes)o[c.m==='training'?'daysPerWeek':MODS[c.m].target]=String(c.to);saveSettings(o);}
+function renderGoal(){if(!GS)GS={view:S.settings.goalFrom?'goal':'edit',step:1};const st=S.settings,B=$('fsB');$('fsIc').innerHTML=GI;$('fsT').textContent='Your goal';
+  if(GS.view==='goal'){const end=st.deadline||addD(st.goalFrom,56),W=Math.max(1,Math.round((parse(end)-parse(st.goalFrom))/6048e5)),n=gWeekNo(W),over=todayIso>end;
+    $('fsSc').innerHTML=over?'<i>Finished</i>':`<b>Week ${n}</b><i>of ${W}</i>`;const mon=iso(mondayOf(new Date())),kg=Number(st.targetKg)||null;
+    const rows=goalRows(mon);
+    const c=goalCheck(),un=c&&c.m==='training'?'×':'';
+    B.innerHTML=`<div class="g">${gSentence({type:st.goalType,training:gMods().includes('training')&&gTgt('training'),food:gMods().includes('food')&&gTgt('food'),sleep:gMods().includes('sleep')&&gTgt('sleep'),kg,end})}
+      ${c&&!over?`<div class="g-c"><p><b>${MODS[c.m].label} from ${c.from}${un} to ${c.to}${un}?</b>You reached it ${c.n} of the last 4 weeks.</p><div><button type="button" class="g-b" data-ga="keep">Keep ${c.from}${un}</button><button type="button" class="g-n" data-ga="take">Yes</button></div></div>`:''}
+      <h4>This week</h4>${rows}
+      <div class="g-r g-u"><span><b>Goal updates</b><i>${S.push?'Sunday evening, once a week':'Turn on Remind me in Settings first'}</i></span><button type="button" class="g-sw${S.push&&st.goalPushOff!=='1'?' on':''}" role="switch" aria-checked="${!!S.push&&st.goalPushOff!=='1'}" aria-label="Goal updates" data-ga="push"${S.push?'':' disabled'}></button></div>
+      <div class="g-nav"><button type="button" class="${over?'g-n':'g-b'}" data-ga="edit">${over?'Set a new goal':'Change goal'}</button></div></div>`;return;}
+  if(!GS.type)goalEdit();$('fsSc').innerHTML=`<b>Step ${GS.step}</b><i>of 3</i>`;let h='';
+  if(GS.step===1)h=`<h3>What do you want?</h3><p class="g-m">Pick one. The rest follows from it.</p><div class="g-o">${Object.entries(GT).map(([k,l])=>`<button type="button" class="${GS.type===k?'on':''}" data-ga="type" data-k="${k}" aria-pressed="${GS.type===k}">${l}</button>`).join('')}</div>
+    ${gWeight(GS.type)?`<div class="g-r"><span><b>Goal weight</b><i>${GS.now?`Now ${fmtKg(GS.now)} kg`:'No weight logged yet'}</i></span>${gStep('kg',fmtKg(GS.kg)+' kg')}</div>`:''}
+    <div class="g-r"><span><b>Time</b><i>Until ${gDate(gEnd())}</i>${gWeight(GS.type)&&GS.now?gTag(gFit('kg'),` · ${GS.kg>=GS.now?'+':'−'}${Math.abs((GS.kg-GS.now)/GS.weeks).toFixed(2)} kg/wk`):''}</span>${gStep('weeks',GS.weeks+' wk')}</div>`;
+  if(GS.step===2)h=`<h3>Your targets</h3><p class="g-m">${GS.set?'Your targets now. Change what you like.':'Suggested from your last 4 weeks.'}</p>${gMods().map(m=>{const n=gNow(m),t=m==='training';return `<div class="g-r"><span><b>${MODS[m].label}</b><i>${n==null?'No history yet':t?`Now ${n}× a week`:`Now ${n} / 100`}</i>${gTag(gFit(m))}</span>${gStep(m,GS[m]+(t?'×':''))}</div>`;}).join('')}`;
+  if(GS.step===3)h=`<h3>One sentence. That is the plan.</h3>${gSentence({...GS,end:gEnd()})}`;
+  const bad=GS.step===1&&GS.now&&(GS.type==='gain'?GS.kg<=GS.now:GS.type==='lose'?GS.kg>=GS.now:false);
+  B.innerHTML=`<div class="g">${h}<div class="g-nav">${GS.step>1||GS.set?'<button type="button" class="g-b" data-ga="back">Back</button>':''}<button type="button" class="g-n" data-ga="next"${bad?' disabled':''}>${GS.step<3?'Next':'Set goal'}</button></div></div>`;}
+function goalAct(b){const a=b.dataset.ga,k=b.dataset.k,st=S.settings;
+  if(a==='type'){GS.type=k;gKgDefault();if(!GS.set)gMods().forEach(m=>{if(!GS.touched[m])GS[m]=gSuggest(m,k);});}
+  else if(a==='step'){const [lo,hi,q]={kg:[35,200,.5],weeks:[2,52,1],training:[1,7,1],food:[30,100,5],sleep:[30,100,5]}[k],d=+b.dataset.d;GS.touched[k]=1;GS[k]=gClamp(q===5?(d>0?Math.floor(GS[k]/5)*5+5:Math.ceil(GS[k]/5)*5-5):k==='kg'?(d>0?Math.floor(GS[k]*2+1)/2:Math.ceil(GS[k]*2-1)/2):GS[k]+d,lo,hi);}
+  else if(a==='edit')goalEdit();
+  else if(a==='back'){if(GS.step>1)GS.step--;else GS={view:'goal'};}
+  else if(a==='push'){saveSettings({goalPushOff:st.goalPushOff==='1'?'':'1'});}
+  else if(a==='keep'||a==='take')goalAnswer(a==='take');
+  else if(a==='next'){if(GS.step<3)GS.step++;else{const o={goalType:GS.type,goalFrom:todayIso,goalCheck:'',goalKgFrom:GS.now?String(GS.now):'',deadline:gEnd()};
+      o.targetKg=gWeight(GS.type)?String(GS.kg):GS.type==='keep'&&GS.now?String(GS.now):'';if(!st.goalStart)o.goalStart=todayIso;
+      if(gMods().includes('training'))o.daysPerWeek=String(GS.training);['food','sleep'].forEach(m=>{if(gMods().includes(m))o[MODS[m].target]=String(GS[m]);});
+      GS={view:'goal'};saveSettings(o);}}
+  renderGoal();}
 function renderAbout(){$('fsIc').innerHTML=STACK_SVG;$('fsT').textContent='Stack';$('fsSc').innerHTML='<i>Small actions, stacked daily</i>';
   const bar=(l,w)=>`<div class="ab-r"><span class="ab-l">${l}</span><i class="ab-b"><b style="width:${w}%"></b></i></div>`;
   $('fsB').innerHTML=`<div class="ab-x"><p>Three bars. Fill as much as you can, every day. Stack good days.</p>
