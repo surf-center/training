@@ -2502,7 +2502,7 @@ function hBody(m){const keep=mod;mod=m;let sum='',body='';
 function hRow(m,v,P,K,open){
   if(m==='training'&&ov&&homeIn()){const on=has(homeDay,'Training'),mo=iso(mondayOf(parse(homeDay))),pw=pwOf('training'),wn=[...Array(7)].filter((_,i)=>has(addD(mo,i),'Training')).length;
     return `<div class="hb hb-tr" data-hbody="training"><div class="ov-row" data-hblk="training" role="button" tabindex="0"><span class="ov-ic${on||(pw&&wn>=pw)?' done':''}"><svg viewBox="0 0 24 24">${MODS[m].icon}</svg></span>
-      <span class="ov-mid"><span class="ov-n">${MODS[m].label}${pw?`<small aria-label="this week">${wn} / ${pw}</small>`:''}</span><span class="ov-bar"><i style="width:${pw?Math.min(100,Math.round(wn/pw*100)):on?100:0}%"></i></span></span>
+      <span class="ov-mid"><span class="ov-n">${MODS[m].label}</span><span class="ov-bar"${pw?` role="img" aria-label="${wn} of ${pw} this week"`:''}><i style="width:${pw?Math.min(100,Math.round(wn/pw*100)):on?100:0}%"></i></span></span>
       <b class="ov-v"></b><span class="ctl"><button type="button" class="tr-c${on?' on':''}" data-trtoggle aria-pressed="${on}" aria-label="Trained today">${on?crossSVG(homeDay,false):''}</button></span></div></div>`;}
   const {sum,body}=hBody(m);
   const td=ov&&homeIn(),tg=td&&m!=='training'?targetOf(m):100,val=m==='training'&&P==='day'&&!itot()?(has(K,'Training')?`<span class="ov-x">${crossSVG(K,!ovDay)}</span>`:'<span class="ov-box" aria-label="Not yet"></span>'):(v==null?'–':v)+(v!=null?`<i>/ ${tg}</i>`:'');
@@ -3060,7 +3060,7 @@ function renderWeight(){
   {const up=tw?tw>=(W.length?startWeight(W).kg:0):false;
    const rows=W.map((w,i)=>{const d=i?w.kg-W[i-1].kg:0,z=Math.abs(d)<0.05,yr=w.date.slice(0,4)!==todayIso.slice(0,4);
      const sub=[w.time||'',Math.abs(w.raw-w.kg)>=0.05?`scale ${fmtKg(w.raw)}`:'',w.fat!=null?`${fmtKg(w.fat)}% fat`:''].filter(Boolean).join(' · ');
-     return `<button type="button" class="wl" data-wm="${w.date}|${w.time||''}"><span class="wl-t"><b>${w.date===todayIso?'Today':parse(w.date).toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short',...(yr?{year:'numeric'}:{})})}</b>${sub?`<small>${sub}</small>`:''}</span><span class="wl-d${!z&&(d>0)===up?' up':''}">${z?'':(d>0?'+':'−')+fmtKg(Math.abs(d))}</span><b class="wl-k">${fmtKg(w.kg)}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;}).reverse();
+     return `<button type="button" class="wl" data-wm="${w.date}|${w.time||''}"><span class="wl-t"><b>${w.date===todayIso?'Today':parse(w.date).toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short',...(yr?{year:'numeric'}:{})})}</b>${sub?`<small>${sub}</small>`:''}</span><span class="wl-d${!z&&(d>0)===up?' up':''}">${z?'':(d>0?'+':'−')+fmtKg(Math.abs(d))}</span><b class="wl-k">${fmtKg(w.kg)}</b></button>`;}).reverse();
    $('wList').innerHTML=rows.slice(0,UI.wAllM?999:7).join('')+(rows.length>7&&!UI.wAllM?`<button type="button" class="linkbtn" data-wallm>All ${rows.length} measurements</button>`:'');}
 }
 
