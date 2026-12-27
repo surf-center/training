@@ -1800,7 +1800,6 @@ body.hin .stack[aria-expanded="true"] .stk-sum .stk-chev{transform:rotate(-135de
 /* Today: smaller training circle, thin ring, the cross stays inside it; the touch area stays large */
 .tr-c{width:26px;height:26px;box-shadow:inset 0 0 0 1.5px var(--muted2)}.tr-c::after{content:"";position:absolute;inset:-10px}.tr-c.on{box-shadow:inset 0 0 0 1.5px var(--border)}.tr-c .xm{left:5px;top:5px;width:16px;height:16px}
 #insRows .ov-bar{overflow:visible}.ov-tg{position:absolute;z-index:3;top:-3px;bottom:-3px;width:2px;margin-left:-1px;border-radius:2px;background:var(--muted)}.ov-tg.ok{top:0;bottom:0;border-radius:0;background:#fff}
-.cs2 p.cw-w{margin:16px 0 0;padding:12px 14px;border-radius:14px;background:var(--surface2);font-size:13.5px;line-height:1.4;font-weight:500;color:var(--muted);text-align:left}.cw-w b{font-weight:700;color:var(--text)}
 .track .tgm{top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--muted)}.track .tgm.ok{top:0;bottom:0;border-radius:0;background:#fff}
 </style>
 </head>
@@ -2723,9 +2722,8 @@ function renderCoachSheet(){const c=coachMsg();if(!c.head){closeSheet();return;}
     return `<div class="cw"><img src="data:image/svg+xml,${MASCOT[mascotOf(r.lbl)]}" alt=""><div><div class="cw-t"><b>${r.lbl}</b><span>${cnt14(r)}</span></div><div class="cw-d">${cal.map((x,i)=>`<i class="${x}${addD(m0,i)===todayIso?' td':''}">${x==='on'?'<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>':'MTWTFSS'[i]}</i>`).join('')}</div></div></div>`;}).join('');
   const good=c.well.filter(w=>!c.rows.some(r=>w.t.startsWith(r.lbl))).sort((a,b)=>!!b.up-!!a.up).slice(0,3).map(w=>{const l=w.t.replace(/ \d+.*$/,'');return `<span class="cg"><i><img src="data:image/svg+xml,${MASCOT[mascotOf(l)]}" alt=""><em><svg viewBox="0 0 24 24"><path d="${w.up?P.up:'M6 12.5l4 4 8-9'}"/></svg></em></i>${l}</span>`;}).join('');
   const run=dayRun(),mk=mascotOf(c.head),why=run?`${run>1?`${run} days in a row. `:''}See you tomorrow.`:(c.why||'').split(/(?<=[.!])\s/)[0];
-  const W=c.W,kgw=v=>(v<0?'−':'+')+Math.abs(v).toFixed(Math.abs(v)<.1?2:1),wl=W&&W.behind&&gWeight(gType())?`<p class="cw-w"><b>Weight is behind.</b> ${kgw(W.pace)} kg a week, you need ${kgw(W.need)}.</p>`:'';
   $('fsB').innerHTML=`<div class="cs2"><div class="ch ${mk}"><img src="data:image/svg+xml,${MASCOT[mk]}" alt=""></div><h3>${run?'Day done.':c.head}</h3>${why?`<p>${why}</p>`:''}
-    ${pts?`<h4>${run?'Next win':'Last 14 days'}</h4>${pts}`:''}${wl}${good?`<h4>Going well</h4><div class="cgs">${good}</div>`:''}</div>`;} // 20-12: no legend, no week labels, no (was …)
+    ${pts?`<h4>${run?'Next win':'Last 14 days'}</h4>${pts}`:''}${good?`<h4>Going well</h4><div class="cgs">${good}</div>`:''}</div>`;} // 20-12: no legend, no week labels, no (was …)
 function renderHome(){$('homeIn').hidden=true;if((!ov&&!itot())||!hLast)return;const {sc,P,K}=hLast,o=null,el=$('ovRows');renderSheet();
   el.innerHTML=userMods().map(m=>hRow(m,sc[m],P,K,m===o)).join('');
   // no replay of the fade-in when only the content of the open block changed
