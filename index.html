@@ -1196,7 +1196,7 @@ body.ov #ovRows .hb-tr .ctl{width:92px;justify-content:flex-end}
 body.insl #pairSeg,body.insl #recSeg,body.insl #overCard,body.insl #actionCard,body.insl #trendCard,body.insl .stack{display:none!important}
 body.itot #ovWeek,body.itot #ovDD{display:none!important}
 body.insd #actionCard>.label{display:none!important}
-body.hin:not([data-mod="training"]) #viewSeg [data-view="year"]{display:none!important}
+body.hin[data-mod="sleep"] #viewSeg [data-view="month"]{display:none!important}#actions .tt-b[data-smk]{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ins-seg{display:flex;justify-content:center;width:max-content;margin:0 auto 6px}
 #insSeg button{padding:7px 16px}
 body.insd #pairSeg,body.insd #recSeg,body.insd header,body.insd .tabbar{display:none!important}
@@ -2821,7 +2821,7 @@ function insScore(k){const sc=scoresAt(insP,todayIso);if(k==='total')return tota
 function renderInsList(){const L=$('insList'),B=$('insBar');const on=homeIn()&&!ov;L.hidden=!(on&&!insView);B.hidden=!(on&&insView);{const wc=$('wCard'),sw=on&&!insView&&userMods().includes('training');wc.hidden=!sw;if(sw)wc.innerHTML=wRow('Weight',W_ICON);}
   if(on&&!insView){$('insRows').innerHTML=insItems().map(([k,l,ic])=>{const v=insScore(k),xb=expBar(v,exW(k==='total'?totTarget():k==='training'?100:targetOf(k),v,expOf(k,insP)));return `<div class="hb${k==='total'?' ins-tot':''}"><div class="ov-row" data-insopen="${k}" role="button" tabindex="0"><span class="ov-ic${k!=='total'&&v!=null&&v>=(k==='training'?100:targetOf(k))?' done':''}"><svg viewBox="0 0 24 24">${ic}</svg></span><span class="ov-mid"><span class="ov-n">${l}</span><span class="ov-bar">${xb}<i style="width:${v||0}%"></i>${(t=>t&&t<100&&!(v>=t)?`<s class="ov-tg${tgLine(t,v,expOf(k,insP))}></s>`:'')(k==='total'?totTarget():k==='training'?0:targetOf(k))}${(t=>t&&v!=null&&v>=t?`<u class="rck" style="left:${Math.min(100,t)}%"></u>`:'')(k==='total'?totTarget():k==='training'?100:targetOf(k))}</span></span><b class="ov-v">${v==null?'–':v}<i>/ 100</i></b></div></div>`;}).join('');document.querySelectorAll('#insSeg button').forEach(b=>b.classList.toggle('on',b.dataset.insp===insP));}
   if(on&&insView){const it=insView==='weight'?W_ITEM:insItems().find(x=>x[0]===insView)||insItems()[0],yr=it[0]==='total'&&ovP==='year',past=it[0]==='total'&&(ovDay||totK),v=past?totalScore(scoresAt(ovDay?'day':ovP,past)):yr?totalScore(scoresAt('year',todayIso)):insScore(it[0]),when=past&&ovDay?parse(ovDay).toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short'}):past?(ovP==='week'?'in W'+isoWeek(parse(totK)):ovP==='month'?'in '+parse(totK).toLocaleDateString(LOC,{month:'long'}):'in '+totK.slice(0,4)):'this '+(yr?'year':insP);$('ibIc').innerHTML=`<svg viewBox="0 0 24 24">${it[2]}</svg>`;$('ibT').textContent=it[1];$('ibSc').innerHTML=''; /* Total: the big number below already says it */}}
-function openIns(k){insView=k;if(k==='total'){insTot=true;ovP=insP;ovDay=null;totK=null;}else{insTot=false;mod=k==='weight'?'training':k;try{localStorage.setItem('training.mod',mod)}catch(e){}if(k==='weight'){setProg(true);wAll(false);}}if(actView!==insP)setView(insP);render();scrollTo(0,0);}
+function openIns(k){insView=k;if(k==='total'){insTot=true;ovP=insP;ovDay=null;totK=null;}else{insTot=false;mod=k==='weight'?'training':k;try{localStorage.setItem('training.mod',mod)}catch(e){}if(k==='weight'){setProg(true);wAll(false);}}if(actView!==insP||yrM||MODS[mod].rating)setView(insP);render();scrollTo(0,0);}
 function closeIns(){insView=null;insTot=false;if(userMods().includes('training'))mod='training';render();scrollTo(0,0);}
 // Insights: the selected part's score over time (12 weeks; 12 months in Month/Year view); tap = big with values
 function renderTrend(){$('trendCard').hidden=true;const el=$('calTrend');if(!el)return;
@@ -3167,7 +3167,12 @@ function drawChart(W,tw,dl){
   svg.addEventListener('mouseleave',()=>tip.style.display='none');
 }
 
+let yrM=null; // month picked in the year chart (null = the number above is the whole year)
+function yearBars(){const tg=targetOf(mod);
+  return `<div class="tt nl" style="--n:12">${[...Array(12)].map((_,i)=>{const g=new Date(year,i,1),k=iso(g),v=k>todayIso?null:modScore(mod,k,iso(new Date(year,i+1,0)));
+    return `<div class="tt-b${k===yrM?' now':''}${v==null?' none':v>=tg?' hit':''}"${v==null?'':` data-smk="${k}" role="button" tabindex="0" aria-pressed="${k===yrM}" aria-label="${g.toLocaleDateString(LOC,{month:'long'})}: ${v}"`}><div class="tt-a"><i style="height:${v==null?0:Math.max(3,v)}%"></i>${v==null?'':`<b style="bottom:${Math.max(3,v)}%">${v}</b>`}</div><span>${g.toLocaleDateString(LOC,{month:'narrow'})}</span></div>`;}).join('')}<u style="--a:${tg}"><s>${tg}</s></u></div>`;}
 function renderActions(){
+  if(mod!=='training'){$('actions').innerHTML=yearBars();return;}
   if(MODS[mod].rating){let h='';for(let m=0;m<12;m++){const a=iso(new Date(year,m,1)),b=iso(new Date(year,m+1,0));
       h+=smTile(a>todayIso?null:modScore(mod,a,b),new Date(year,m,1).toLocaleDateString(LOC,{month:'short'}));}
     $('actions').innerHTML=`<div class="smgrid">${h}</div>`;return;}
@@ -3215,6 +3220,7 @@ function renderSum(){
   const T=trained(),pw=perWeek();let a,b,label;
   if(actView==='week'){const e=new Date(weekStart);e.setDate(e.getDate()+6);a=iso(weekStart);b=iso(e);label=iso(mondayOf(new Date()))===a?'this week':'in week '+isoWeek(weekStart);}
   else if(actView==='month'){const f=monthStart,l=new Date(f.getFullYear(),f.getMonth()+1,0);a=iso(f);b=iso(l);label='in '+f.toLocaleDateString(LOC,{month:'long'});}
+  else if(yrM&&mod!=='training'){const f=parse(yrM);a=yrM;b=iso(new Date(f.getFullYear(),f.getMonth()+1,0));label='in '+f.toLocaleDateString(LOC,{month:'long'});}
   else{a=year+'-01-01';b=year+'-12-31';label='in '+year;}
   const from=[a,actStart()].sort()[1];
   const days=(x,y)=>x>y?0:(parse(y)-parse(x))/864e5+1;
@@ -3230,14 +3236,14 @@ function renderSum(){
   // 27-12: the number behind the blue part of the bar: where this week, month or year ends at your pace (only while it is more than you have)
   const xn=(()=>{if(mod!=='training'||!goal||cnt>=goal||todayIso<a||todayIso>b)return null;const e=expTrain(a,b,actView==='year'),n=e==null?null:Math.min(goal,Math.round(e/100*goal));return n!=null&&n>cnt?n:null;})();
   if(mod!=='training'){ // Food/Sleep: score vs target (partial days and bonus count)
-    const sc=modScore(mod,a,b),tg=targetOf(mod),nd=sc==null?0:days(a,b<todayIso?b:todayIso),
+    const wy=actView==='year'&&!yrM,sc=wy?yearScore(mod,a,b):modScore(mod,a,b),tg=targetOf(mod),nd=sc==null?0:days(a,b<todayIso?b:todayIso),
       left=sc==null?'<span class="muted">Tick your first actions</span>':`<span><b>${sc}</b> / 100 ${label}</span>`;
     const pk=actView==='week'?addD(a,-7):actView==='month'?iso(new Date(parse(a).getFullYear(),parse(a).getMonth()-1,1)):(+a.slice(0,4)-1)+'-01-01';
     const pb=actView==='week'?addD(pk,6):actView==='month'?iso(new Date(parse(pk).getFullYear(),parse(pk).getMonth()+1,0)):(+a.slice(0,4)-1)+'-12-31';
     const prv=modScore(mod,pk,pb),pl={week:'last week',month:'last month',year:'last year'}[actView];
     const dl=sc!=null&&prv!=null?`<span class="dl ${sc-prv>=0?'up':'dn'}" title="vs ${pl}">${sc-prv>=0?'+':''}${sc-prv}</span> · `:'';
     const r=sc==null?'':`<span class="psc${sc>=tg?' ok':''}">${sc>=tg?'on target':(tg-sc)+' below target'}</span>`;
-    const ex=sc==null?null:expScore(mod,a,b),hasEx=ex!=null&&ex>sc; // blue = where this period ends at your current pace
+    const ex=sc==null?null:expScore(mod,a,b,wy),hasEx=ex!=null&&ex>sc; // blue = where this period ends at your current pace
     $('actSum').innerHTML=`<div class="calsum">${left}${r}</div><div class="track thin tgt${hasEx?' hasex':''}">${hasEx?`<span class="exd" style="left:${sc}%;width:${exW(tg,sc,ex)-sc}%" title="${ex} expected at your current pace"></span>`:''}<i style="width:${sc==null?0:Math.min(100,sc)}%;background:var(--accent)"></i>${sc!=null&&sc>=tg?`<u class="rck" style="left:${tg}%"></u>`:`<b class="tgm${tgLine(tg,sc,ex)}></b>`}</div>`;
     $('histSum').textContent=sc==null?'':`${label.replace(/^in /,'')} · ${sc} / 100`;return;}
   const tEx=mod==='training'?expTrain(a,b,actView==='year')||0:0; // blue = where you end at your current pace
@@ -3251,7 +3257,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-goalopen]')){openGoal();return;}
   const wm=e.target.closest('[data-wm]');if(wm){wInfo(wm.dataset.wm);return;}
   if(e.target.closest('[data-wallm]')){UI.wAllM=true;renderWeight();UI.wAllM=false;return;}
-  const sk=e.target.closest('[data-smk]');if(sk){monthStart=parse(sk.dataset.smk);year=monthStart.getFullYear();{const t=new Date(monthStart);t.setDate(4);weekStart=mondayOf(t);}fillPeriod();renderMonth();renderSum();return;}
+  const sk=e.target.closest('[data-smk]');if(sk){const k=sk.dataset.smk;yrM=yrM===k?null:k;renderActions();renderSum();return;}
   {const w=e.target.closest('[data-wkday]');if(w){setHomeDay(w.dataset.wkday,w.dataset.wkday<homeDay?-1:1);return;}}
   if(e.target.closest('[data-coachtog]')){openSheet('coach');return;}
   const cca=e.target.closest('[data-coach]');if(cca){cca.classList.add('on');setTimeout(()=>toggleItem(todayIso,cca.dataset.coach),350);return;}
@@ -3360,7 +3366,7 @@ function fillPeriod(){
   }else{$('selWeek').innerHTML=opts.join('');$('selWeek').setAttribute('aria-label','Week');}
   $('selWeek').hidden=actView==='year';
 }
-$('selYear').onchange=e=>{year=+e.target.value;
+$('selYear').onchange=e=>{year=+e.target.value;yrM=null;
   const cur=mondayOf(new Date());
   weekStart=cur.getFullYear()===year?cur:mondayOf(new Date(year,0,1));
   const now=new Date();monthStart=new Date(year,now.getFullYear()===year?now.getMonth():0,1);
@@ -3774,7 +3780,7 @@ $('actionCard').classList.toggle('open',UI.hist); // History starts folded
 $('stack').setAttribute('aria-expanded',UI.hist?'true':'false');
 $('stack').prepend($('actionCard'));$('actionCard').classList.add('scard');placeProgress();$('stackN').hidden=true; // the content line says what is in the pile // History heads the stack
 let actView=(()=>{try{return localStorage.getItem('training.view')||'week'}catch(e){return 'week'}})();
-function setView(v){actView=v;setTimeout(()=>{renderSum();if(typeof renderTrend==='function')renderTrend();if(typeof fillPeriod==='function')fillPeriod();},0);$('actionCard').dataset.view=v;document.querySelectorAll('#viewSeg button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));try{localStorage.setItem('training.view',v)}catch(e){}}
+function setView(v){yrM=null;if(v==='month'&&mod!=='training'&&MODS[mod].rating){v='year';yrM=todayIso.slice(0,8)+'01';year=+todayIso.slice(0,4);}actView=v;setTimeout(renderActions,0);setTimeout(()=>{renderSum();if(typeof renderTrend==='function')renderTrend();if(typeof fillPeriod==='function')fillPeriod();},0);$('actionCard').dataset.view=v;document.querySelectorAll('#viewSeg button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));try{localStorage.setItem('training.view',v)}catch(e){}}
 document.querySelectorAll('#viewSeg button').forEach(b=>b.onclick=()=>setView(b.dataset.view));
 setView(actView);
 let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(renderWeight,150);});
