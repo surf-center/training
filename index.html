@@ -1675,7 +1675,14 @@ html body.itot .chart-tog{width:32px!important;height:32px!important}
 @media (min-width:381px){.ov-coach .c6-l.st{grid-template-columns:34px 1fr auto}}
 
 /* Today: module icons always visible; a finished part gets a filled tile */
-#ovRows .ov-ic{transition:background .2s,color .2s}#ovRows .ov-ic.done{background:var(--text)!important;color:var(--surface)!important}
+#ovRows .ov-ic{transition:background .2s,color .2s}#ovRows .ov-ic.done{position:relative}#ovRows .ov-ic.done::after{content:"";position:absolute;right:-4px;bottom:-4px;width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 2px var(--surface);background:#2563eb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat}
+#fsB.pile{position:relative;border:1px solid var(--border)}.fsheet:has(#fsB.pile){isolation:isolate;overflow-x:clip}#fsB.pile::before,#fsB.pile::after{content:"";position:absolute;border:1px solid color-mix(in srgb,var(--text) 14%,var(--bg));border-radius:22px;box-shadow:0 4px 12px rgba(15,23,42,.06)}#fsB.pile::before{top:16px;bottom:16px;right:14px;left:-7px;background:color-mix(in srgb,var(--surface) 72%,var(--bg));z-index:-1}#fsB.pile::after{top:32px;bottom:32px;right:28px;left:-13px;background:color-mix(in srgb,var(--surface) 42%,var(--bg));z-index:-2}
+#fsB .g .g-o{grid-template-columns:1fr;gap:10px;margin:16px 0 12px}#fsB .g .g-o button{display:flex;align-items:center;gap:12px;min-height:54px;padding:0 18px;text-align:left;font-size:15.5px}.g-o svg{flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.g-dt input{all:unset;box-sizing:border-box;flex:none;width:142px;height:42px;padding:0 12px;border-radius:13px;background:var(--surface2);font:700 14px Poppins,system-ui,sans-serif;color:var(--text);text-align:center;-webkit-appearance:none;appearance:none}.g-dt input::-webkit-date-and-time-value{text-align:center}
+.g .g-res{margin:12px 0 26px!important;padding:0!important;border:0!important}.g .g-res>i{margin-bottom:7px}.g .g-res>div{margin:0;font-size:13px}.g .g-res span b{color:var(--text)}.gk .gk-a{margin:24px 0 12px}.gk .gk-h span{font-size:13px;font-weight:600;color:var(--muted)}.gk .gk-h span b{color:var(--text);font-size:16px;font-weight:800}
+dialog.share #dlgForm{display:flex;flex-direction:column;min-height:100%;padding-bottom:0!important}.sh-h{display:flex;align-items:center;margin-bottom:14px}.sh-h h3{margin:0!important}dialog.share .sh-opt{padding:14px 12px;border-radius:20px;background:var(--surface)}dialog.share .sh-act{margin-top:20px}dialog.share .sh-btn{padding:15px;border-radius:15px}dialog.share .sh-btn:not(.pri){background:var(--surface)}
+#goalPush{margin-left:auto}#goalPushRow{margin:14px 0 6px!important}#goalPushRow span{display:flex;flex-direction:column;gap:1px}#goalPushRow i{font-style:normal;font-size:12px;font-weight:500;color:var(--muted)}#goalPushRow.dim{opacity:.5}
+.bs-why svg{stroke:var(--text);stroke-width:2.6;stroke-linejoin:round}#intro .in-bar{height:4px!important;border-radius:4px}#intro .in-bar i{border-radius:4px}
 /* 1: meal icons in Nutrition */
 .mrow .mrow-i{width:22px;height:22px;stroke-width:2}
 /* 3: one extra = a full row in the same style as the meals, two or more side by side */
@@ -1768,7 +1775,7 @@ body.hin .stack[aria-expanded="true"] .stk-sum .stk-chev{transform:rotate(-135de
       <button class="themebtn" id="quoteBtn" title="Quotes" aria-label="Open quotes" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M4 17.5c0-3.6 1.2-7.4 4.6-10.5l1.6 1.4C8.4 10.3 7.6 12 7.5 13.6c1.6 0 2.9 1.3 2.9 2.9S9.1 19.4 7.3 19.4C5.4 19.4 4 18.2 4 17.5zm9.6 0c0-3.6 1.2-7.4 4.6-10.5l1.6 1.4c-1.8 1.9-2.6 3.6-2.7 5.2 1.6 0 2.9 1.3 2.9 2.9s-1.3 2.9-3.1 2.9c-1.9 0-3.3-1.2-3.3-1.9z"/></svg></button>
       <button class="themebtn" id="playBtn" title="Play intro" aria-label="Play intro"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
       <button class="themebtn" id="themeBtn" title="Light / dark" aria-label="Toggle dark mode" hidden></button>
-      <button class="themebtn goalbtn" id="goalBtn" type="button" title="Your goal" aria-label="Your goal" onclick="openGoal()"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r=".7"/></svg></button>
+      <button class="themebtn goalbtn" id="goalBtn" type="button" title="Your goal" aria-label="Your goal" onclick="openGoal()"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 7a5 5 0 1 0 5 5"/><path d="M13 3.06a9 9 0 1 0 7.94 7.94"/><path d="M15 6v3h3l3-3h-3V3z"/><path d="M15 9l-3 3"/></svg></button>
       <button class="themebtn" id="boostBtn" title="Boost" aria-label="Boost: quotes" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 2.8 5.6 13.2h6l-1.2 8 7.6-10.4h-6z"/></svg></button>
       <div class="boost-menu" id="boostMenu" hidden><button type="button" data-bm="quotes">Quotes</button><button type="button" data-bm="intro">Intro</button></div>
       <button class="themebtn" id="setBtn" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
@@ -2451,14 +2458,14 @@ function hRow(m,v,P,K,open){
       <b class="ov-v"></b><span class="ctl"><button type="button" class="tr-c${on?' on':''}" data-trtoggle aria-pressed="${on}" aria-label="Trained today">${on?crossSVG(homeDay,false):''}</button></span></div></div>`;}
   const {sum,body}=hBody(m);
   const val=m==='training'&&P==='day'&&!itot()?(has(K,'Training')?`<span class="ov-x">${crossSVG(K,!ovDay)}</span>`:'<span class="ov-box" aria-label="Not yet"></span>'):(v==null?'–':v)+(v!=null?'<i>/ 100</i>':'');
-  return `<div class="hb${open?' open':''}" data-hbody="${m}"><button type="button" class="ov-row" data-hblk="${m}" aria-expanded="${open}"><span class="ov-ic${ov&&homeIn()&&m==='food'&&hDone(m)?' done':''}"><svg viewBox="0 0 24 24">${MODS[m].icon}</svg></span>
+  return `<div class="hb${open?' open':''}" data-hbody="${m}"><button type="button" class="ov-row" data-hblk="${m}" aria-expanded="${open}"><span class="ov-ic${ov&&homeIn()&&dayVal(m,homeDay)>=targetOf(m)?' done':''}"><svg viewBox="0 0 24 24">${MODS[m].icon}</svg></span>
     <span class="ov-mid"><span class="ov-n">${MODS[m].label}</span><span class="ov-bar">${itot()&&!ovDay&&!totK&&P!=='day'?expBar(planPct(m,v),expOf(m,P)):''}<i style="width:${planPct(m,v)||0}%"></i></span></span>
     <b class="ov-v">${val}</b><i class="hb-c" aria-hidden="true"></i></button>${open?`<div class="hb-b">${body}</div>`:''}</div>`;}
 let hLastOpen=null,hLast=null;
 // Today: Nutrition / Sleep open full screen (close with ×); finishing a part closes it
 let sheetMod=null;
-function openSheet(m){sheetMod=m;renderSheet();const f=$('fsheet');f.hidden=false;document.body.classList.add('fs-open');}
-function closeSheet(){sheetMod=null;const f=$('fsheet');f.hidden=true;document.body.classList.remove('fs-open');}
+function openSheet(m){$('fsB').classList.remove('pile');sheetMod=m;renderSheet();const f=$('fsheet');f.hidden=false;document.body.classList.add('fs-open');}
+function closeSheet(){$('fsB').classList.remove('pile');sheetMod=null;const f=$('fsheet');f.hidden=true;document.body.classList.remove('fs-open');}
 function renderSheet(){if(!sheetMod)return;$('fsIc').classList.toggle('rnd',sheetMod==='about');$('fsB').classList.toggle('bs',sheetMod==='boost'); // round Stack icon, like the header button
   if(sheetMod==='about'){renderAbout();return;}
   if(sheetMod==='goal'){renderGoal();return;}
@@ -2467,7 +2474,7 @@ function renderSheet(){if(!sheetMod)return;$('fsIc').classList.toggle('rnd',shee
     // 20-12: the quotes straight away (swipe, a fresh order each time); the intro video moved to the Stack sheet
     const QQ=(S.quotes||[]).filter(Boolean).map(q=>[Math.random(),q]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
     $('fsB').innerHTML='<div class="bs-c">'+(QQ.length?`<div class="bq"><div class="q-track" id="bqTrack">${QQ.map(q=>`<div class="q-slide"><p>${esc(q)}</p></div>`).join('')}</div>${QQ.length>1?`<div class="q-dots" id="bqDots">${QQ.map((_,i)=>`<button type="button" aria-label="Quote ${i+1}" data-bq="${i}"${i?'':' class="on"'}></button>`).join('')}</div>`:''}</div>`:'<p class="bq-none">No quotes yet. Add them in Settings.</p>')
-      +'</div><button type="button" class="bs-c bs-why" data-bm="intro"><i><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></i><b>Remember why</b></button>'; // 27-12: the video has its own card under the quotes
+      +'</div><button type="button" class="bs-c bs-why" data-bm="intro"><i><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></i><b>Why it works</b></button>'; // 27-12: the video has its own card under the quotes
     const t=$('bqTrack'),dots=$('bqDots');
     if(t&&dots){t.onscroll=()=>{const i=Math.round(t.scrollLeft/t.clientWidth);dots.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i));};
       dots.onclick=e=>{const b=e.target.closest('[data-bq]');if(b)t.scrollTo({left:+b.dataset.bq*t.clientWidth,behavior:'smooth'});};}
@@ -2779,7 +2786,7 @@ function renderMods(){const U=userMods();if(!U.includes(mod))mod=U[0];
   const st=$('stack'),more=[...st.querySelectorAll('.scard')].filter(c=>!c.hidden&&c.id!=='actionCard'),lap=false; // Calendar folds into the stack on every screen
   { const F=$('facts'),on=homeIn()&&!ov&&!!insView&&insView!=='total';F.hidden=!on;if(F.parentElement!==$('stack').parentElement||F.previousElementSibling!==$('actionCard'))$('actionCard').after(F);if(on&&mod==='training'&&F.nextElementSibling!==$('progCard'))F.after($('progCard'));document.body.classList.toggle('v2f',on);
     if(on){const tr=mod==='training',w=tr?trainWeeks():daysOnTarget(mod),u=tr?'week':'day',pl=n=>n+' '+u+(n===1?'':'s'),row=(l,v,x)=>`<div class="fc-r"><span>${l}</span><b>${v}</b>${x?`<i>${x}</i>`:''}</div>`;
-      F.innerHTML=(tr?'':`<button type="button" class="fc-g" data-edit="goal"><b>${$('goalView').innerHTML}</b><span>${$('goalSub').innerHTML}</span></button>`)
+      F.innerHTML=(tr?'':`<button type="button" class="fc-g" data-edit="goal"><b>${$('goalView').innerHTML}</b></button>`)
         +row('Target',tr?pwOf('training')+' days a week':targetOf(mod)+' / 100')
         +(w.total?row('Reached',`${w.on} of ${pl(w.total)}`)+row('Streak',pl(w.streak),`best ${w.best}`):'')
         +'<button type="button" class="fc-b" data-goalopen>Your goal</button>';}}
@@ -3125,7 +3132,6 @@ function renderSum(){
 // ---------- events ----------
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-goalopen]')){openGoal();return;}
-  if(e.target.closest('[data-gdates]')){goalDates();return;}
   {const w=e.target.closest('[data-wkday]');if(w){setHomeDay(w.dataset.wkday,w.dataset.wkday<homeDay?-1:1);return;}}
   if(e.target.closest('[data-coachtog]')){openSheet('coach');return;}
   const cca=e.target.closest('[data-coach]');if(cca){cca.classList.add('on');setTimeout(()=>toggleItem(todayIso,cca.dataset.coach),350);return;}
@@ -3282,7 +3288,7 @@ async function ensurePush(){if(Notification.permission!=='granted'){const p=awai
 // iPhone hides notifications while the app is open: count down so you can lock it
 async function lockCount(st){for(let n=5;n>0;n--){st.textContent='Lock your phone now… '+n;await new Promise(r=>setTimeout(r,1000));}st.textContent='Sending…';}
 const pushErr=j=>{const t=(j.result||[]).join(', ');return /404|410/.test(t)?'Not sent: turn Remind me off and on again.':/log in/i.test(t)?'Not sent: log in again.':/Reminders are off/.test(t)?'Not sent: turn on Remind me.':'Not sent ('+t+')';};
-function remPaint(){coachPushPaint();const on=!!S.push,r=$('remRows'),b=$('remTest'),a=$('remAll');if(r)r.classList.toggle('off',!on);if(b)b.hidden=!on;if(a)a.hidden=!on;}
+function remPaint(){coachPushPaint();goalPushPaint();const on=!!S.push,r=$('remRows'),b=$('remTest'),a=$('remAll');if(r)r.classList.toggle('off',!on);if(b)b.hidden=!on;if(a)a.hidden=!on;}
 // your coach's name signs every reminder (title of the notification); default Juno
 const COACH_DEF='Juno',coachName=()=>String((S.settings||{}).coachName||'').trim()||COACH_DEF;
 // 20-12: own Coach section in Settings: name, the four mascots and on/off (always visible, also without reminders)
@@ -3291,6 +3297,8 @@ function coachSetHTML(){const off=(S.settings||{}).coachOff==='1',M=[['train','T
     <div class="rem-r rem-name"><span><b>Name</b></span><input type="text" id="coachName" maxlength="14" autocomplete="off" placeholder="${COACH_DEF}" aria-label="Coach name" value="${esc((S.settings||{}).coachName||'')}"></div>
     <div class="rem-on"><span>Show coach</span><input type="checkbox" id="coachOn" aria-label="Show coach"${off?'':' checked'}></div>
     <div class="rem-on" id="coachPushRow"><span>Coach notifications<i id="coachPushHint"></i></span><input type="checkbox" id="coachPush" aria-label="Coach notifications"></div>`;}
+const goalPushRow=()=>`<div class="rem-on" id="goalPushRow"><span>Goal updates<i id="goalPushHint"></i></span><input type="checkbox" id="goalPush" aria-label="Goal updates"></div>`;
+function goalPushPaint(){const i=$('goalPush');if(!i)return;const no=!S.push;i.disabled=no;i.checked=!no&&(S.settings||{}).goalPushOff!=='1';$('goalPushRow').classList.toggle('dim',no);$('goalPushHint').textContent=no?'Turn on Remind me first':'Sunday evening';}
 // 27-12: coach notifications need the coach itself and reminders; meal, water and sleep reminders stay separate
 function coachPushPaint(){const i=$('coachPush');if(!i)return;const st=S.settings||{},hid=st.coachOff==='1',no=hid||!S.push;i.disabled=no;i.checked=!no&&st.coachPushOff!=='1';
   $('coachPushRow').classList.toggle('dim',no);$('coachPushHint').textContent=hid?'Show coach first':!S.push?'Turn on Remind me first':'';}
@@ -3300,9 +3308,11 @@ function remHTML(){if(!pushOk())return '<p class="rem-hint">Add Stack to your Ho
   return `<div class="rem-on"><span>Remind me</span><input type="checkbox" id="remOn" aria-label="Remind me"${S.push?' checked':''}></div>
     <p class="rem-hint">Only when you're behind: a meal not ticked by its time, a bottle behind on water, last night not rated, or your training week at risk. At most 6 a day.</p>
     <div class="rem" id="remRows">${REM.map(([k,l])=>`<div class="rem-r"><span><b>${l}</b></span><input type="time" data-rem="${k}" aria-label="${l}" value="${v[k]}"></div>`).join('')}</div>
+    ${goalPushRow()}
     <div class="rem-f"><button type="button" class="set-play" id="remTest">Send a test</button><button type="button" class="set-play" id="remAll">Show examples</button><span class="rem-st" id="remSt"></span></div>`;}
 function wireRem(){const cn=$('coachName');if(cn)cn.onchange=()=>{const v=cn.value.trim().slice(0,14);cn.value=v;saveSettings({coachName:v});};
   const co=$('coachOn');if(co)co.onchange=()=>{saveSettings({coachOff:co.checked?'':'1'});renderCoach();coachPushPaint();};
+  const gp=$('goalPush');if(gp){goalPushPaint();gp.onchange=()=>saveSettings({goalPushOff:gp.checked?'':'1'});}
   const cp=$('coachPush');if(cp){coachPushPaint();cp.onchange=()=>{saveSettings(cp.checked?{coachPushOff:''}:{coachPushOff:'1',coachNow:''});if(cp.checked)renderCoach();};}
   const t=$('remOn');if(!t)return;remPaint();
   t.onchange=()=>setReminders(t.checked,remRead());
@@ -3368,7 +3378,7 @@ const STACK_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" w
 // ---------- Goal (27-12): what you want, by when, and a target per habit. Writes to the same settings every part already uses:
 // daysPerWeek, foodTarget, sleepTarget, targetKg, deadline. goalStart stays untouched (training history counts from it); goalFrom = when this goal was set.
 const GT={gain:'Gain',keep:'Maintain',lose:'Lose'},FIT={r:'Realistic',a:'Ambitious',t:'Too fast'};
-const GI='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r=".7"/></svg>';
+const GI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 5 5"/><path d="M13 3.06a9 9 0 1 0 7.94 7.94"/><path d="M15 6v3h3l3-3h-3V3z"/><path d="M15 9l-3 3"/></svg>';
 let GS=null;
 // a goal you set earlier (target weight + deadline under Plan & goal) counts too: it runs from your goal start
 const gFrom=()=>{const s=S.settings;return s.goalFrom||(s.deadline&&Number(s.targetKg)&&s.goalStart?s.goalStart:'');};
@@ -3383,13 +3393,14 @@ function gSuggest(m,type){const n=gNow(m);if(n==null)return gTgt(m);return m==='
 function openGoal(){if(!auth)return askLogin();const st=S.settings;GS={view:gFrom()?'goal':'edit',step:1};if(GS.view==='edit')goalEdit();openSheet('goal');}
 function goalEdit(){const st=S.settings,now=gKg(),tw=Number(st.targetKg)||null,left=st.deadline?Math.ceil((parse(st.deadline)-parse(todayIso))/6048e5):0;
   const type=gFrom()?gType():tw&&now?(tw>now+.4?'gain':tw<now-.4?'lose':'keep'):'keep';
-  GS={view:'edit',step:1,type,now,kg:tw&&gWeight(type)?tw:null,weeks:left>=2?gClamp(left,2,52):8,set:!!gFrom(),touched:{}};gKgDefault();gMods().forEach(m=>GS[m]=GS.set?gTgt(m):gSuggest(m,type));}
+  GS={view:'edit',step:1,type,now,kg:tw&&gWeight(type)?tw:null,weeks:left>=2?gClamp(left,2,52):8,set:!!gFrom(),touched:{}};if(GS.set&&todayIso<(st.deadline||'')){GS.end=st.deadline;GS.from=gFrom();}gKgDefault();gMods().forEach(m=>GS[m]=GS.set?gTgt(m):gSuggest(m,type));}
 function gKgDefault(){const n=GS.now||75;if(GS.type==='gain'&&!(GS.kg>n))GS.kg=Math.round((n*1.03)*2)/2;if(GS.type==='lose'&&(!(GS.kg<n)||!GS.kg))GS.kg=Math.round((n*.96)*2)/2;}
-const gEnd=()=>addD(todayIso,GS.weeks*7),gDate=k=>parse(k).toLocaleDateString('en-GB',{day:'numeric',month:'long'});
+const gEnd=()=>GS.end||addD(todayIso,GS.weeks*7),gDate=k=>parse(k).toLocaleDateString('en-GB',{day:'numeric',month:'long'});
 // weight: up to 0.5% a week is realistic when gaining, 0.75% when losing; habits: up to 1 day or 10 points above your last 4 weeks
 function gFit(k){if(k==='kg'){if(!GS.now)return '';const p=Math.abs(GS.kg-GS.now)/GS.weeks/GS.now*100,[a,b]=GS.type==='gain'?[.5,.75]:[.75,1];return p<=a?'r':p<=b?'a':'t';}
   const n=gNow(k);if(n==null)return '';const d=GS[k]-n,[a,b]=k==='training'?[1,2]:[10,20];return d<=a?'r':d<=b?'a':'t';}
 const gTag=(f,x='')=>f?`<span class="g-f ${f}">${FIT[f]}${x}</span>`:'';
+const gDt=(k,l)=>`<label class="g-r g-dt"><span><b>${l}</b></span><input type="date" data-gd="${k}" value="${GS[k]}"></label>`;
 const gStep=(k,v)=>`<div class="g-st"><button type="button" data-ga="step" data-k="${k}" data-d="-1" aria-label="Less">−</button><b>${v}</b><button type="button" data-ga="step" data-k="${k}" data-d="1" aria-label="More">+</button></div>`;
 function gSentence(o){const p=[];if(o.training)p.push(`train <u>${o.training}×</u> a week`);const sc=[o.food?`<u>${o.food}</u> on nutrition`:'',o.sleep?`<u>${o.sleep}</u> on sleep`:''].filter(Boolean);if(sc.length)p.push('score '+sc.join(' and '));
   const t=p.join(', ');return `<p class="g-s">${t[0].toUpperCase()+t.slice(1)}${gWeight(o.type)&&o.kg?`, to reach <u>${fmtKg(o.kg)} kg</u>`:o.kg?` and stay around <u>${fmtKg(o.kg)} kg</u>`:''} ${gWeight(o.type)?'by':'until'} <u>${gDate(o.end)}</u>.</p>`;}
@@ -3399,26 +3410,27 @@ function goalCheck(){const st=S.settings,from=[gFrom()||'',st.goalCheck||''].sor
   const c=gMods().map(m=>{let n=0;for(let i=0;i<4;i++){const a=addD(last,7*i),b=addD(a,6);if(m==='training'){const [,g,c]=trainCount(a,b);if(g&&c>=g)n++;}else if((modScore(m,a,b)||0)>=gTgt(m))n++;}return {m,n,t:gTgt(m)};});
   const s=m=>m==='training'?1:5,lo=c.filter(x=>x.n<=1&&x.t-s(x.m)>=(x.m==='training'?1:30)).sort((a,b)=>a.n-b.n)[0],hi=c.filter(x=>x.n>=3&&x.t+s(x.m)<=(x.m==='training'?7:95)).sort((a,b)=>b.n-a.n)[0],x=lo||hi;
   return x?{m:x.m,n:x.n,from:x.t,to:x.t+(lo?-1:1)*s(x.m)}:null;}
-const gWeekNo=W=>gClamp(Math.ceil(Math.round((parse(todayIso)-parse(gFrom()))/864e5)/7),1,W);
+// weeks run Monday to Sunday; a goal set on a Sunday starts counting the next day
+const gMon0=()=>{const f=gFrom();return iso(mondayOf(parse(parse(f).getDay()===0?addD(f,1):f)));};
+const gWeekNo=W=>gClamp(Math.round((mondayOf(new Date())-parse(gMon0()))/6048e5)+1,1,W);
 const gHas=(m,mon)=>{const f=startOf(m),a=S.actions.reduce((x,y)=>!x||y.date<x?y.date:x,'');return !!f&&!!a&&addD(mon,6)>=(f>a?f:a);}; // weeks before your first tick do not count // training is counted from the ticks, not with trained(): that one follows the module you opened last
 
 const gVal=(m,mon)=>m==='training'?new Set(S.actions.filter(a=>a.action==='Training'&&a.date>=mon&&a.date<=addD(mon,6)&&a.date<=todayIso).map(a=>a.date)).size:modScore(m,mon,addD(mon,6))||0;
 // per habit: what you need, what you have, what is missing, and how many finished weeks reached it. Weight is the result of these, so it stands apart and is not in the score.
-function goalRows(mon){const st=S.settings,kg=Number(st.targetKg)||null,W=weights().filter(x=>x.kg>0&&x.date<=addD(mon,6)),now=W.length?Math.round(W[W.length-1].kg*10)/10:null,cur=iso(mondayOf(new Date())),live=mon===cur;
-  const ok='<svg viewBox="0 0 24 24" width="15" height="15" aria-label="Reached"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-  return gMods().filter(m=>gHas(m,mon)).map(m=>{const t=gTgt(m),v=gVal(m,mon),d=t-v,tr=m==='training';let n=0,h=0;for(let k=gBase();k<cur;k=addD(k,7))if(gHas(m,k)){n++;if(gVal(m,k)>=t)h++;}
-      const a=d<=0?'':tr?(live?`${d} to go`:`${d} short`):`${d} below target`,b=n?`${d<=0?'Reached':'reached'} ${h} of ${n} weeks`:'';
-      return `<div class="g-p${d<=0?' ok':''}"><div><b>${MODS[m].label}${d<=0?ok:''}</b><span><b>${v}</b> of ${t}${tr?' days':''}</span></div><i><b style="width:${gClamp(v/t*100,0,100)}%"></b></i><small>${[a,b].filter(Boolean).join(' · ')||'Reached'}</small></div>`;}).join('')
-    +(gWeight(gType())&&kg&&now?(k0=>{const p=k0&&k0!==kg?gClamp(Math.round((now-k0)/(kg-k0)*100),0,100):0,l=Math.round(Math.abs(kg-now)*10)/10,done=gType()==='gain'?now>=kg:now<=kg;return `<div class="g-p g-res"><div><b>Result: weight${done?ok:''}</b><span><b>${fmtKg(now)}</b> of ${fmtKg(kg)} kg</span></div><i><b style="width:${done?100:p}%"></b></i><small>${done?'Reached':`${fmtKg(l)} kg to go`}${k0?` · started at ${fmtKg(k0)} kg`:''}</small></div>`;})(gKg0()):'');}
+function goalRows(mon){const ok='<svg viewBox="0 0 24 24" width="15" height="15" aria-label="Reached"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  return gMods().filter(m=>gHas(m,mon)).map(m=>{const t=gTgt(m),v=gVal(m,mon),d=v>=t;return `<div class="g-p${d?' ok':''}"><div><b>${MODS[m].label}${d?ok:''}</b><span><b>${v}</b> / ${t}${m==='training'?' days':''}</span></div><i><b style="width:${gClamp(v/t*100,0,100)}%"></b></i></div>`;}).join('');}
+// the result of all this: from where you started to your goal weight
+function goalLine(kg){const now=gKg(),k0=gKg0();if(!gWeight(gType())||!kg||now==null)return '';const done=gType()==='gain'?now>=kg:now<=kg,p=done?100:k0&&k0!==kg?gClamp(Math.round((now-k0)/(kg-k0)*100),0,100):0;
+  return `<div class="g-p g-res"><i><b style="width:${p}%"></b></i><div><span>Now <b>${fmtKg(now)} kg</b></span><span>${done?'Reached':`${fmtKg(Math.round(Math.abs(kg-now)*10)/10)} to go`}</span></div></div>`;}
 // 27-12: every week since the start as a small bar (total score); tap one to look back
-const gBase=()=>iso(mondayOf(parse(gFrom()))),gWk=k=>{const a=parse(k),b=parse(addD(k,6)),M=d=>d.toLocaleDateString('en-GB',{month:'short'});return `${a.getDate()}${M(a)===M(b)?'':' '+M(a)}–${b.getDate()} ${M(b)}`;};
+const gBase=()=>[gMon0(),iso(mondayOf(new Date()))].sort()[0],gWk=k=>{const a=parse(k),b=parse(addD(k,6)),M=d=>d.toLocaleDateString('en-GB',{month:'short'});return `${a.getDate()}${M(a)===M(b)?'':' '+M(a)}–${b.getDate()} ${M(b)}`;};
 function gWeeks(sel){const cur=iso(mondayOf(new Date())),L=[];for(let k=gBase();k<=cur&&L.length<104;k=addD(k,7))L.push(k);
   const t=k=>k===cur?'This week':k===addD(cur,-7)?'Last week':gWk(k),sc=k=>gMods().some(m=>gHas(m,k))?totalScore(scoresAt('week',k===cur?todayIso:k)):null,v=sc(sel);
   const F=L.filter(k=>k<cur).map(sc).filter(x=>x!=null),all=F.length?Math.round(F.reduce((a,b)=>a+b,0)/F.length):null; // since the start = average of the finished weeks
-  return (all!=null?`<div class="gk-h gk-a"><b>Since start</b><span><b>${all}</b> / 100</span></div>`:'')+(L.length>1?`<div class="gk-b" role="group" aria-label="Weeks since the start">${L.map(k=>{const x=sc(k);return `<button type="button" data-gk="${k}" class="${k===sel?'on':''}" aria-pressed="${k===sel}" aria-label="${t(k)}: ${x==null?'no score':x}"><i style="height:${Math.max(6,gClamp(x||0,0,100))}%"></i></button>`;}).join('')}</div>`:'')
-    +`<div class="gk-h"><b>${t(sel)}</b><span>${v==null?'':`<b>${v}</b> / 100`}</span></div>${goalRows(sel)||'<p class="g-m">Nothing logged this week.</p>'}`;}
+  return `<div class="gk-h"><b>${t(sel)}</b><span>${v==null?'':`<b>${v}</b> / 100`}</span></div>${goalRows(sel)||'<p class="g-m">Nothing logged this week.</p>'}`
+    +(L.length>1?`<div class="gk-h gk-a"><b>Consistency</b><span>${all==null?'':`Average <b>${all}</b>`}</span></div><div class="gk-b" role="group" aria-label="Weeks since the start">${L.map(k=>{const x=sc(k);return `<button type="button" data-gk="${k}" class="${k===sel?'on':''}" aria-pressed="${k===sel}" aria-label="${t(k)}: ${x==null?'no score':x}"><i style="height:${Math.max(6,gClamp(x||0,0,100))}%"></i></button>`;}).join('')}</div>`:'');}
 const gWeeksBox=sel=>`<div class="gk">${gWeeks(sel)}</div>`,gkEnd=()=>document.querySelectorAll('.gk-b').forEach(b=>{b.scrollLeft=b.scrollWidth;});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-gk]');if(!b)return;const x=b.closest('.gk'),l=b.parentElement.scrollLeft,k=b.dataset.gk;x.innerHTML=gWeeks(k);x.querySelector('.gk-b').scrollLeft=l;x.querySelector(`[data-gk="${k}"]`).focus({preventScroll:true});});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gk]');if(!b)return;const x=b.closest('.gk'),l=b.parentElement.scrollLeft,k=b.dataset.gk;x.innerHTML=gWeeks(k);gPile(k);x.querySelector('.gk-b').scrollLeft=l;x.querySelector(`[data-gk="${k}"]`).focus({preventScroll:true});});
 // swipe the week itself: right = a week earlier, left = later (not in the slides, there a swipe changes the slide)
 {let x0=null,y0=0;const F=$('fsB');F.addEventListener('touchstart',e=>{const g=e.target.closest('.gk');x0=g&&!e.target.closest('.gk-b')&&e.touches.length===1?e.touches[0].clientX:null;y0=x0==null?0:e.touches[0].clientY;},{passive:true});
 F.addEventListener('touchend',e=>{if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.5)return;
@@ -3445,35 +3457,34 @@ $('gshow').addEventListener('click',e=>{const b=e.target.closest('[data-gw]');if
   if(a==='keep'||a==='take')goalAnswer(a==='take');closeGoalShow();if(a==='new'){goalEdit();openSheet('goal');}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('gshow').hidden)closeGoalShow();});
 function goalAnswer(yes){const c=goalCheck(),o={goalCheck:todayIso};if(c&&yes)o[c.m==='training'?'daysPerWeek':MODS[c.m].target]=String(c.to);saveSettings(o);}
-function renderGoal(){if(!GS)GS={view:gFrom()?'goal':'edit',step:1};const st=S.settings,B=$('fsB');$('fsIc').innerHTML=GI;$('fsT').textContent='Your goal';
+// earlier weeks lie behind the card, like the days on Today
+function gPile(k){$('fsB').classList.toggle('pile',sheetMod==='goal'&&GS&&GS.view==='goal'&&k>gBase());}
+function renderGoal(){if(!GS)GS={view:gFrom()?'goal':'edit',step:1};const st=S.settings,B=$('fsB');$('fsIc').innerHTML=GI;$('fsT').textContent='Your goal';$('fsB').classList.remove('pile');
   if(GS.view==='goal'){const end=st.deadline||addD(gFrom(),56),W=Math.max(1,Math.round((parse(end)-parse(gFrom()))/6048e5)),n=gWeekNo(W),over=todayIso>end;
     $('fsSc').innerHTML=over?'<i>Finished</i>':`<b>Week ${n}</b><i>of ${W}</i>`;const mon=iso(mondayOf(new Date())),kg=Number(st.targetKg)||null;
-    const rows=gWeeksBox(mon);setTimeout(gkEnd,0);
+    const rows=goalLine(kg)+gWeeksBox(mon),lf=Math.max(0,Math.ceil((parse(end)-parse(todayIso))/6048e5));gPile(mon);setTimeout(gkEnd,0);
     const c=goalCheck(),un=c&&c.m==='training'?'×':'';
     // 27-12: progress first (goal line, score since the start, weeks); the suggestion and the switch come after it. The targets themselves stand next to each bar.
-    B.innerHTML=`<div class="g"><h3 class="gk-g">${gWeight(gType())&&kg?`${+kg} kg`:'Stay on target'}<i>${over?'ended':gWeight(gType())&&kg?'by':'until'} ${gDate(end)}</i></h3>${rows}
-      ${c&&!over?`<div class="g-c"><p><b>${MODS[c.m].label} from ${c.from}${un} to ${c.to}${un}?</b>Reached ${c.n} of 4 weeks</p><div><button type="button" class="g-b" data-ga="keep">Keep ${c.from}${un}</button><button type="button" class="g-n" data-ga="take">Yes</button></div></div>`:''}
-      <div class="g-r g-u"><span><b>Goal updates</b><i>${S.push?'Sunday evening':'Needs Remind me in Settings'}</i></span><button type="button" class="g-sw${S.push&&st.goalPushOff!=='1'?' on':''}" role="switch" aria-checked="${!!S.push&&st.goalPushOff!=='1'}" aria-label="Goal updates" data-ga="push"${S.push?'':' disabled'}></button></div>
-      <div class="g-nav"><button type="button" class="${over?'g-n':'g-b'}" data-ga="edit">${over?'Set a new goal':'Change goal'}</button></div>${over?'':'<button type="button" class="gd-l" data-gdates>Edit dates</button>'}</div>`;return;}
+    B.innerHTML=`<div class="g"><h3 class="gk-g">${gWeight(gType())&&kg?`${+kg} kg`:'Stay on target'}<i>${over?'ended':gWeight(gType())&&kg?'by':'until'} ${gDate(end)}${over||!lf?'':` · ${lf} week${lf===1?'':'s'} left`}</i></h3>${rows}
+      ${c&&!over?`<div class="g-c"><p><b>${MODS[c.m].label} from ${c.from}${un} to ${c.to}${un}?</b>Reached ${c.n} of the last 4 weeks</p><div><button type="button" class="g-b" data-ga="keep">Keep ${c.from}${un}</button><button type="button" class="g-n" data-ga="take">Yes</button></div></div>`:''}
+      <div class="g-nav"><button type="button" class="${over?'g-n':'g-b'}" data-ga="edit">${over?'Set a new goal':'Change goal'}</button></div></div>`;return;}
   if(!GS.type)goalEdit();$('fsSc').innerHTML=`<b>Step ${GS.step}</b><i>of 3</i>`;let h='';
-  if(GS.step===1)h=`<h3>Your weight</h3><div class="g-o">${Object.entries(GT).map(([k,l])=>`<button type="button" class="${GS.type===k?'on':''}" data-ga="type" data-k="${k}" aria-pressed="${GS.type===k}">${l}</button>`).join('')}</div>
+  if(GS.step===1)h=`<h3>Your weight</h3><div class="g-o">${['gain','keep','lose'].map(k=>`<button type="button" class="${GS.type===k?'on':''}" data-ga="type" data-k="${k}" aria-pressed="${GS.type===k}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="${{gain:'M12 6v12M6 12h12',keep:'M6 9.5h12M6 14.5h12',lose:'M6 12h12'}[k]}"/></svg>${{gain:'Gain',keep:'Maintain',lose:'Lose'}[k]}</button>`).join('')}</div>
     ${gWeight(GS.type)?`<div class="g-r"><span><b>Target</b><i>${GS.now?`Now ${fmtKg(GS.now)} kg`:'No weight logged yet'}</i></span>${gStep('kg',fmtKg(GS.kg)+' kg')}</div>`:''}
-    <div class="g-r"><span><b>Time</b><i>Until ${gDate(gEnd())}</i>${gWeight(GS.type)&&GS.now?gTag(gFit('kg'),` · ${GS.kg>=GS.now?'+':'−'}${Math.abs((GS.kg-GS.now)/GS.weeks).toFixed(2)} kg/wk`):''}</span>${gStep('weeks',GS.weeks+' wk')}</div>`;
+    ${GS.end?`${GS.type===gType()?gDt('from','Start'):''}${gDt('end','End')}`:`<div class="g-r"><span><b>Time</b><i>Until ${gDate(gEnd())}</i>${gWeight(GS.type)&&GS.now?gTag(gFit('kg'),` · ${GS.kg>=GS.now?'+':'−'}${Math.abs((GS.kg-GS.now)/GS.weeks).toFixed(2)} kg/wk`):''}</span>${gStep('weeks',GS.weeks+' wk')}</div>`}`;
   if(GS.step===2)h=`<h3>Your targets</h3><p class="g-m">${GS.set?'Your targets now. Change what you like.':'Suggested from your last 4 weeks.'}</p>${gMods().map(m=>{const n=gNow(m),t=m==='training';return `<div class="g-r"><span><b>${MODS[m].label}</b><i>${n==null?'No history yet':t?`Now ${n}× a week`:`Now ${n} / 100`}</i>${gTag(gFit(m))}</span>${gStep(m,GS[m]+(t?'×':''))}</div>`;}).join('')}`;
   if(GS.step===3)h=`<h3>One sentence. That is the plan.</h3>${gSentence({...GS,kg:gWeight(GS.type)?GS.kg:GS.now,end:gEnd()})}`;
-  const bad=GS.step===1&&GS.now&&(GS.type==='gain'?GS.kg<=GS.now:GS.type==='lose'?GS.kg>=GS.now:false);
+  const bad=GS.step===1&&((GS.end&&(GS.end<=todayIso||(GS.type===gType()&&(GS.from>todayIso||GS.from>=GS.end))))||(GS.now&&(GS.type==='gain'?GS.kg<=GS.now:GS.type==='lose'?GS.kg>=GS.now:false)));
   B.innerHTML=`<div class="g">${h}<div class="g-nav">${GS.step>1||GS.set?'<button type="button" class="g-b" data-ga="back">Back</button>':''}<button type="button" class="g-n" data-ga="next"${bad?' disabled':''}>${GS.step<3?'Next':'Set goal'}</button></div></div>`;}
-function goalDates(){const st=S.settings;closeSheet();dialog(`<h3>Dates</h3><label>Start</label><input name="a" type="date" value="${esc(gFrom())}"><label>End</label><input name="b" type="date" value="${esc(st.deadline||'')}">`,
-  f=>{const a=f.a.value,b=f.b.value,o={};if(a&&b&&a>=b)return;if(a&&a!==gFrom())o[st.goalFrom?'goalFrom':'goalStart']=a;if(b&&b!==st.deadline)o.deadline=b;if(Object.keys(o).length)saveSettings(o);});}
+$('fsB').addEventListener('change',e=>{const i=e.target.closest('[data-gd]');if(!i||!GS||!i.value)return;GS[i.dataset.gd]=i.value;if(GS.end>todayIso)GS.weeks=Math.max(1,Math.round((parse(GS.end)-parse(todayIso))/6048e5));renderGoal();});
 function goalAct(b){const a=b.dataset.ga,k=b.dataset.k,st=S.settings;
   if(a==='type'){GS.type=k;gKgDefault();if(!GS.set)gMods().forEach(m=>{if(!GS.touched[m])GS[m]=gSuggest(m,k);});}
   else if(a==='step'){const [lo,hi,q]={kg:[35,200,.5],weeks:[2,52,1],training:[1,7,1],food:[30,100,5],sleep:[30,100,5]}[k],d=+b.dataset.d;GS.touched[k]=1;GS[k]=gClamp(q===5?(d>0?Math.floor(GS[k]/5)*5+5:Math.ceil(GS[k]/5)*5-5):k==='kg'?(d>0?Math.floor(GS[k]*2+1)/2:Math.ceil(GS[k]*2-1)/2):GS[k]+d,lo,hi);}
   else if(a==='edit')goalEdit();
   else if(a==='back'){if(GS.step>1)GS.step--;else GS={view:'goal'};}
-  else if(a==='push'){saveSettings({goalPushOff:st.goalPushOff==='1'?'':'1'});}
   else if(a==='keep'||a==='take')goalAnswer(a==='take');
   else if(a==='next'){if(GS.step<3)GS.step++;else{const same=GS.set&&GS.type===gType()&&todayIso<(st.deadline||''); // adjusting a running goal keeps its start, so progress stays
-      const o={goalType:GS.type,goalFrom:same?gFrom():todayIso,goalCheck:same?todayIso:'',goalKgFrom:same?String(gKg0()||''):GS.now?String(GS.now):'',deadline:gEnd()};
+      const o={goalType:GS.type,goalFrom:same?GS.from||gFrom():todayIso,goalCheck:same?todayIso:'',goalKgFrom:same?String(gKg0()||''):GS.now?String(GS.now):'',deadline:gEnd()};
       o.targetKg=gWeight(GS.type)?String(GS.kg):GS.type==='keep'&&GS.now?String(GS.now):'';if(!st.goalStart)o.goalStart=todayIso;
       if(gMods().includes('training'))o.daysPerWeek=String(GS.training);['food','sleep'].forEach(m=>{if(gMods().includes(m))o[MODS[m].target]=String(GS[m]);});
       GS={view:'goal'};saveSettings(o);}}
@@ -3483,7 +3494,7 @@ function renderAbout(){$('fsIc').innerHTML=STACK_SVG;$('fsT').textContent='Stack
   $('fsB').innerHTML=`<div class="ab-x"><p>Three bars. Fill as much as you can, every day. Stack good days.</p>
   ${bar('Training',88)}${bar('Nutrition',62)}${bar('Sleep',40)}
   <p class="ab-m">Three bars, one stack. Small actions compound into momentum.</p></div>
-  <button type="button" class="bq-why" data-bm="intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Remember why</button>`;} // 20-12: the intro lives here now, not under Boost
+  <button type="button" class="bq-why" data-bm="intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Why it works</button>`;} // 20-12: the intro lives here now, not under Boost
 // list with rows (×) and an add field with a plus: what you add shows straight away
 function setRow(n,it,ml,isNew){return `<div class="set-f${isNew?' new':''}"><input name="${n}" maxlength="${ml}" value="${esc(it.v)}">${it.st?`<span class="${it.ok?'ok':''}">${it.st}</span>`:''}<button type="button" class="set-rm" data-rm aria-label="Remove">×</button></div>`;}
 function setList(n,items,ph,ml){return `<div class="set-list" data-list="${n}" data-ml="${ml}">${items.map(it=>setRow(n,it,ml)).join('')}
@@ -3533,11 +3544,11 @@ async function shSend(h,draw,fallbackText,btn){
   const mk=async col=>{const c=await shImg(h,draw,col),b=await new Promise(r=>c.toBlob(r,'image/png'));return {col,url:c.toDataURL(),b,f:b&&new File([b],'health.png',{type:'image/png'})};};
   const V=await Promise.all([mk('white'),mk('black')]);let sel=0;
   const canCopy=!!(navigator.clipboard&&window.ClipboardItem);
-  dialog(`<h3>Share</h3><div class="sh-pick">${V.map((v,i)=>`<button type="button" class="sh-opt sh-${v.col}${i===0?' sel':''}" data-i="${i}"><img src="${v.url}" alt=""><span>${v.col==='white'?'White':'Black'}</span></button>`).join('')}</div>
+  dialog(`<div class="sh-h"><h3>Share</h3><button type="button" class="fs-x" data-shx aria-label="Close">×</button></div><div class="sh-pick">${V.map((v,i)=>`<button type="button" class="sh-opt sh-${v.col}${i===0?' sel':''}" data-i="${i}"><img src="${v.url}" alt=""><span>${v.col==='white'?'White':'Black'}</span></button>`).join('')}</div>
     <div class="sh-act">${canCopy?'<button type="button" class="sh-btn" data-copy>Copy</button>':''}<button type="button" class="sh-btn pri" data-share>Share</button></div>
     ${canCopy?'<p class="sh-note">Instagram story: tap Copy, then paste in your story. It stays transparent.</p>':''}
     <label class="sh-photo"><input type="file" accept="image/*" hidden><span>On a photo…</span></label>`,()=>{});
-  const F=$('dlgForm');F.querySelector('.primary')?.remove();
+  const F=$('dlgForm');F.querySelector('.row')?.remove();$('dlg').classList.add('full','share');$('dlg').addEventListener('close',()=>$('dlg').classList.remove('full','share'),{once:true});F.querySelector('[data-shx]').onclick=()=>$('dlg').close('cancel');
   const done=()=>{btn.classList.add('done');setTimeout(()=>btn.classList.remove('done'),1500);};
   F.querySelectorAll('.sh-opt').forEach(o=>o.onclick=()=>{sel=+o.dataset.i;F.querySelectorAll('.sh-opt').forEach(x=>x.classList.toggle('sel',x===o));});
   // copy = a transparent sticker you can paste in an Instagram story (sharing the file makes it the black background)
@@ -3594,8 +3605,8 @@ function openEdit(k){
   if(mod!=='training'&&(k==='goal'||k==='deadline'||k==='plan')){const M=MODS[mod];
     if(k==='plan')return openEdit('modplan');
     if(k==='goal'){const cur=$('goalView').innerText,curN=$('goalSub').innerText;
-      return dialog(`<h3>${M.label} goal</h3><p>A short title, plus a few lines that make it specific and measurable.</p><label>Title</label><input name="g" maxlength="40" value="${esc(cur)}"><label>Details</label><textarea name="n" rows="4" maxlength="200" style="width:100%">${esc(curN)}</textarea>`,
-        f=>saveSettings({[mod+'Goal']:f.g.value.trim()||M.goal,[mod+'GoalNote']:f.n.value.trim()}));}
+      return dialog(`<h3>${M.label} goal</h3><label>Title</label><input name="g" maxlength="40" value="${esc(cur)}">`,
+        f=>saveSettings({[mod+'Goal']:f.g.value.trim()||M.goal,[mod+'GoalNote']:curN}));}
     return dialog(`<h3>${M.label} deadline</h3><p>Until when do you commit to this? Goal + deadline = your objective.</p><label>Date</label><input name="d" type="date" value="${esc(st[mod+'Deadline']||st.deadline||'')}">`,
       f=>saveSettings({[mod+'Deadline']:f.d.value}));}
   if(k==='goal')dialog(`<h3>Goal</h3><p>Your target weight.</p><label>Target weight (kg)</label><input name="targetKg" type="text" inputmode="decimal" autocomplete="off" maxlength="5" value="${esc(st.targetKg)}"><label>Goal start (progress is measured from this date)</label><input name="goalStart" type="date" value="${esc(goalStart())}">`,
