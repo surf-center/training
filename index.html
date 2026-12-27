@@ -3236,7 +3236,7 @@ function renderSum(){
     $('histSum').textContent=sc==null?'':`${label.replace(/^in /,'')} · ${sc} / 100`;return;}
   const tEx=mod==='training'?expTrain(a,b,actView==='year')||0:0; // blue = where you end at your current pace
   $('histSum').textContent=`${label.replace(/^in /,'')} · ${cnt}${goal?' / '+goal:''}`;
-  $('actSum').innerHTML=`<div class="calsum"><span><b>${cnt}</b>${goal?' / '+goal:''} days ${label}</span>${xn!=null?`<span class="xpn">expected ${xn}</span>`:paceTxt?`<span>${paceTxt}</span>`:''}</div>
+  $('actSum').innerHTML=`<div class="calsum"><span><b>${cnt}</b>${goal?' / '+goal:''} days ${label}</span>${xn!=null?`<span class="xpn">${xn} expected</span>`:paceTxt?`<span>${paceTxt}</span>`:''}</div>
     ${goal?`<div class="track thin tgt${tEx>gp?' hasex':''}">${tEx>gp?`<span class="exd" style="left:${gp}%;width:${tEx-gp}%" title="${tEx}% of your plan expected at your current pace"></span>`:''}<i style="width:${gp}%;background:var(--accent)"></i>${gp>=100?`<u class="rck" style="left:${Math.round(100*goal/Math.max(cnt,goal))}%"></u>`:''}</div>`:''}`;
 }
 
