@@ -1838,7 +1838,12 @@ body.hin.ov .ov-top{margin:0 0 8px!important}body.hin.ov .ov-num,#insRows .ins-t
 .set-h:has(.set-fold)::after{content:"";flex:none;width:7px;height:7px;margin:0 5px 0 14px;border:solid var(--muted);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s;pointer-events:none}.set-sec.open .set-h:has(.set-fold)::after{transform:translateY(2px) rotate(-135deg)}
 .set-sec:not(.open) .set-ex{display:none}.set-b{padding:2px 0 20px}.set-b[hidden]{display:none}.set-sub{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 6px;font-size:14px;font-weight:700;color:var(--text)}.set-scale+.set-sub{margin-top:18px}
 dialog.full #dlgForm#dlgForm .set-sec{padding:0 16px!important;margin:0 0 8px!important;border-top:none!important}dialog.full #dlgForm#dlgForm .set-sec .set-b{padding:2px 0 16px}dialog.full #dlgForm .set-b>:last-child{margin-bottom:0}
-@media (prefers-reduced-motion:reduce){.set-h::after{transition:none!important}}</style></head>
+@media (prefers-reduced-motion:reduce){.set-h::after{transition:none!important}}
+/* 01-01: goal page lines up: numbers and slashes in one column, one baseline in the goal box, same inset in both grey boxes */
+.gr .ov-v{white-space:nowrap}.gr .ov-v i{display:inline-block;min-width:1.9em;text-align:left}
+.gbx-t{align-items:last baseline}.gbx .gn:not(.tx){margin-left:-2px}
+.gs+.g-c{padding:18px}
+</style></head>
 <body>
 <div class="wrap">
   <header>
